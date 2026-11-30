@@ -19,13 +19,11 @@ for (const { code } of languages) for (const image of locales[code].images) {
 }
 const version = digest(JSON.stringify({ data, ui, view: ['tools/manual-template.html', 'guide/manual.js', 'guide/manual.css', 'language.css'].map(relative => fs.readFileSync(path.join(root, relative), 'utf8').replaceAll('\r\n', '\n')) })).slice(0, 16);
 data.contentVersion = version;
-const options = languages.map(l => `<option value="${l.code}">${esc(l.name)}</option>`).join('');
 const picker = languages.map(l => `<a href="./?lang=${l.code}" lang="${l.code}">${esc(l.name)}</a>`).join('');
 const originals = languages.map(l => `<details class="manual-nojs-locale" lang="${l.code}" dir="${l.code === 'ar' ? 'rtl' : 'ltr'}"><summary>${esc(l.name)}</summary>${locales[l.code].chapters.map((chapter, index) => { const image = locales[l.code].images.find(i => i.id === chapter.screen); return `<section><h2>${index + 1}. ${esc(chapter.title)}</h2>${image ? `<p><a class="manual-nojs-original" href="${image.src}?v=${image.sha256.slice(0, 12)}" target="_blank" rel="noopener">${esc(ui[l.code].original)}: ${esc(image.title)}</a></p>` : ''}${chapter.features.map(feature => `<article class="manual-feature"><div class="manual-feature-copy"><h3>${esc(feature.title)}</h3><p class="manual-feature-body">${esc(feature.body)}</p>${feature.notice ? `<p class="manual-feature-notice">${esc(feature.notice)}</p>` : ''}</div></article>`).join('')}</section>`; }).join('')}</details>`).join('');
 let html = fs.readFileSync(path.join(root, 'tools/manual-template.html'), 'utf8')
   .replaceAll('__MANUAL_VERSION__', version)
   .replaceAll('__HEADER_VERSION__', digest(fs.readFileSync(path.join(root, 'language.css'), 'utf8').replaceAll('\r\n', '\n')).slice(0, 12))
-  .replace('<!--LANGUAGES-->', options)
   .replace('<!--PICKER-->', picker)
   .replace('<!--MANUAL_UI-->', JSON.stringify(ui).replaceAll('<', '\\u003c'))
   .replace('<!--ORIGINALS-->', originals);

@@ -21,7 +21,6 @@ const chrome={
 };
 
 const ui = JSON.parse(document.querySelector('#manual-ui').textContent);
-const language = document.querySelector('#manual-language');
 const pages = document.querySelector('#manual-pages');
 const toc = document.querySelector('#manual-toc');
 const contents = document.querySelector('#manual-chapter');
@@ -44,10 +43,10 @@ function updateChrome(code) {
   const c = chrome[code], text = ui[code];
   document.documentElement.lang = code;
   document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
-  language.value = code;
   document.querySelector('#skip-link').textContent = c.skip;
   document.querySelector('#brand-home').setAttribute('aria-label', `TAIPOPO · ${c.home}`);
   document.querySelector('#brand-home').href = `../${code}/`;
+  document.querySelector('#site-footer .brand').href = `../${code}/`;
   document.querySelector('#site-nav').setAttribute('aria-label', c.nav);
   for (const key of ['home', 'guide', 'support']) document.querySelector(`#nav-${key}`).textContent = c[key];
   document.querySelector('#nav-home').href = `../${code}/`;
@@ -55,7 +54,6 @@ function updateChrome(code) {
   document.querySelector('#nav-support').href = `../${code}/support/`;
   document.querySelector('#language-picker-label').textContent = languageNames[code];
   document.querySelector('#language-picker-summary').setAttribute('aria-label', changeLanguage[code]);
-  document.querySelector('#manual-language-label').textContent = c.language;
   document.querySelector('#manual-chapter-label').textContent = text.contents;
   document.querySelector('#manual-contact-link').textContent = c.support;
   document.querySelector('#manual-contact-link').href = `../${code}/support/`;
@@ -237,7 +235,7 @@ async function chooseLanguage(code, updateUrl = true) {
   const token = ++cycle;
   clearView();
   if (!supports(code)) {
-    updateChrome('ko'); language.selectedIndex = -1; showFailure('ko', ui.ko.chooseLanguage); return;
+    updateChrome('ko'); showFailure('ko', ui.ko.chooseLanguage); return;
   }
   updateChrome(code); status.textContent = ui[code].loading;
   if (updateUrl) { const url = new URL(location.href); url.searchParams.set('lang', code); history.replaceState(null, '', url); }
@@ -248,7 +246,6 @@ async function chooseLanguage(code, updateUrl = true) {
     renderManual(data, validateLocale(data, code), code, token);
   } catch (_) { if (token === cycle) showFailure(code); }
 }
-language.addEventListener('change', () => chooseLanguage(language.value));
 contents.addEventListener('change', () => { if (contents.value) { document.getElementById(contents.value)?.scrollIntoView({ block: 'start' }); history.replaceState(null, '', `#${contents.value}`); } });
 document.querySelector('.language-options').addEventListener('click', event => {
   const link = event.target.closest('a[lang]');

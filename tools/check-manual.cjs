@@ -9,9 +9,14 @@ const output = process.env.MANUAL_QA_OUTPUT || path.resolve('test-results/manual
 const digest = b => crypto.createHash('sha256').update(b).digest('hex');
 (async () => {
   fs.mkdirSync(output, { recursive: true });
-  const browser = await chromium.launch({ channel: 'msedge', headless: true });
+  const browser = await chromium.launch({ channel: process.env.MANUAL_BROWSER_CHANNEL || 'msedge', headless: true });
   const results = { base, imageHttpChecks: [], languageChecks: [], contentChecks: [], representativeViews: [], faults: [], jsErrors: [] };
+  async function changeLanguage(page, code) {
+    await page.locator('#site-header .language-picker summary').click();
+    await page.locator('#site-header .language-options a[lang="' + code + '"]').click();
+  }
   async function ready(page, code) {
+    assert.equal(await page.locator('#manual-language').count(), 0);
     await page.waitForFunction(code => document.documentElement.lang === code && document.querySelector('#manual-pages')?.dataset.state === 'ready', code);
     assert.equal(await page.locator('.manual-image').count(), 4);
     assert.equal(await page.locator('.manual-topic, #manual-search').count(), 0);
@@ -20,6 +25,7 @@ const digest = b => crypto.createHash('sha256').update(b).digest('hex');
     assert.equal(await page.locator('#manual-pages .manual-chapter').count(), 6);
     assert.equal(await page.locator('#manual-pages .manual-feature').count(), 113);
     assert.equal(await page.locator('#manual-chapter option').count(), 7);
+    assert.equal(new URL(await page.locator('#site-footer .brand').getAttribute('href'), page.url()).href, new URL(`${code}/`, base).href);
   }
   async function inspectIcons(page, code, theme) {
     await page.evaluate(() => document.fonts.ready);
@@ -68,9 +74,9 @@ const digest = b => crypto.createHash('sha256').update(b).digest('hex');
     await page.goto(base + 'guide/?lang=ko'); await ready(page, 'ko');
     const fontResponse = await page.request.get(new URL(data.font.src, base + 'guide/').href);
     assert.equal(fontResponse.status(), 200); assert.equal(digest(await fontResponse.body()), data.font.sha256);
-    assert.deepEqual(await page.locator('#manual-language option').evaluateAll(options => options.map(o => o.value)), data.localeOrder);
+    assert.deepEqual(await page.locator('#site-header .language-options a').evaluateAll(links => links.map(a => a.lang)), data.localeOrder);
     for (const code of data.localeOrder) {
-      await page.locator('#manual-language').selectOption(code); await ready(page, code);
+      await changeLanguage(page, code); await ready(page, code);
       await page.locator('.manual-image').evaluateAll(images => Promise.all(images.map(image => image.decode())));
       await page.evaluate(() => document.fonts.ready);
       const content = await page.locator('#manual-pages .manual-chapter').evaluateAll(chapters => chapters.map(chapter => ({ id: chapter.id, title: chapter.querySelector('.manual-chapter-title').lastChild.textContent, features: [...chapter.querySelectorAll('.manual-feature')].map(feature => ({ id: feature.id, title: feature.querySelector('h3').textContent, body: feature.querySelector('.manual-feature-body').textContent, notice: feature.querySelector('.manual-feature-notice')?.textContent || null, icon: feature.querySelector('.manual-app-icon') ? { codePoint: feature.querySelector('.manual-app-icon').textContent.codePointAt(0), font: getComputedStyle(feature.querySelector('.manual-app-icon')).fontFamily } : null })) })));
@@ -97,16 +103,23 @@ const digest = b => crypto.createHash('sha256').update(b).digest('hex');
       assert.equal(new URL(await page.locator('#nav-guide').getAttribute('href'), page.url()).searchParams.get('lang'), code);
       results.languageChecks.push({ code, images: 4, viewports: [320, 360, 768, 1440], firstToLast: true });
     }
-    await page.locator('#manual-language').selectOption('ja'); await ready(page, 'ja');
+    await changeLanguage(page, 'ja'); await ready(page, 'ja');
     await page.locator('#nav-guide').click(); await ready(page, 'ja');
     // The unchanged original is a real image document, not a scaled replacement asset.
     for (const code of ['ko', 'ar']) {
-      await page.locator('#manual-language').selectOption(code); await ready(page, code);
+      await changeLanguage(page, code); await ready(page, code);
       const popupPromise = page.waitForEvent('popup'); await page.locator('.manual-open-original').first().click();
       const popup = await popupPromise; await popup.waitForLoadState('load');
       const image = popup.locator('img'); await image.evaluate(img => img.decode());
       assert.equal(await image.evaluate(img => img.naturalWidth), data.locales[code].images[0].width);
       assert.ok(popup.url().includes(`/images/${code}/guide-main.webp`)); await popup.close();
+    }
+    for (const code of ['en', 'ar']) {
+      await changeLanguage(page, code); await ready(page, code);
+      await page.locator('#site-footer .brand').click();
+      await page.waitForURL(new URL(`${code}/`, base).href);
+      assert.equal(await page.locator('html').getAttribute('lang'), code);
+      await page.locator('header nav a[href*="guide/"]').click(); await ready(page, code);
     }
     await context.close();
     for (const code of ['ko', 'ar']) for (const theme of ['light', 'dark']) for (const width of [360, 1440]) {
@@ -162,9 +175,9 @@ const digest = b => crypto.createHash('sha256').update(b).digest('hex');
     assert.equal(await fault.locator('.manual-image').count(), 0); results.faults.push('missing-locale-no-korean-fallback');
     await fault.unroute('**/guide/manual.json?*');
     await fault.goto(base + 'guide/?lang=unsupported'); await fault.waitForFunction(() => document.querySelector('#manual-pages').dataset.state === 'error');
-    assert.equal(await fault.locator('.manual-image').count(), 0); await fault.locator('#manual-language').selectOption('en'); await ready(fault, 'en'); results.faults.push('unsupported-language-explicit-selection');
+    assert.equal(await fault.locator('.manual-image').count(), 0); await changeLanguage(fault, 'en'); await ready(fault, 'en'); results.faults.push('unsupported-language-explicit-selection');
     await fault.route('**/guide/images/ar/*.webp?*', async route => { await new Promise(resolve => setTimeout(resolve, 250)); await route.continue().catch(() => {}); });
-    await fault.locator('#manual-language').selectOption('ar'); await fault.locator('#manual-language').selectOption('ko'); await ready(fault, 'ko');
+    await changeLanguage(fault, 'ar'); await changeLanguage(fault, 'ko'); await ready(fault, 'ko');
     await fault.waitForTimeout(350); await inspect(fault, 'ko'); results.faults.push('rapid-language-switch-late-callbacks-ignored'); await faultContext.close();
     const nojs = await browser.newContext({ javaScriptEnabled: false }); const p = await nojs.newPage();
     await p.goto(base + 'guide/?lang=ar');
