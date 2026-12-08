@@ -49,7 +49,12 @@ for (const [code, policy] of Object.entries(data)) {
     } else {
       assert.match(html, /<meta name="taipopo-web-review" content="\d{4}-\d{2}-\d{2}">/u);
     }
-    if (route === 'terms/') assert.ok(html.includes('content="noindex,follow"'));
+    if (route === 'terms/') {
+      assert.ok(html.includes('content="noindex,follow"'));
+      assert.ok(html.includes(renderInline(copy[code].address)) && html.includes(renderInline(copy[code].location)),
+        `Missing current address instructions: ${code}/${route}`);
+      assert.ok(!html.includes(renderInline(text.gpsChoice)), `Superseded address wording: ${code}/${route}`);
+    }
     else {
       assert.equal((html.match(/hreflang=/gu) || []).length, 17, `${code}/${route}: alternates`);
       assert.ok(!html.includes('content="noindex'), `${code}/${route}: crawlable`);

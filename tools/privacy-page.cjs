@@ -102,6 +102,18 @@ function updateFirebasePolicy(section, locale) {
   ].flatMap(block => block.split('\n'));
 }
 
+function currentAddressPermissionNotice(block, locale) {
+  if (!block.startsWith('16. ')) return block;
+  const sections = block.trim().split(/\n\n+/u);
+  if (sections.length !== 3) throw Error(`Review the upstream permissions notice: ${locale}`);
+  const prior = sections[2];
+  const first = locale === 'th' ? 'คำชี้แจงนี้ใช้กับเวอร์ชันที่บล็อกการค้นหาที่อยู่อัตโนมัติ ' :
+    new Intl.Segmenter(locale, { granularity: 'sentence' }).segment(prior)[Symbol.iterator]().next().value.segment;
+  if (!prior.startsWith(first)) throw Error(`Missing address wording: ${locale}`);
+  sections[2] = webCopy[locale].address + ' ' + prior.slice(first.length).trimStart();
+  return sections.join('\n\n');
+}
+
 function renderPolicy(policy) {
   const review = reviewedDisclosure(policy);
   let resolvedBody = policy.body.replaceAll(
@@ -172,7 +184,7 @@ function renderPolicy(policy) {
       : []),
     ...(policy.processingNotice
       ? policy.processingNotice.split(/\n\n(?=\d+\. )/u).map((block) => {
-          const [heading, ...body] = block.split('\n');
+          const [heading, ...body] = currentAddressPermissionNotice(block, policy.locale).split('\n');
           return `<section class="glass" data-notice-version="${escapeHtml(policy.noticeVersion)}"><h2>${escapeHtml(heading)}</h2>${renderLines(body)}</section>`;
         })
       : []),
@@ -183,7 +195,9 @@ function renderPolicy(policy) {
 
 function renderTerms(policy) {
   const terms = policy.terms;
+  const copy = webCopy[policy.locale];
   const lines = terms.body.replace(policy.zipBackup.restoreBehavior, policy.zipBackup.versionedRestore)
+    .replace(reviewedDisclosure(policy).gpsChoice, `${copy.address}\n\n${copy.location}`)
     .replaceAll('{effectiveDate}', terms.effectiveDate).split('\n');
   const title = lines.shift();
   const sections = [];
