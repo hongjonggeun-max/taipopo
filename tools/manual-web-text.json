@@ -3,112 +3,112 @@
     "original": "원본 보기 (새 창)",
     "loading": "이미지를 불러오는 중…",
     "chooseLanguage": "언어를 목록에서 선택해 주세요.",
-    "safety": "삭제·복원 전 중요한 기록을 별도로 백업하세요. 복원 시 현재 데이터가 바뀔 수 있습니다.",
+    "safety": "TAIPOPO 1.0.0 (18) · 복원 확인창 “기존 설정과 과거 기록은 유지됩니다.” 빌드 18도 기존 기록을 유지하며 병합합니다. 기록이 없는 기기는 백업 설정을 가져오고 이 기기의 GPS 선택을 유지합니다. 같은 ID의 기록이나 파일이 충돌하면 적용 전에 중단됩니다.\n\nTAIPOPO 1.0.0 (19–21) · 복원은 기존 기록을 유지하면서 백업에만 있는 기록과 파일을 병합합니다. 같은 근무지의 등록 정보가 다르면 확인 창에서 사용할 정보를 선택하세요. 과거 기록은 유지됩니다. 그 밖에 같은 ID의 기록 내용이나 파일 내용이 충돌하면 변경을 적용하기 전에 복원을 중단합니다. 기기에 기록이 있으면 기존 설정을 유지합니다. 기록이 없는 기기는 백업 설정을 가져옵니다. 약관 수락, GPS 기록 선택, 진단 동의는 이전하지 않으며 현재 기기의 선택을 유지합니다.",
     "theme": "테마 변경"
   },
   "en": {
     "original": "View original (new tab)",
     "loading": "Loading images…",
     "chooseLanguage": "Choose a language from the list.",
-    "safety": "Back up important records before deleting or restoring data. A restore may replace current data.",
+    "safety": "TAIPOPO 1.0.0 (18) · Restore confirmation “Existing settings and historical records are preserved.” Build 18 also merges data while preserving existing records. A device with no records imports backup settings and keeps its GPS choice. A conflicting record with the same ID or a file conflict stops the restore before changes are applied.\n\nTAIPOPO 1.0.0 (19–21) · Restoration merges records and files found only in the backup while preserving existing records. If details differ for the same workplace, choose which details to use in the confirmation dialog. Historical records are preserved. A content conflict for any other record with the same ID, or for a file, stops the restore before any changes are applied. If the device already has records, existing settings are kept. A device with no records imports the backed-up settings. Terms acceptance, GPS recording choices, and diagnostic consent are not transferred; this device's choices are kept.",
     "theme": "Change theme"
   },
   "zh": {
     "original": "查看原图（新标签页）",
     "loading": "正在加载图片…",
     "chooseLanguage": "请从列表选择语言。",
-    "safety": "删除或恢复前，请单独备份重要记录。恢复可能替换当前数据。",
+    "safety": "TAIPOPO 1.0.0 (18) · 恢复确认 “保留当前设置和历史记录。” 版本 18 也会合并数据并保留现有记录。没有记录的设备会导入备份设置，同时保留本机的 GPS 选择。同一 ID 的记录或文件发生冲突时，会在应用更改前停止恢复。\n\nTAIPOPO 1.0.0 (19–21) · 恢复会保留现有记录，并合并仅存在于备份中的记录和文件。如果同一工作地点的登记信息不同，请在确认窗口中选择要使用的信息。历史记录会保留。如果其他相同 ID 的记录或文件的内容发生冲突，恢复会在应用任何更改前停止。设备已有记录时，会保留现有设置。没有记录的设备会导入备份中的设置。条款接受状态、GPS记录选择和诊断同意不会转移，将保留当前设备的选择。",
     "theme": "切换主题"
   },
   "ja": {
     "original": "原本を開く（新しいタブ）",
     "loading": "画像を読み込み中…",
     "chooseLanguage": "一覧から言語を選択してください。",
-    "safety": "削除・復元前に重要な記録を別途バックアップしてください。復元で現在のデータが置き換わる場合があります。",
+    "safety": "TAIPOPO 1.0.0 (18) · 復元確認 “現在の設定と過去の記録は維持されます。” ビルド18も既存の記録を残してデータを統合します。記録のない端末はバックアップの設定を読み込み、端末の GPS 設定を保持します。同じ ID の記録やファイルが競合すると、変更を適用する前に復元を中止します。\n\nTAIPOPO 1.0.0 (19–21) · 復元では、既存の記録を保持し、バックアップにのみ存在する記録とファイルを統合します。同じ勤務先の登録情報が異なる場合は、確認画面で使用する情報を選びます。過去の記録は保持されます。それ以外の同じIDの記録やファイルの内容に競合がある場合は、変更を適用する前に復元を中止します。端末に記録がある場合は既存の設定を保持します。記録がない端末にはバックアップの設定を取り込みます。利用規約への同意、GPS記録の選択、診断への同意は移行せず、この端末の選択を維持します。",
     "theme": "テーマを変更"
   },
   "hi": {
     "original": "मूल चित्र देखें (नया टैब)",
     "loading": "चित्र लोड हो रहे हैं…",
     "chooseLanguage": "सूची से भाषा चुनें।",
-    "safety": "डेटा मिटाने या बहाल करने से पहले जरूरी रिकॉर्ड अलग से बैकअप करें। बहाली वर्तमान डेटा को बदल सकती है।",
+    "safety": "TAIPOPO 1.0.0 (18) · पुनर्स्थापना की पुष्टि “मौजूदा सेटिंग और पुराने रिकॉर्ड सुरक्षित रहेंगे।” बिल्ड 18 भी मौजूदा रिकॉर्ड बनाए रखते हुए डेटा मिलाता है। जिस डिवाइस पर कोई रिकॉर्ड नहीं है, वह बैकअप सेटिंग लेता है और अपना GPS विकल्प बनाए रखता है। समान आईडी वाले रिकॉर्ड या फ़ाइल का टकराव होने पर बदलाव लागू होने से पहले बहाली रुक जाती है।\n\nTAIPOPO 1.0.0 (19–21) · पुनर्स्थापना मौजूदा रिकॉर्ड सुरक्षित रखते हुए केवल बैकअप में मौजूद रिकॉर्ड और फ़ाइलें मर्ज करती है। एक ही कार्यस्थल की जानकारी अलग होने पर पुष्टि विंडो में चुनें कि कौन-सी जानकारी इस्तेमाल करनी है। पुराने रिकॉर्ड बने रहते हैं। उसी ID वाले किसी अन्य रिकॉर्ड की सामग्री या किसी फ़ाइल की सामग्री में टकराव होने पर, कोई बदलाव लागू करने से पहले ही बहाली रुक जाती है। यदि डिवाइस पर पहले से रिकॉर्ड हैं, तो मौजूदा सेटिंग रखी जाती हैं। जिस डिवाइस पर कोई रिकॉर्ड नहीं है, उसमें बैकअप की सेटिंग आयात की जाती हैं। शर्तों की स्वीकृति, GPS रिकॉर्ड करने का विकल्प और निदान की सहमति स्थानांतरित नहीं होती; इस डिवाइस के विकल्प बने रहते हैं।",
     "theme": "थीम बदलें"
   },
   "pt": {
     "original": "Ver original (nova aba)",
     "loading": "Carregando imagens…",
     "chooseLanguage": "Escolha um idioma na lista.",
-    "safety": "Faça uma cópia dos registros importantes antes de excluir ou restaurar. A restauração pode substituir os dados atuais.",
+    "safety": "TAIPOPO 1.0.0 (18) · Confirmação da restauração “Configurações e registros históricos são preservados.” A versão 18 também mescla dados e mantém os registros existentes. Um aparelho sem registros importa as configurações do backup e mantém sua opção de GPS. Se houver conflito com um registro de mesmo ID ou com um arquivo, a restauração para antes de aplicar alterações.\n\nTAIPOPO 1.0.0 (19–21) · A restauração combina os registros e arquivos presentes apenas no backup, preservando os registros existentes. Se os dados do mesmo local de trabalho forem diferentes, escolha quais usar na janela de confirmação. Os registros anteriores são preservados. Um conflito no conteúdo de qualquer outro registro com o mesmo ID ou de um arquivo interrompe a restauração antes de aplicar qualquer alteração. Se o dispositivo já tiver registros, as configurações existentes são mantidas. Um dispositivo sem registros importa as configurações do backup. A aceitação dos termos, a opção de registrar GPS e o consentimento para diagnósticos não são transferidos; as escolhas deste dispositivo são mantidas.",
     "theme": "Mudar tema"
   },
   "es": {
     "original": "Ver original (nueva pestaña)",
     "loading": "Cargando imágenes…",
     "chooseLanguage": "Elige un idioma de la lista.",
-    "safety": "Guarda una copia de los registros importantes antes de eliminar o restaurar. La restauración puede sustituir los datos actuales.",
+    "safety": "TAIPOPO 1.0.0 (18) · Confirmación de restauración “Se conservan los ajustes y registros históricos.” La compilación 18 también combina los datos y conserva los registros existentes. Un dispositivo sin registros importa los ajustes de la copia y conserva su elección de GPS. Si hay un conflicto entre registros con el mismo ID o con un archivo, se detiene la restauración antes de aplicar cambios.\n\nTAIPOPO 1.0.0 (19–21) · La restauración combina los registros y archivos que solo están en la copia de seguridad y conserva los registros existentes. Si difieren los datos del mismo lugar de trabajo, elija cuáles usar en el cuadro de confirmación. Se conservan los registros anteriores. Si hay un conflicto de contenido en cualquier otro registro con el mismo ID o en un archivo, la restauración se detiene antes de aplicar cambios. Si el dispositivo ya tiene registros, se conservan los ajustes existentes. En un dispositivo sin registros se importan los ajustes de la copia de seguridad. La aceptación de las condiciones, la opción de registrar GPS y el consentimiento para diagnósticos no se transfieren; se mantienen las opciones de este dispositivo.",
     "theme": "Cambiar tema"
   },
   "fr": {
     "original": "Voir l’original (nouvel onglet)",
     "loading": "Chargement des images…",
     "chooseLanguage": "Choisissez une langue dans la liste.",
-    "safety": "Sauvegardez séparément les données importantes avant suppression ou restauration. La restauration peut remplacer les données actuelles.",
+    "safety": "TAIPOPO 1.0.0 (18) · Confirmation de restauration “Les paramètres et relevés historiques sont conservés.” La version 18 fusionne aussi les données en conservant les enregistrements existants. Un appareil sans enregistrement importe les réglages de la sauvegarde et garde son choix GPS. Un conflit sur un fichier ou sur un enregistrement de même identifiant arrête la restauration avant toute modification.\n\nTAIPOPO 1.0.0 (19–21) · La restauration fusionne les enregistrements et fichiers présents uniquement dans la sauvegarde tout en conservant les enregistrements existants. Si les informations concernant un même lieu de travail diffèrent, choisissez celles à utiliser dans la fenêtre de confirmation. Les enregistrements antérieurs sont conservés. Un conflit de contenu pour tout autre enregistrement de même identifiant ou pour un fichier interrompt la restauration avant toute modification. Si l’appareil contient déjà des enregistrements, les réglages existants sont conservés. Un appareil dépourvu d’enregistrements importe les réglages de la sauvegarde. L'acceptation des conditions, le choix d'enregistrer le GPS et le consentement aux diagnostics ne sont pas transférés ; les choix de cet appareil sont conservés.",
     "theme": "Changer de thème"
   },
   "de": {
     "original": "Original öffnen (neuer Tab)",
     "loading": "Bilder werden geladen…",
     "chooseLanguage": "Wählen Sie eine Sprache aus der Liste.",
-    "safety": "Sichern Sie wichtige Aufzeichnungen vor dem Löschen oder Wiederherstellen separat. Die Wiederherstellung kann aktuelle Daten ersetzen.",
+    "safety": "TAIPOPO 1.0.0 (18) · Wiederherstellungsbestätigung “Einstellungen und frühere Nachweise bleiben erhalten.” Auch Build 18 führt Daten zusammen und behält vorhandene Datensätze. Ein Gerät ohne Datensätze übernimmt die Sicherungseinstellungen, behält aber seine GPS-Auswahl. Bei Konflikten mit einer Datei oder einem Datensatz mit derselben ID stoppt die Wiederherstellung vor dem Anwenden von Änderungen.\n\nTAIPOPO 1.0.0 (19–21) · Bei der Wiederherstellung werden nur in der Sicherung vorhandene Einträge und Dateien zusammengeführt; bestehende Einträge bleiben erhalten. Wenn die Angaben zum selben Arbeitsplatz abweichen, wählen Sie im Bestätigungsdialog, welche Angaben übernommen werden. Frühere Einträge bleiben erhalten. Bei abweichendem Inhalt eines anderen Datensatzes mit derselben ID oder einem Dateikonflikt wird die Wiederherstellung vor jeder Änderung abgebrochen. Sind auf dem Gerät bereits Einträge vorhanden, bleiben die bisherigen Einstellungen erhalten. Auf einem Gerät ohne Einträge werden die Einstellungen aus der Sicherung übernommen. Die Zustimmung zu den Nutzungsbedingungen, die Auswahl zur GPS-Aufzeichnung und die Diagnoseeinwilligung werden nicht übertragen; die Auswahl dieses Geräts bleibt erhalten.",
     "theme": "Design wechseln"
   },
   "id": {
     "original": "Lihat asli (tab baru)",
     "loading": "Memuat gambar…",
     "chooseLanguage": "Pilih bahasa dari daftar.",
-    "safety": "Cadangkan catatan penting secara terpisah sebelum menghapus atau memulihkan. Pemulihan dapat mengganti data saat ini.",
+    "safety": "TAIPOPO 1.0.0 (18) · Konfirmasi pemulihan “Pengaturan dan catatan lama dipertahankan.” Build 18 juga menggabungkan data sambil mempertahankan catatan yang ada. Perangkat tanpa catatan mengimpor setelan cadangan dan mempertahankan pilihan GPS perangkat. Konflik pada file atau catatan dengan ID yang sama akan menghentikan pemulihan sebelum perubahan diterapkan.\n\nTAIPOPO 1.0.0 (19–21) · Pemulihan menggabungkan catatan dan file yang hanya ada dalam cadangan sambil mempertahankan catatan yang ada. Jika informasi untuk tempat kerja yang sama berbeda, pilih informasi yang akan digunakan di kotak dialog konfirmasi. Catatan lama tetap dipertahankan. Konflik isi pada catatan lain dengan ID yang sama atau pada file menghentikan pemulihan sebelum perubahan diterapkan. Jika perangkat sudah memiliki catatan, pengaturan yang ada dipertahankan. Perangkat tanpa catatan mengimpor pengaturan cadangan. Persetujuan ketentuan, pilihan perekaman GPS, dan persetujuan diagnostik tidak dipindahkan; pilihan di perangkat ini tetap dipertahankan.",
     "theme": "Ubah tema"
   },
   "vi": {
     "original": "Xem bản gốc (thẻ mới)",
     "loading": "Đang tải hình ảnh…",
     "chooseLanguage": "Chọn ngôn ngữ từ danh sách.",
-    "safety": "Sao lưu riêng các ghi chép quan trọng trước khi xóa hoặc khôi phục. Khôi phục có thể thay thế dữ liệu hiện tại.",
+    "safety": "TAIPOPO 1.0.0 (18) · Xác nhận khôi phục “Giữ nguyên cài đặt và hồ sơ cũ.” Bản dựng 18 cũng hợp nhất dữ liệu và giữ lại hồ sơ hiện có. Thiết bị chưa có hồ sơ sẽ nhập cài đặt sao lưu và giữ lựa chọn GPS của thiết bị. Nếu hồ sơ trùng ID hoặc tệp bị xung đột, quá trình khôi phục dừng trước khi áp dụng thay đổi.\n\nTAIPOPO 1.0.0 (19–21) · Khôi phục gộp các bản ghi và tệp chỉ có trong bản sao lưu, đồng thời giữ nguyên bản ghi hiện có. Nếu thông tin của cùng một nơi làm việc khác nhau, hãy chọn thông tin cần dùng trong hộp xác nhận. Các bản ghi trước đây được giữ nguyên. Nếu nội dung của một bản ghi khác có cùng ID hoặc của một tệp bị xung đột, quá trình khôi phục sẽ dừng trước khi áp dụng thay đổi. Nếu thiết bị đã có bản ghi, cài đặt hiện có được giữ nguyên. Thiết bị chưa có bản ghi sẽ nhập cài đặt từ bản sao lưu. Việc chấp nhận điều khoản, lựa chọn ghi GPS và đồng ý chẩn đoán không được chuyển sang; các lựa chọn trên thiết bị này được giữ nguyên.",
     "theme": "Đổi giao diện"
   },
   "ru": {
     "original": "Открыть оригинал (новая вкладка)",
     "loading": "Загрузка изображений…",
     "chooseLanguage": "Выберите язык из списка.",
-    "safety": "Сохраните важные записи отдельно перед удалением или восстановлением. Восстановление может заменить текущие данные.",
+    "safety": "TAIPOPO 1.0.0 (18) · Подтверждение восстановления “Настройки и прежние записи сохраняются.” Сборка 18 также объединяет данные и сохраняет существующие записи. Устройство без записей импортирует настройки из резервной копии и сохраняет свой выбор GPS. При конфликте файла или записи с совпадающим ID восстановление прекращается до применения изменений.\n\nTAIPOPO 1.0.0 (19–21) · При восстановлении добавляются записи и файлы, имеющиеся только в резервной копии; существующие записи сохраняются. Если сведения об одном и том же рабочем месте различаются, выберите нужные сведения в окне подтверждения. Прежние записи сохраняются. При конфликте содержимого любой другой записи с тем же ID или файла восстановление останавливается до внесения изменений. Если на устройстве уже есть записи, существующие настройки сохраняются. На устройстве без записей импортируются настройки из резервной копии. Принятие условий, выбор записи GPS и согласие на диагностику не переносятся; сохраняются настройки выбора на этом устройстве.",
     "theme": "Сменить тему"
   },
   "tr": {
     "original": "Orijinali aç (yeni sekme)",
     "loading": "Görseller yükleniyor…",
     "chooseLanguage": "Listeden bir dil seçin.",
-    "safety": "Silmeden veya geri yüklemeden önce önemli kayıtları ayrıca yedekleyin. Geri yükleme mevcut verileri değiştirebilir.",
+    "safety": "TAIPOPO 1.0.0 (18) · Geri yükleme onayı “Ayarlar ve geçmiş kayıtlar korunur.” 18 numaralı derleme de mevcut kayıtları koruyarak verileri birleştirir. Kaydı olmayan cihaz, yedekteki ayarları alır ve kendi GPS tercihini korur. Aynı kimliğe sahip bir kayıt veya dosya çakışırsa değişiklik uygulanmadan geri yükleme durur.\n\nTAIPOPO 1.0.0 (19–21) · Geri yükleme, mevcut kayıtları koruyarak yalnızca yedekte bulunan kayıt ve dosyaları birleştirir. Aynı iş yerinin bilgileri farklıysa onay penceresinde hangi bilgilerin kullanılacağını seçin. Geçmiş kayıtlar korunur. Aynı kimliğe sahip başka bir kaydın ya da bir dosyanın içeriği çakışırsa geri yükleme hiçbir değişiklik uygulanmadan durur. Cihazda zaten kayıtlar varsa mevcut ayarlar korunur. Kayıt bulunmayan bir cihaza yedekteki ayarlar aktarılır. Koşulların kabulü, GPS kaydı seçimi ve tanılama onayı aktarılmaz; bu cihazdaki seçimler korunur.",
     "theme": "Temayı değiştir"
   },
   "ar": {
     "original": "عرض الأصل (علامة تبويب جديدة)",
     "loading": "جارٍ تحميل الصور…",
     "chooseLanguage": "اختر لغة من القائمة.",
-    "safety": "احفظ نسخة منفصلة من السجلات المهمة قبل الحذف أو الاستعادة. قد تستبدل الاستعادة البيانات الحالية.",
+    "safety": "⁦TAIPOPO 1.0.0 (18)⁩ · تأكيد الاستعادة “تُحفظ الإعدادات والسجلات السابقة.” يدمج الإصدار 18 البيانات مع إبقاء السجلات الموجودة. يستورد الجهاز الذي ليس فيه سجلات إعدادات النسخة الاحتياطية ويحتفظ بخيار GPS على الجهاز. إذا تعارض ملف أو سجل يحمل المعرّف نفسه، تتوقف الاستعادة قبل تطبيق التغييرات.\n\n⁦TAIPOPO 1.0.0 (19–21)⁩ · تدمج الاستعادة السجلات والملفات الموجودة في النسخة الاحتياطية فقط مع الحفاظ على السجلات الحالية. إذا اختلفت بيانات مكان العمل نفسه، فحدّد في نافذة التأكيد البيانات التي تريد استخدامها. تبقى السجلات السابقة كما هي. إذا تعارض محتوى سجل آخر يحمل المعرّف نفسه أو تعارض محتوى ملف، تتوقف الاستعادة قبل تطبيق أي تغيير. إذا كانت هناك سجلات على الجهاز، تُحفظ الإعدادات الحالية. تُستورد إعدادات النسخة الاحتياطية إلى الجهاز الذي لا توجد عليه سجلات. لا يتم نقل قبول الشروط أو اختيار تسجيل GPS أو الموافقة على التشخيص؛ وتُحفظ اختيارات هذا الجهاز.",
     "theme": "تغيير المظهر"
   },
   "it": {
     "original": "Apri originale (nuova scheda)",
     "loading": "Caricamento immagini…",
     "chooseLanguage": "Scegli una lingua dall’elenco.",
-    "safety": "Salva separatamente i dati importanti prima di eliminare o ripristinare. Il ripristino può sostituire i dati attuali.",
+    "safety": "TAIPOPO 1.0.0 (18) · Conferma del ripristino “Impostazioni e registri storici restano invariati.” Anche la build 18 unisce i dati mantenendo i record esistenti. Un dispositivo senza record importa le impostazioni del backup e mantiene la propria scelta GPS. Un conflitto su un file o su un record con lo stesso ID interrompe il ripristino prima dell’applicazione delle modifiche.\n\nTAIPOPO 1.0.0 (19–21) · Il ripristino unisce i record e i file presenti solo nel backup, conservando i record esistenti. Se i dati dello stesso luogo di lavoro differiscono, scegli nella finestra di conferma quali usare. I record precedenti vengono mantenuti. Un conflitto di contenuto in qualsiasi altro record con lo stesso ID o in un file interrompe il ripristino prima che vengano applicate modifiche. Se il dispositivo contiene già dei record, le impostazioni esistenti vengono conservate. Su un dispositivo senza record vengono importate le impostazioni del backup. L'accettazione delle condizioni, la scelta di registrare il GPS e il consenso alla diagnostica non vengono trasferiti; vengono mantenute le scelte di questo dispositivo.",
     "theme": "Cambia tema"
   },
   "th": {
     "original": "ดูต้นฉบับ (แท็บใหม่)",
     "loading": "กำลังโหลดรูปภาพ…",
     "chooseLanguage": "เลือกภาษาจากรายการ",
-    "safety": "สำรองบันทึกสำคัญแยกไว้ก่อนลบหรือกู้คืน การกู้คืนอาจแทนที่ข้อมูลปัจจุบัน",
+    "safety": "TAIPOPO 1.0.0 (18) · ข้อความยืนยันการกู้คืน “การตั้งค่าและบันทึกเดิมจะคงอยู่” บิลด์ 18 จะรวมข้อมูลโดยเก็บบันทึกเดิมไว้เช่นกัน อุปกรณ์ที่ยังไม่มีบันทึกจะนำเข้าการตั้งค่าจากข้อมูลสำรองและคงการตั้งค่า GPS ของเครื่อง หากข้อมูลที่มี ID เดียวกันหรือไฟล์ขัดกัน ระบบจะหยุดคืนค่าก่อนใช้การเปลี่ยนแปลง\n\nTAIPOPO 1.0.0 (19–21) · การกู้คืนจะรวมบันทึกและไฟล์ที่มีเฉพาะในข้อมูลสำรอง โดยเก็บบันทึกปัจจุบันไว้ หากข้อมูลของสถานที่ทำงานเดียวกันแตกต่างกัน ให้เลือกข้อมูลที่จะใช้ในหน้าต่างยืนยัน โดยเก็บบันทึกเดิมไว้ หากเนื้อหาของบันทึกอื่นที่มี ID เดียวกันหรือเนื้อหาของไฟล์ขัดแย้งกัน การกู้คืนจะหยุดก่อนเปลี่ยนแปลงข้อมูล หากอุปกรณ์มีบันทึกอยู่แล้ว จะเก็บการตั้งค่าปัจจุบันไว้ อุปกรณ์ที่ไม่มีบันทึกจะนำเข้าการตั้งค่าจากข้อมูลสำรอง การยอมรับข้อกำหนด ตัวเลือกการบันทึก GPS และความยินยอมด้านการวินิจฉัยจะไม่ถูกโอน โดยจะคงตัวเลือกของอุปกรณ์นี้ไว้",
     "theme": "เปลี่ยนธีม"
   }
 }

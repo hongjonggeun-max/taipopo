@@ -2,12 +2,14 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { applyManualCopy } = require('./manual-copy.cjs');
 const digest = value => crypto.createHash('sha256').update(value).digest('hex');
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 function renderManual(root, input, ui) {
 const data = structuredClone(input); delete data.contentVersion; data.schemaVersion = 4;
 const languages = data.localeOrder.map(code => ({ code, name: data.locales[code].name }));
 const locales = data.locales;
+for (const { code } of languages) applyManualCopy(code, locales[code].chapters);
 const previewFile = path.join(root, 'guide/previews.json');
 const previews = fs.existsSync(previewFile) ? JSON.parse(fs.readFileSync(previewFile, 'utf8')).previews : {};
 for (const { code } of languages) for (const image of locales[code].images) {
@@ -31,7 +33,14 @@ if (/<!--(?:LANGUAGES|PICKER|MANUAL_UI|ORIGINALS)-->/u.test(html)) throw Error('
 return { data, html };
 }
 function writeManual(root, rendered) {
-  fs.writeFileSync(path.join(root, 'guide/index.html'), rendered.html);
+  const page = path.join(root, 'guide/index.html');
+  const seo = fs.existsSync(page)
+    ? fs.readFileSync(page, 'utf8').match(/<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->/u)?.[0]
+    : undefined;
+  const html = seo && !rendered.html.includes('<!-- SEO:START -->')
+    ? rendered.html.replace('</head>', seo + '\n</head>')
+    : rendered.html;
+  fs.writeFileSync(page, html);
   fs.writeFileSync(path.join(root, 'guide/manual.json'), `${JSON.stringify(rendered.data, null, 2)}\n`);
 }
 module.exports = { renderManual, writeManual };

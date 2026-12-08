@@ -22,7 +22,7 @@ html[dir=rtl] .manual-controls select{background-position:left var(--manual-cont
 .manual-page-error,#manual-load-error{padding-block:16px;color:var(--ink);overflow-wrap:anywhere}
 .manual-page-error p,#manual-load-error p{margin-bottom:12px}
 .manual-safety,.manual-contact{margin-block:24px;max-width:75ch;line-height:1.8;overflow-wrap:anywhere}
-.manual-safety{font-size:16px;color:var(--body)}
+.manual-safety{font-size:16px;white-space:pre-line;color:var(--body)}
 .manual-contact{color:var(--teal)}
 #manual-status{font-size:16px;line-height:1.8;color:var(--body);margin-bottom:20px}
 .manual-original-link:focus-visible,.manual-open-original:focus-visible,.manual-toc a:focus-visible,.manual-controls select:focus-visible{outline:3px solid var(--teal);outline-offset:4px}

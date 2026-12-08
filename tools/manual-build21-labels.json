@@ -1,0 +1,66 @@
+{
+  "ko": {
+    "zipActions": "빌드 21 ZIP 화면에서 저장은 “백업”, 공유는 “외부 백업 만들기”, 불러오기는 “복원”를 누르세요.",
+    "currentClaimLabel": ""
+  },
+  "en": {
+    "zipActions": "On the Build 21 ZIP screen, tap “Backup” to save a ZIP, “Create external backup” to open Android’s share sheet, or “Restore” to select a backup.",
+    "currentClaimLabel": "In Build 21 the card is labelled “Expense reimbursements”."
+  },
+  "zh": {
+    "zipActions": "在版本 21 的 ZIP 界面中，点击“备份”保存、“创建外部备份”分享，或点击“恢复”选择备份。",
+    "currentClaimLabel": "版本 21 中，该卡片显示为“费用报销”。"
+  },
+  "ja": {
+    "zipActions": "ビルド21の ZIP 画面で、保存は「バックアップ」、共有は「外部バックアップを作成」、読み込みは「復元」をタップします。",
+    "currentClaimLabel": "ビルド21ではカード名が「立替経費の請求」と表示されます。"
+  },
+  "hi": {
+    "zipActions": "बिल्ड 21 की ZIP स्क्रीन पर सहेजने के लिए “बैकअप”, साझा करने के लिए “बाहरी बैकअप बनाएँ”, या बैकअप चुनने के लिए “पुनर्स्थापित करें” पर टैप करें।",
+    "currentClaimLabel": "बिल्ड 21 में कार्ड का नाम “खर्च की प्रतिपूर्ति” है।"
+  },
+  "pt": {
+    "zipActions": "Na tela ZIP da versão 21, toque em “Cópia de segurança” para salvar, “Criar backup externo” para compartilhar ou “Restaurar” para selecionar um backup.",
+    "currentClaimLabel": "Na versão 21, o cartão tem o nome “Reembolso de despesas”."
+  },
+  "es": {
+    "zipActions": "En la pantalla ZIP de la compilación 21, pulsa “Copia de seguridad” para guardar, “Crear copia de seguridad externa” para compartir o “Restaurar” para seleccionar una copia.",
+    "currentClaimLabel": "En la compilación 21, la tarjeta se llama «Reembolso de gastos»."
+  },
+  "fr": {
+    "zipActions": "Sur l’écran ZIP de la version 21, touchez “Sauvegarde” pour enregistrer, “Créer une sauvegarde externe” pour partager ou “Restaurer” pour sélectionner une sauvegarde.",
+    "currentClaimLabel": "Dans la version 21, la vignette s’intitule « Remboursement de frais »."
+  },
+  "de": {
+    "zipActions": "Tippen Sie im ZIP-Bildschirm von Build 21 zum Speichern auf “Sicherung”, zum Teilen auf “Externe Sicherung erstellen” oder zum Auswählen der Sicherung auf “Wiederherstellen”.",
+    "currentClaimLabel": "In Build 21 heißt die Karte „Kostenerstattungen“."
+  },
+  "id": {
+    "zipActions": "Di layar ZIP build 21, ketuk “Cadangan” untuk menyimpan, “Buat cadangan eksternal” untuk membagikan, atau “Pulihkan” untuk memilih cadangan.",
+    "currentClaimLabel": "Pada build 21, kartu ini berlabel “Penggantian biaya”."
+  },
+  "vi": {
+    "zipActions": "Trên màn hình ZIP của bản dựng 21, chạm “Sao lưu” để lưu, “Tạo bản sao lưu bên ngoài” để chia sẻ hoặc “Khôi phục” để chọn bản sao lưu.",
+    "currentClaimLabel": "Trong bản dựng 21, thẻ có tên “Hoàn trả chi phí”."
+  },
+  "ru": {
+    "zipActions": "На экране ZIP в сборке 21 нажмите “Резервное копирование”, чтобы сохранить архив, “Создать внешнюю резервную копию”, чтобы отправить его, или “Восстановить”, чтобы выбрать резервную копию.",
+    "currentClaimLabel": "В сборке 21 карточка называется «Возмещение расходов»."
+  },
+  "tr": {
+    "zipActions": "21 numaralı derlemenin ZIP ekranında kaydetmek için “Yedekleme”, paylaşmak için “Harici yedek oluştur”, yedeği seçmek için “Geri yükle” seçeneğine dokunun.",
+    "currentClaimLabel": "21 numaralı derlemede kartın adı “Masraf iadesi”dir."
+  },
+  "ar": {
+    "zipActions": "في شاشة ZIP في الإصدار 21، اضغط على “النسخ الاحتياطي” للحفظ، أو “إنشاء نسخة احتياطية خارجية” للمشاركة، أو “استعادة” لاختيار نسخة احتياطية.",
+    "currentClaimLabel": "تظهر البطاقة في الإصدار 21 باسم «استرداد المصروفات»."
+  },
+  "it": {
+    "zipActions": "Nella schermata ZIP della build 21, tocca “Backup” per salvare, “Crea backup esterno” per condividere o “Ripristina” per scegliere un backup.",
+    "currentClaimLabel": "Nella build 21 la scheda si chiama «Rimborsi spese»."
+  },
+  "th": {
+    "zipActions": "ในหน้า ZIP ของบิลด์ 21 ให้แตะ “สำรองข้อมูล” เพื่อบันทึก “สร้างข้อมูลสำรองภายนอก” เพื่อแชร์ หรือ “คืนค่า” เพื่อเลือกข้อมูลสำรอง",
+    "currentClaimLabel": "ในบิลด์ 21 การ์ดนี้ใช้ชื่อ “เบิกค่าใช้จ่าย”"
+  }
+}

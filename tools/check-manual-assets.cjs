@@ -2,10 +2,13 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const vm = require('node:vm');
 const { resolveManual } = require('./manual-content-export.cjs');
+const { applyManualCopy } = require('./manual-copy.cjs');
 const root = path.resolve(__dirname, '..');
 const app = path.resolve(process.argv[2] || path.join(root, '../app-current'));
 const data = require('../guide/manual.json');
+const policies = require('./privacy-content.json');
 const imagesOnly = process.argv.includes('--images-only');
 const resolved = imagesOnly ? null : resolveManual(app);
 const publicIcon = icon => icon && Object.fromEntries(['name', 'codePoint', 'color', 'colorDark', 'background', 'matchTextDirection'].map(key => [key, icon[key]]));
@@ -18,24 +21,36 @@ const rows = [...catalog.matchAll(/ManualOverview\('([^']+)',\s*\(l\)\s*=>\s*l\.
 assert.deepEqual(data.imageOrder, rows.map(r => r[1])); assert.equal(rows.length, 4);
 const html = fs.readFileSync(path.join(root, 'guide/index.html'), 'utf8');
 const ui = JSON.parse(html.match(/<script type="application\/json" id="manual-ui">([\s\S]*?)<\/script>/u)[1]);
+// Exercise the exact browser admission gate, not just exporter output parity.
+// The old 39-row settings guard rejected every valid current locale at runtime.
+const runtime = fs.readFileSync(path.join(root, 'guide/manual.js'), 'utf8');
+const validatorSource = runtime.slice(runtime.indexOf('function validateLocale('), runtime.indexOf('function makeIcon('));
+assert.ok(validatorSource.startsWith('function validateLocale('));
+const validateLocale = vm.runInNewContext(`${validatorSource}\nvalidateLocale`, { expectedOrder: data.imageOrder });
+const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/u)?.[0];
+assert.ok(footer?.includes('assets/symbol.svg') && footer.includes('TAIPOPO'));
 assert.equal(data.schemaVersion, 4); assert.ok(html.includes(data.contentVersion));
 assert.equal(sha(fs.readFileSync(path.join(root, 'guide', data.font.src))), data.font.sha256);
 assert.ok(!html.includes('manual-topic') && !html.includes('manual-search'));
 assert.ok(!/오프라인|offline|hors ligne|sin conexión|オフライン|离线|ऑफलाइन|ออฟไลน์|офлайн|çevrimdışı/iu.test(JSON.stringify(ui)));
 let checked = 0, bytes = 0, excluded = 0, previews = 0;
 for (const code of codes) {
+  validateLocale(data, code);
   const locale = data.locales[code];
   const manifestBytes = fs.readFileSync(path.join(app, locale.sourceManifest));
   assert.equal(sha(manifestBytes), locale.sourceManifestSha256);
   const manifest = JSON.parse(manifestBytes);
   excluded += Object.keys(manifest).length - 4;
   const arb = JSON.parse(fs.readFileSync(path.join(app, `lib/l10n/app_${code}.arb`), 'utf8'));
+  assert.equal(policies[code].zipBackup.restoreBehavior, arb.backupMergeNotice);
+  assert.equal(ui[code].safety, policies[code].zipBackup.versionedRestore);
   assert.equal(ui[code].title, arb.userGuideTitle); assert.equal(ui[code].intro, arb.manualIntro);
   assert.equal(ui[code].error, arb.manualImageError); assert.equal(ui[code].retry, arb.retry);
   assert.equal(locale.images.length, 4);
-  if (!imagesOnly) assert.deepEqual(locale.chapters, resolved.locales[code].chapters.map(chapter => ({ id: chapter.id, title: chapter.title, screen: chapter.screen, icon: publicIcon(chapter.icon), features: chapter.features.map(feature => ({ id: feature.id, title: feature.title, body: feature.body, notice: feature.notice, icon: publicIcon(feature.icon) })) })));
-  assert.equal(locale.chapters.length, 6); assert.equal(locale.chapters.flatMap(c => c.features).length, 113);
-  assert.equal(locale.chapters.flatMap(c => c.features).filter(f => f.notice).length, 2);
+  if (!imagesOnly) assert.deepEqual(locale.chapters, applyManualCopy(code, resolved.locales[code].chapters.map(chapter => ({ id: chapter.id, title: chapter.title, screen: chapter.screen, icon: publicIcon(chapter.icon), features: chapter.features.map(feature => ({ id: feature.id, title: feature.title, body: feature.body, notice: feature.id === 'restore' && feature.notice === arb.backupMergeNotice
+    ? ui[code].safety : feature.notice, icon: publicIcon(feature.icon) })) }))));
+  assert.equal(locale.chapters.length, 6); assert.equal(locale.chapters.flatMap(c => c.features).length, 110);
+  assert.equal(locale.chapters.flatMap(c => c.features).filter(f => f.notice).length, 4);
   assert.equal(ui[code].contents, arb.manualContentsHint);
   assert.deepEqual(fs.readdirSync(path.join(root, 'guide/images', code)).sort(), data.imageOrder.map(id => `${id}.webp`).sort());
   for (const [index, image] of locale.images.entries()) {
@@ -64,4 +79,4 @@ for (const code of codes) {
   }
 }
 assert.equal(checked, 64); assert.equal(excluded, 1968); assert.equal(previews, 32);
-console.log(`PASS: 16 locales × 6 chapters / 113 feature bodies / 2 notices; ${imagesOnly ? 'published text preserved separately; no import of unreleased app changes' : 'exact current ARB/generated Dart text and icon metadata'}; ${checked} byte-identical app WebPs (${bytes} bytes), ${previews} web-only previews; ${excluded} archives excluded.`);
+console.log(`PASS: 16 locales × 6 chapters / 110 feature bodies / 4 notices; ${imagesOnly ? 'image provenance checked separately from the text import' : 'ARB/generated Dart source with reviewed web copy and original icon metadata'}; ${checked} byte-identical app WebPs (${bytes} bytes), ${previews} web-only previews; ${excluded} archives excluded.`);

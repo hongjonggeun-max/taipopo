@@ -14,7 +14,7 @@ const chrome={
   ko:{skip:'본문으로 이동',home:'홈',guide:'사용 안내',support:'고객지원',privacy:'개인정보 안내',nav:'주 메뉴',theme:'다크 모드로 변경',language:'언어'},
   pt:{skip:'Pular para o conteúdo',home:'Início',guide:'Guia do usuário',support:'Suporte',privacy:'Privacidade',nav:'Navegação principal',theme:'Ativar modo escuro',language:'Idioma'},
   ru:{skip:'Перейти к содержимому',home:'Главная',guide:'Руководство',support:'Поддержка',privacy:'Конфиденциальность',nav:'Основная навигация',theme:'Включить тёмную тему',language:'Язык'},
-  th:{skip:'ข้ามไปยังเนื้อหา',home:'หน้าหลัก',guide:'คู่มือผู้ใช้',support:'ติดต่อช่วยเหลือ',privacy:'ความเป็นส่วนตัว',nav:'การนำทางหลัก',theme:'เปลี่ยนเป็นโหมดมืด',language:'ภาษา'},
+  th:{skip:'ข้ามไปยังเนื้อหา',home:'หน้าหลัก',guide:'คู่มือผู้ใช้',support:'ความช่วยเหลือ',privacy:'ความเป็นส่วนตัว',nav:'การนำทางหลัก',theme:'เปลี่ยนเป็นโหมดมืด',language:'ภาษา'},
   tr:{skip:'İçeriğe geç',home:'Ana sayfa',guide:'Kullanım kılavuzu',support:'Destek',privacy:'Gizlilik',nav:'Ana gezinme',theme:'Koyu modu aç',language:'Dil'},
   vi:{skip:'Chuyển đến nội dung',home:'Trang chủ',guide:'Hướng dẫn sử dụng',support:'Hỗ trợ',privacy:'Quyền riêng tư',nav:'Điều hướng chính',theme:'Bật chế độ tối',language:'Ngôn ngữ'},
   zh:{skip:'跳转到正文',home:'首页',guide:'使用指南',support:'支持',privacy:'隐私',nav:'主导航',theme:'切换到深色模式',language:'语言'}
@@ -104,7 +104,7 @@ function validateLocale(data, code) {
     if (['guide-settlement', 'guide-report'].includes(image.id) && !image.preview) throw Error('Missing web preview');
     if (image.preview && (!['guide-settlement', 'guide-report'].includes(image.id) || image.preview.src !== `previews/${code}/${image.id}.webp` || image.preview.sourceSha256 !== image.sha256 || !/^[a-f0-9]{64}$/u.test(image.preview.sha256) || image.preview.width !== image.width || !Number.isInteger(image.preview.height) || image.preview.height <= 0 || image.preview.height >= image.height || image.preview.targets?.length !== image.targets.length)) throw Error('Invalid web preview');
   }
-  const counts = [10, 27, 9, 6, 22, 39];
+  const counts = [10, 27, 9, 6, 22, 36];
   if (item.chapters?.length !== 6 || item.chapters.some((chapter, index) => !chapter.title || chapter.id !== `manual-category-${index}` || chapter.features?.length !== counts[index] || chapter.features.some(feature => !feature.id || !feature.title || !feature.body || feature.notice !== null && typeof feature.notice !== 'string'))) throw Error('Incomplete manual chapters');
   if (JSON.stringify(item.chapters.flatMap(chapter => chapter.screen ? [chapter.screen] : [])) !== JSON.stringify(expectedOrder)) throw Error('Invalid chapter images');
   return item;
