@@ -168,9 +168,11 @@ function renderPolicy(policy) {
     if (number === 5) section.lines.push(copy.splitBackup);
   }
 
-  if (!title || metadata.length < 3 || sections.length < 8) {
+  const revisionIndex = metadata.findIndex((line) => line.includes(policy.revisionDate));
+  if (!title || metadata.length < 3 || sections.length < 8 || revisionIndex < 0) {
     throw new Error('Privacy policy source is incomplete.');
   }
+  metadata[revisionIndex] = metadata[revisionIndex].replace(policy.revisionDate, webDisclosures.privacyRevisionDate);
 
   const html = [
     renderBuild17Access(policy.locale),
