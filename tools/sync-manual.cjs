@@ -24,8 +24,7 @@ const resolvedManual = resolveManual(app);
 if (JSON.stringify(resolvedManual.localeOrder) !== JSON.stringify(languages.map(l => l.code))) throw Error('Manual locale order differs');
 const publicIcon = icon => icon && Object.fromEntries(['name', 'codePoint', 'color', 'colorDark', 'background', 'matchTextDirection'].map(key => [key, icon[key]]));
 const policies = require('./privacy-content.json');
-const publicChapters = code => resolvedManual.locales[code].chapters.map(chapter => ({ id: chapter.id, title: chapter.title, screen: chapter.screen, icon: publicIcon(chapter.icon), features: chapter.features.map(feature => ({ id: feature.id, title: feature.title, body: feature.body, notice: feature.id === 'restore' && feature.notice === policies[code].zipBackup.restoreBehavior
-    ? policies[code].zipBackup.versionedRestore : feature.notice, icon: publicIcon(feature.icon) })) }));
+const publicChapters = code => resolvedManual.locales[code].chapters.map(chapter => ({ id: chapter.id, title: chapter.title, screen: chapter.screen, icon: publicIcon(chapter.icon), features: chapter.features.map(feature => ({ id: feature.id, title: feature.title, body: feature.body, notice: feature.notice, icon: publicIcon(feature.icon) })) }));
 const webText = require('./manual-web-text.json');
 const locales = {};
 const ui = {};
@@ -39,8 +38,8 @@ for (const { code, name } of languages) {
   if (a.backupMergeNotice !== policies[code]?.zipBackup.restoreBehavior) {
     throw Error(`Sync the versioned privacy copy before exporting the manual: ${code}`);
   }
-  webText[code].safety = policies[code].zipBackup.versionedRestore;
-  ui[code] = { ...webText[code], name, title: a.userGuideTitle, intro: a.manualIntro, contents: a.manualContentsHint, retry: a.retry, error: a.manualImageError };
+  const { theme, ...controls } = webText[code];
+  ui[code] = { ...controls, safety: '', theme, name, title: a.userGuideTitle, intro: a.manualIntro, contents: a.manualContentsHint, retry: a.retry, error: a.manualImageError };
   const images = overviews.map((overview, index) => {
     const record = manifest[overview.id];
     const asset = `assets/manual/${code}/${overview.id}.webp`;
@@ -69,7 +68,6 @@ for (const copy of copies) {
   if (digest(fs.readFileSync(copy.target)) !== copy.sha256) throw Error('Copied image bytes changed');
 }
 writeManual(root, rendered);
-fs.writeFileSync(path.join(__dirname, 'manual-web-text.json'), `${JSON.stringify(webText, null, 2)}\n`);
 // Keep the optional GPS-only refresh source aligned with this exact export.
 const gpsGuidance = {}, gpsScope = {};
 for (const { code } of languages) {

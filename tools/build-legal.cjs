@@ -5,11 +5,10 @@ const root = path.resolve(__dirname, '..');
 const policies = require('./privacy-content.json');
 const { reviewDate } = require('./website-disclosures.json');
 const { escapeHtml, officialKoreanPolicyUrl, renderPolicy, renderTerms, renderDeletion, renderSupportProcessing } = require('./privacy-page.cjs');
-const recordNotices = require('./record-tool-notices.json');
 const webCopy = require('./web-copy.json');
 const homeCopy = require('./home-copy.json');
 const { localizeShell } = require('./site-copy.cjs');
-const { applyHomepageBackupNotices } = require('./home-backup-notice.cjs');
+const { applyHomepageNotices } = require('./home-backup-notice.cjs');
 
 function preserveLocaleNavigation(html, prefix) {
   html = html.replace(/(<nav\b[^>]*>)([\s\S]*?)(<\/nav>)/u, (_, open, links, close) =>
@@ -64,13 +63,6 @@ function updateSet(code, prefix) {
       html = html.replace(/<section\b[^>]*data-gps-version-notice="[^"]*"[^>]*>[\s\S]*?<\/section>/gu, '');
       if (!prefix) html = html.replaceAll('href="../documents/build-17/"', 'href="../ko/documents/build-17/"');
     }
-    if (relative === 'index.html') {
-      const notice = recordNotices[code];
-      const paragraphs = notice.paragraphs.map((text, index) => index === 2 ? homeCopy[code].financialNotice ?? text : text);
-      const section = `<section class="glass" id="record-tool-notice"><h2>${escapeHtml(notice.title)}</h2>${paragraphs.flatMap(text => text.split('\n\n')).map(text => `<p>${escapeHtml(text)}</p>`).join('')}</section>`;
-      if (!/<section\b[^>]*id="record-tool-notice"/u.test(html)) throw new Error(`Missing record notice: ${code}`);
-      html = html.replace(/<section\b[^>]*id="record-tool-notice"[^>]*>[\s\S]*?<\/section>/u, section);
-    }
     if (relative === 'support/index.html') {
       html = html.replace(/<section class="glass" data-support-processing="[^"]*">[\s\S]*?<\/section>/gu, '');
       html = html.replace(/<section class="glass" data-web-review="[^"]*">[\s\S]*?<\/section>/gu, '');
@@ -119,5 +111,5 @@ function updateSet(code, prefix) {
 
 for (const code of Object.keys(policies)) updateSet(code, code);
 updateSet('ko', '');
-applyHomepageBackupNotices(root);
+applyHomepageNotices(root);
 console.log('Updated policy/support notices and 16 localized terms/deletion drafts plus Korean root routes. No deployment.');

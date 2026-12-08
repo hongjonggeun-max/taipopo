@@ -5,11 +5,15 @@ const crypto = require('node:crypto');
 const vm = require('node:vm');
 const { resolveManual } = require('./manual-content-export.cjs');
 const { applyManualCopy } = require('./manual-copy.cjs');
+const { restoreParagraphs } = require('./backup-copy.cjs');
+const build21 = require('./manual-build21-labels.json');
 const root = path.resolve(__dirname, '..');
 const app = path.resolve(process.argv[2] || path.join(root, '../app-current'));
 const data = require('../guide/manual.json');
 const policies = require('./privacy-content.json');
 const imagesOnly = process.argv.includes('--images-only');
+const build21Flag = process.argv.indexOf('--build21-l10n');
+const build21L10n = build21Flag === -1 ? null : path.resolve(process.argv[build21Flag + 1]);
 const resolved = imagesOnly ? null : resolveManual(app);
 const publicIcon = icon => icon && Object.fromEntries(['name', 'codePoint', 'color', 'colorDark', 'background', 'matchTextDirection'].map(key => [key, icon[key]]));
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
@@ -42,13 +46,19 @@ for (const code of codes) {
   const manifest = JSON.parse(manifestBytes);
   excluded += Object.keys(manifest).length - 4;
   const arb = JSON.parse(fs.readFileSync(path.join(app, `lib/l10n/app_${code}.arb`), 'utf8'));
+  const { buttons, zipActions } = build21[code];
+  const buttonKeys = ['backup', 'backupFileShare', 'restore'];
+  assert.deepEqual([...zipActions.matchAll(/\{(\w+)\}/gu)].map(match => match[1]).sort(), buttonKeys, code);
+  if (build21L10n) {
+    const released = JSON.parse(fs.readFileSync(path.join(build21L10n, `app_${code}.arb`), 'utf8'));
+    for (const key of buttonKeys) assert.equal(buttons[key], released[key], `Build 21 ${code}/${key}`);
+  }
   assert.equal(policies[code].zipBackup.restoreBehavior, arb.backupMergeNotice);
-  assert.equal(ui[code].safety, policies[code].zipBackup.versionedRestore);
+  assert.equal(ui[code].safety, restoreParagraphs(code, policies[code].zipBackup).join('\n\n'));
   assert.equal(ui[code].title, arb.userGuideTitle); assert.equal(ui[code].intro, arb.manualIntro);
   assert.equal(ui[code].error, arb.manualImageError); assert.equal(ui[code].retry, arb.retry);
   assert.equal(locale.images.length, 4);
-  if (!imagesOnly) assert.deepEqual(locale.chapters, applyManualCopy(code, resolved.locales[code].chapters.map(chapter => ({ id: chapter.id, title: chapter.title, screen: chapter.screen, icon: publicIcon(chapter.icon), features: chapter.features.map(feature => ({ id: feature.id, title: feature.title, body: feature.body, notice: feature.id === 'restore' && feature.notice === arb.backupMergeNotice
-    ? ui[code].safety : feature.notice, icon: publicIcon(feature.icon) })) }))));
+  if (!imagesOnly) assert.deepEqual(locale.chapters, applyManualCopy(code, resolved.locales[code].chapters.map(chapter => ({ id: chapter.id, title: chapter.title, screen: chapter.screen, icon: publicIcon(chapter.icon), features: chapter.features.map(feature => ({ id: feature.id, title: feature.title, body: feature.body, notice: feature.notice, icon: publicIcon(feature.icon) })) }))));
   assert.equal(locale.chapters.length, 6); assert.equal(locale.chapters.flatMap(c => c.features).length, 110);
   assert.equal(locale.chapters.flatMap(c => c.features).filter(f => f.notice).length, 4);
   assert.equal(ui[code].contents, arb.manualContentsHint);
@@ -79,4 +89,5 @@ for (const code of codes) {
   }
 }
 assert.equal(checked, 64); assert.equal(excluded, 1968); assert.equal(previews, 32);
+if (build21L10n) console.log('PASS: 48 backup and restore button labels match the released Build 21 ARBs.');
 console.log(`PASS: 16 locales × 6 chapters / 110 feature bodies / 4 notices; ${imagesOnly ? 'image provenance checked separately from the text import' : 'ARB/generated Dart source with reviewed web copy and original icon metadata'}; ${checked} byte-identical app WebPs (${bytes} bytes), ${previews} web-only previews; ${excluded} archives excluded.`);

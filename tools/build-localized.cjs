@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const policies = require('./privacy-content.json');
-const recordNotices = require('./record-tool-notices.json');
+const { homeBackupNotice, recordToolNotice } = require('./home-backup-notice.cjs');
 const { brandImages } = require('./site-brand.cjs');
 const {
   renderPolicy,
@@ -47,8 +47,7 @@ for (const [code, t] of Object.entries(locales)) {
     return `<!doctype html><html lang="${code}" dir="${t.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(description)}"><title>${documentTitle}</title><link rel="icon" href="${up}assets/symbol.svg"><link rel="stylesheet" href="${up}styles.css"><link rel="stylesheet" href="${up}language.css"><script src="${up}site.js" defer></script></head><body><main class="wrap">${nav}`;
   };
   const footer = `<footer><p>${esc(t.footer)}</p><small>TAIPOPO · ${esc(t.release)}</small></footer></main></body></html>`;
-  const recordNotice = `<section class="glass" id="record-tool-notice"><h2>${esc(recordNotices[code].title)}</h2>${recordNotices[code].paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`;
-  const home = `${shell()}<section class="page-intro"><span class="eyebrow">TAIPOPO</span><h1>${esc(t.title)}</h1><p>${esc(t.intro)}</p><p>${esc(t.storage)}</p><a class="button primary" href="../guide/?lang=${code}">${esc(t.openGuide)}</a></section><section id="features" class="feature-grid"><article class="glass compact-card"><h2>${esc(t.records)}</h2><p>${esc(t.recordsText)}</p></article><article class="glass compact-card"><h2>${esc(t.photos)}</h2><p>${esc(t.photosText)}</p></article><article class="glass compact-card"><h2>${esc(t.settlements)}</h2><p>${esc(t.settlementsText)}</p></article></section><section class="glass compact-card compact-support"><h2>${esc(t.help)}</h2><a href="support/">${esc(t.support)}</a> · <a href="mailto:taipopo.app@gmail.com">${esc(t.contact)}</a></section>${recordNotice}${footer}`;
+  const home = `${shell()}<section class="page-intro"><span class="eyebrow">TAIPOPO</span><h1>${esc(t.title)}</h1><p>${esc(t.intro)}</p><p>${esc(t.storage)}</p>${homeBackupNotice(code)}<a class="button primary" href="../guide/?lang=${code}">${esc(t.openGuide)}</a></section><section id="features" class="feature-grid"><article class="glass compact-card"><h2>${esc(t.records)}</h2><p>${esc(t.recordsText)}</p></article><article class="glass compact-card"><h2>${esc(t.photos)}</h2><p>${esc(t.photosText)}</p></article><article class="glass compact-card"><h2>${esc(t.settlements)}</h2><p>${esc(t.settlementsText)}</p></article></section><section class="glass compact-card compact-support"><h2>${esc(t.help)}</h2><a href="support/">${esc(t.support)}</a> · <a href="mailto:taipopo.app@gmail.com">${esc(t.contact)}</a></section>${recordToolNotice(code)}${footer}`;
   const support = `${shell(true,'support')}<section class="page-intro"><h1>${esc(t.support)}</h1><p>${esc(t.help)}</p><p><a href="mailto:taipopo.app@gmail.com">${esc(t.contact)}: taipopo.app@gmail.com</a></p><a class="button primary" href="../../guide/?lang=${code}">${esc(t.openGuide)}</a></section>${footer}`;
   const policy = renderPolicy(policies[code]);
   const privacy = `${shell(true,'privacy')}<section class="page-intro"><h1>${esc(policy.title)}</h1></section><div class="policy-content">${policy.html}</div>${footer}`;

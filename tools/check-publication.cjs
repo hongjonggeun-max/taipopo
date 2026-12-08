@@ -4,24 +4,43 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const data = require('./privacy-content.json');
 const review = require('./website-disclosures.json');
-const { renderInline, renderPolicy, renderDeletion, renderSupportProcessing } = require('./privacy-page.cjs');
+const { escapeHtml, renderInline, renderPolicy, renderDeletion, renderSupportProcessing } = require('./privacy-page.cjs');
+const { backupParagraphs, restoreParagraphs } = require('./backup-copy.cjs');
 const firebase = require('./firebase-web-text.json');
 const copy = require('./web-copy.json');
 assert.deepEqual(Object.keys(review.locales).sort(), Object.keys(data).sort());
+
+function checkHomeRestore(html, code, route, zip) {
+  const backup = [...html.matchAll(/<p data-current-backup="([a-z]+)">([\s\S]*?)<\/p>/gu)];
+  const notices = [...html.matchAll(/<section\b[^>]*id="record-tool-notice"[^>]*>([\s\S]*?)<\/section>/gu)];
+  assert.equal(backup.length, 1, `${route}: backup feature notice`);
+  assert.equal(notices.length, 1, `${route}: before-use notice`);
+  assert.equal(backup[0][1], code, route);
+  assert.ok(backup[0].index < notices[0].index, route);
+  assert.deepEqual(backup[0][2].split('<br><br>'),
+    [...backupParagraphs(code, zip).map(renderInline), escapeHtml(copy[code].splitBackup)], route);
+  for (const paragraph of restoreParagraphs(code, zip)) {
+    const text = escapeHtml(paragraph);
+    assert.equal(notices[0][1].split(`<p>${text}</p>`).length - 1, 1, `${route}: ${paragraph}`);
+    assert.equal(html.split(text).length - 1, 2, `${route}: ${paragraph}`);
+  }
+}
+
 let count = 0;
 for (const [code, policy] of Object.entries(data)) {
   assert.equal(policy.locale, code);
   const text = review.locales[code];
-  for (const key of ['heading', 'scope', 'qrLegacy', 'qrCandidate', 'international', 'otherInternational', 'deletion', 'accountScope', 'localConfig', 'gpsChoice', 'gpsCache', 'currentBackup', 'crashDeletion']) assert.ok(text[key]?.trim(), `${code}: ${key}`);
+  for (const key of ['heading', 'scope', 'qrLegacy', 'qrCandidate', 'international', 'otherInternational', 'deletion', 'accountScope', 'localConfig', 'gpsChoice', 'gpsCache', 'backupSharing', 'legacyDriveBackup', 'crashDeletion']) assert.ok(text[key]?.trim(), `${code}: ${key}`);
   assert.ok(!text.scope.includes('1.0.0+21') && !text.qrCandidate.includes('1.0.0+21'), code);
   assert.ok(text.qrLegacy.includes('ML Kit') && text.qrCandidate.includes('ZXing'), code);
   assert.ok(policy.body.includes(policy.revisionDate), code);
   assert.equal(policy.zipBackup.version, review.zipBackupVersion, code);
   assert.equal(review.zipBackupVersion, '1.0.0 (19–21)');
-  assert.ok(policy.zipBackup.versionedRestore.startsWith(text.restoreConfirmationPlay18 + ' ' + copy[code].restore18 + '\n\n'), code);
-  assert.ok(policy.zipBackup.versionedRestore.endsWith(policy.zipBackup.restoreBehavior), code);
+  for (const value of [text.restoreConfirmationPlay18, copy[code].restore18, policy.zipBackup.restoreBehavior]) {
+    assert.ok(value?.trim(), code);
+  }
   assert.ok(policy.body.includes(policy.zipBackup.privacy) && policy.deletion.body.includes(policy.zipBackup.privacy), code);
-  assert.ok(text.gpsCache.includes('GPS') && text.currentBackup.includes('appDataFolder') && text.crashDeletion.includes('FID'), code);
+  assert.ok(text.gpsCache.includes('GPS') && text.legacyDriveBackup.includes('appDataFolder') && text.crashDeletion.includes('FID'), code);
   const resetRoute = policy.deletion.body.split('\n').find((line) => line.split(' > ').length === 3);
   assert.ok(resetRoute, code);
   assert.ok(!policy.deletion.body.split('\n').some((line) => line.split(' > ').length > 3), code);
@@ -29,7 +48,7 @@ for (const [code, policy] of Object.entries(data)) {
   assert.ok(privacy.includes(renderPolicy(policy).html), `Reviewed policy missing: ${code}`);
   for (const value of [text.scope, text.qrLegacy, text.qrCandidate, text.deletion, copy[code].release,
     copy[code].address, copy[code].cameraAddress, copy[code].location, ...Object.values(firebase[code]),
-    ...text.currentBackup.split('\n\n'), ...text.crashDeletion.split('\n\n')]) {
+    ...backupParagraphs(code, policy.zipBackup), ...text.crashDeletion.split('\n\n')]) {
     assert.ok(privacy.includes(renderInline(value)), `Published fact missing: ${code}/${value}`);
   }
   const support = fs.readFileSync(path.join(root, code, 'support/index.html'), 'utf8');
@@ -42,6 +61,7 @@ for (const [code, policy] of Object.entries(data)) {
   }
   for (const route of ['', 'support/', 'privacy/', 'deletion/', 'terms/']) {
     const html = fs.readFileSync(path.join(root, code, route, 'index.html'), 'utf8');
+    if (!route) checkHomeRestore(html, code, `/${code}/`, policy.zipBackup);
     assert.equal((html.match(/rel="canonical"/gu) || []).length, 1, `${code}/${route}: canonical`);
     // This policy publication does not revise the existing terms or unrelated home pages.
     if (['privacy/', 'deletion/', 'support/'].includes(route)) {
@@ -63,6 +83,7 @@ for (const [code, policy] of Object.entries(data)) {
   }
 }
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+checkHomeRestore(home, 'ko', '/', data.ko.zipBackup);
 assert.ok(home.includes('<title>TAIPOPO(타이포포)'));
 const schema = JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/u)[1]);
 assert.equal(schema['@type'], 'WebSite'); assert.equal(schema.name, 'TAIPOPO(타이포포)');
@@ -77,4 +98,4 @@ for (const url of urls) {
   assert.ok(html.includes(`rel="canonical" href="${url}"`), `Noncanonical sitemap URL: ${url}`);
 }
 assert.ok(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8').includes('Sitemap: https://taipopo.app/sitemap.xml'));
-console.log(`PASS: ${count} locale pages, version-qualified processing, deletion/mail notices, canonical/hreflang, Korean brand schema and 65 sitemap URLs.`);
+console.log(`PASS: ${count} locale pages, matching build-specific restore copy in both locations on 17 home routes, version-qualified processing, deletion/mail notices, canonical/hreflang, Korean brand schema and 65 sitemap URLs.`);

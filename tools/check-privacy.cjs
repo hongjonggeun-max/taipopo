@@ -8,6 +8,7 @@ const arbDir = path.resolve(
 const policies = require('./privacy-content.json');
 const { renderInline, renderPolicy } = require('./privacy-page.cjs');
 const webDisclosures = require('./website-disclosures.json');
+const { backupParagraphs } = require('./backup-copy.cjs');
 const firebase = require('./firebase-web-text.json');
 const copy = require('./web-copy.json');
 const codes = [
@@ -83,7 +84,7 @@ for (const code of codes) {
     '<div class="policy-content">',
     ...[copy[code].address, copy[code].cameraAddress, copy[code].location,
       ...Object.values(firebase[code]),
-      ...webDisclosures.locales[code].currentBackup.split('\n\n'),
+      ...backupParagraphs(code, source.zipBackup),
       webDisclosures.locales[code].crashDeletion].map(renderInline),
   ]) {
     if (!html.includes(required)) {

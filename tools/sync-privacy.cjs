@@ -27,11 +27,8 @@ const codes = [
 const policies = {};
 const existingPolicies = require('./privacy-content.json');
 const disclosures = require('./website-disclosures.json');
-const webCopy = require('./web-copy.json');
 const zipBackupVersion = disclosures.zipBackupVersion;
 const recordNotices = require('./record-tool-notices.json');
-const oldKoreanRecord = [...recordNotices.ko.paragraphs];
-const oldKoreanBackup = disclosures.locales.ko.currentBackup;
 
 for (const code of codes) {
   const source = JSON.parse(
@@ -58,13 +55,6 @@ for (const code of codes) {
   ) {
     throw new Error(`Incomplete privacy policy fields: ${code}`);
   }
-  const play18Confirmation = disclosures.locales[code].restoreConfirmationPlay18;
-  if (!play18Confirmation?.trim() || !source.backupMergeNotice?.trim()) {
-    throw new Error('Missing restore version guidance: ' + code);
-  }
-  const appVersion = 'TAIPOPO ' + zipBackupVersion;
-  const currentVersion = code === 'ar' ? '\u2066' + appVersion + '\u2069' : appVersion;
-  const versionedRestore = play18Confirmation + ' ' + webCopy[code].restore18 + '\n\n' + currentVersion + ' · ' + source.backupMergeNotice;
   policies[code] = {
     locale: code,
     effectiveDate,
@@ -80,7 +70,6 @@ for (const code of codes) {
       restore: source.externalBackupRestoreActionSubtitle,
       privacy: source.backupZipPrivacy,
       restoreBehavior: source.backupMergeNotice,
-      versionedRestore,
     },
     deletion: {
       body: source.dataDeleteGuideBody,
@@ -106,17 +95,27 @@ for (const code of codes) {
   }
   policies[code].websiteNotice = { heading, paragraphs };
   disclosures.locales[code].localConfig = ads;
-  for (const key of ['backupSharingNotice', 'backupMergeNotice', 'backupGpsAddressNotice', 'recordProtectionNotice', 'manualAddressLookupChoice', 'manualPurposeWorkplaceGpsAddress']) {
+  for (const key of ['backupSharingNotice', 'backupMergeNotice', 'legacyDriveBackupNotice', 'backupGpsAddressNotice', 'recordProtectionNotice', 'manualAddressLookupChoice', 'manualPurposeWorkplaceGpsAddress']) {
     if (!source[key]?.trim()) throw new Error(`Missing current app copy: ${code}/${key}`);
   }
   // Public guidance uses the same localized semantics as the reviewed app.
   // Preserve dates and historical build-17 documents independently.
-  disclosures.locales[code].currentBackup = [source.backupSharingNotice, versionedRestore, source.legacyDriveBackupNotice].join('\n\n');
+  disclosures.locales[code].backupSharing = source.backupSharingNotice;
+  disclosures.locales[code].legacyDriveBackup = source.legacyDriveBackupNotice;
   disclosures.locales[code].gpsChoice = source.manualAddressLookupChoice;
   disclosures.locales[code].gpsCache = [source.backupGpsAddressNotice, source.manualPurposeWorkplaceGpsAddress].join('\n\n');
-  recordNotices[code].paragraphs = source.recordProtectionNotice.split('\n\n').map(
-    (paragraph) => paragraph === source.backupMergeNotice ? versionedRestore : paragraph,
-  );
+  const references = new Map([
+    [source.backupMergeNotice, 'versionedRestore'],
+    [source.backupSharingNotice, 'backupSharing'],
+  ]);
+  const recordParagraphs = source.recordProtectionNotice.split('\n\n');
+  for (const [text, reference] of references) {
+    if (recordParagraphs.filter(paragraph => paragraph === text).length !== 1) {
+      throw new Error(`Expected one record notice paragraph for ${code}/${reference}`);
+    }
+  }
+  recordNotices[code].paragraphs = recordParagraphs.map(paragraph =>
+    references.has(paragraph) ? { source: references.get(paragraph) } : paragraph);
 }
 
 fs.writeFileSync(
@@ -126,9 +125,4 @@ fs.writeFileSync(
 disclosures.zipBackupVersion = zipBackupVersion;
 fs.writeFileSync(path.join(__dirname, 'website-disclosures.json'), `${JSON.stringify(disclosures, null, 2)}\n`);
 fs.writeFileSync(path.join(__dirname, 'record-tool-notices.json'), `${JSON.stringify(recordNotices, null, 2)}\n`);
-const english = require('./english-text.json');
-for (const text of [...oldKoreanRecord, oldKoreanBackup]) delete english[text];
-recordNotices.ko.paragraphs.forEach((text, index) => { english[text] = recordNotices.en.paragraphs[index]; });
-english[disclosures.locales.ko.currentBackup] = disclosures.locales.en.currentBackup;
-fs.writeFileSync(path.join(__dirname, 'english-text.json'), `${JSON.stringify(english, null, 2)}\n`);
 console.log(`Exported ${codes.length} localized privacy policies.`);

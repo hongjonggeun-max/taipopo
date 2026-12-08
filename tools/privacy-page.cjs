@@ -1,6 +1,7 @@
 const officialKoreanPolicyUrl =
   'https://taipopo.app/ko/privacy/';
 const webDisclosures = require('./website-disclosures.json');
+const { backupParagraphs, restoreParagraphs } = require('./backup-copy.cjs');
 const firebase = require('./firebase-web-text.json');
 const webCopy = require('./web-copy.json');
 const { renderBuild17Access } = require('./build17-access.cjs');
@@ -158,13 +159,12 @@ function renderPolicy(policy) {
   serviceLines[0] = service.slice(0, -legacyEnd.length).trimEnd();
   location.lines = [device, gps, copy.address, copy.cameraAddress, exif, ...serviceLines, copy.location].flatMap(line => line.split('\n'));
 
-  for (const [number, fields] of [[5, ['currentBackup']], [6, ['crashDeletion']]]) {
+  for (const [number, paragraphs] of [[5, backupParagraphs(policy.locale, policy.zipBackup)], [6, [review.crashDeletion]]]) {
     const section = sections.find((entry) => entry.heading.startsWith(`${number}. `));
-    if (!section || fields.some((field) => !review[field]?.trim())) {
+    if (!section || paragraphs.some(paragraph => !paragraph?.trim())) {
       throw new Error(`Missing reviewed privacy details: ${policy.locale}/${number}`);
     }
-    section.lines.push('', ...fields.flatMap((field) =>
-      field === 'currentBackup' ? [...review[field].split('\n\n'), ''] : [review[field], '']));
+    section.lines.push('', ...paragraphs, '');
     if (number === 5) section.lines.push(copy.splitBackup);
   }
 
@@ -198,7 +198,7 @@ function renderPolicy(policy) {
 function renderTerms(policy) {
   const terms = policy.terms;
   const copy = webCopy[policy.locale];
-  const lines = terms.body.replace(policy.zipBackup.restoreBehavior, policy.zipBackup.versionedRestore)
+  const lines = terms.body.replace(policy.zipBackup.restoreBehavior, restoreParagraphs(policy.locale, policy.zipBackup).join('\n\n'))
     .replace(reviewedDisclosure(policy).gpsChoice, `${copy.address}\n\n${copy.location}`)
     .replaceAll('{effectiveDate}', terms.effectiveDate).split('\n');
   const title = lines.shift();
@@ -223,7 +223,7 @@ function renderDeletion(policy) {
   const review = reviewedDisclosure(policy);
   // Publish the review date without inventing a new legal effective date.
   const body = policy.deletion.body
-    .replace(policy.zipBackup.restoreBehavior, policy.zipBackup.versionedRestore).split('\n')
+    .replace(policy.zipBackup.restoreBehavior, restoreParagraphs(policy.locale, policy.zipBackup).join('\n\n')).split('\n')
     .filter((line) => !line.includes('{effectiveDate}')).join('\n');
   const lines = body.split('\n');
   const title = lines.shift();
@@ -239,10 +239,10 @@ function renderDeletion(policy) {
     } else current.lines.push(line);
   }
   sections.push(current);
-  for (const [number, field] of [[5, 'currentBackup'], [7, 'crashDeletion']]) {
+  for (const [number, paragraphs] of [[5, backupParagraphs(policy.locale, policy.zipBackup)], [7, [review.crashDeletion]]]) {
     const section = sections.find((entry) => entry.heading?.startsWith(`${number}. `));
-    if (!section || !review[field]?.trim()) throw new Error(`Missing reviewed deletion details: ${policy.locale}/${number}`);
-    section.lines.push('', ...(field === 'currentBackup' ? review[field].split('\n\n') : [review[field]]));
+    if (!section || paragraphs.some(paragraph => !paragraph?.trim())) throw new Error(`Missing reviewed deletion details: ${policy.locale}/${number}`);
+    section.lines.push('', ...paragraphs);
     if (number === 7) {
       section.lines.push(...firebaseTiming(policy.locale),
         'https://firebase.google.com/support/privacy · https://firebase.google.com/docs/projects/manage-installations');
