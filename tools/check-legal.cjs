@@ -7,9 +7,8 @@ const { renderTerms, renderDeletion, renderSupportProcessing } = require('./priv
 let checked = 0;
 for (const [code, policy] of Object.entries(policies)) {
   const app = JSON.parse(fs.readFileSync(path.join(arbDir, `app_${code}.arb`), 'utf8'));
-  if (policy.noticeVersion !== '2026-11-07' || policy.processingNotice !== app.privacyPolicyProcessingNotice ||
-      // Terms retain their separately reviewed published body in this privacy update.
-      !policy.terms.body?.trim() || policy.terms.effectiveDate !== app.policyEffectiveDate ||
+  if (policy.noticeVersion !== app.privacyPolicyNoticeVersion || policy.processingNotice !== app.privacyPolicyProcessingNotice ||
+      policy.terms.body !== app.termsOfUseBody || policy.terms.effectiveDate !== app.policyEffectiveDate ||
       policy.terms.reviewNotice !== app.termsOfUseReviewNotice || policy.effectiveDate !== '2026-08-23') {
     throw new Error(`App/web legal body, date or review version drift: ${code}`);
   }
@@ -22,6 +21,10 @@ for (const [code, policy] of Object.entries(policies)) {
   const support = fs.readFileSync(path.join(root, code, 'support/index.html'), 'utf8');
   if (!support.includes(renderSupportProcessing(policy))) throw new Error(`Received-email notice missing: ${code}`);
   const terms = fs.readFileSync(path.join(root, code, 'terms/index.html'), 'utf8');
+  for (const html of [terms, deletion]) {
+    const nav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/u)?.[0];
+    if (!nav?.includes('href="../privacy/"') || /href="\.\/" aria-current="page"/u.test(nav)) throw new Error(`Wrong top privacy route: ${code}`);
+  }
   if (!terms.includes(renderTerms(policy).html) || terms.includes('{effectiveDate}') ||
       !terms.includes(`lang="${code}" dir="${code === 'ar' ? 'rtl' : 'ltr'}"`)) {
     throw new Error(`Incomplete terms draft: ${code}`);
@@ -30,12 +33,14 @@ for (const [code, policy] of Object.entries(policies)) {
     if (!terms.includes(`href="../../${other}/terms/"`)) throw new Error(`Terms language route missing: ${code} -> ${other}`);
   }
   const privacy = fs.readFileSync(path.join(root, code, 'privacy/index.html'), 'utf8');
-  for (const marker of ['GitHub Pages', 'taipopo-site-theme', 'Gmail', policy.zipBackup.privacy, 'data-notice-version="2026-11-07"']) {
+  for (const marker of ['GitHub Pages', 'taipopo-site-theme', 'Gmail', policy.zipBackup.privacy, `data-notice-version="${policy.noticeVersion}"`]) {
     if (!privacy.includes(marker)) throw new Error(`Missing shared disclosure ${marker}: ${code}`);
   }
   for (const relative of ['index.html', 'support/index.html', 'privacy/index.html', 'terms/index.html', 'deletion/index.html']) {
     const file = path.join(root, code, relative);
     const html = fs.readFileSync(file, 'utf8');
+    const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/u)?.[0];
+    if (!footer?.includes('TAIPOPO')) throw new Error(`Missing footer brand: ${code}/${relative}`);
     if (!html.includes('class="legal-links"')) throw new Error(`Missing legal navigation: ${code}/${relative}`);
     for (const [, raw] of html.matchAll(/(?:href|src)="([^"]+)"/gu)) {
       if (/^(?:https?:|mailto:|#|data:)/u.test(raw)) continue;

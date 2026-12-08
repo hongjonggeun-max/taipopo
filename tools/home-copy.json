@@ -1,0 +1,99 @@
+{
+  "ko": {
+    "summary": "출퇴근, 근무 사진, 수입·수당, 별도 청구와 리포트를 한곳에서 관리하세요.",
+    "settlement": "수입·수당과 별도 청구의 수령 상태를 확인하고 리포트를 PDF로 저장하세요.",
+    "release": "Android 일반 공개 준비 중",
+    "support": "고객지원"
+  },
+  "en": {
+    "summary": "Track work hours, work photos, earnings, allowances, separate claims and reports with TAIPOPO.",
+    "settlement": "Review earnings, allowances and outstanding separate claims. Save reports as PDFs.",
+    "release": "Public Android release in preparation",
+    "support": "Support"
+  },
+  "ar": {
+    "summary": "يجمع TAIPOPO سجلات الدوام وصور العمل والأجور والبدلات والمطالبات المنفصلة والتقارير في مكان واحد.",
+    "settlement": "راجع الأجور والبدلات والمطالبات المنفصلة المستحقة، واحفظ التقارير بصيغة PDF.",
+    "release": "التحضير للإصدار العام على Android",
+    "support": "الدعم"
+  },
+  "de": {
+    "summary": "TAIPOPO bündelt Arbeitszeiten, Fotos, Lohn, Zulagen, separate Forderungen und Berichte an einem Ort.",
+    "settlement": "Behalten Sie Lohn, Zulagen und offene separate Forderungen im Blick. Speichern Sie Berichte als PDF.",
+    "release": "Öffentliche Android-Version in Vorbereitung",
+    "support": "Support"
+  },
+  "es": {
+    "summary": "TAIPOPO reúne horarios, fotos del trabajo, salarios, complementos, cobros separados e informes.",
+    "settlement": "Consulta salarios, complementos y cobros separados pendientes. Guarda los informes en PDF.",
+    "release": "Lanzamiento público en Android en preparación",
+    "support": "Ayuda"
+  },
+  "fr": {
+    "summary": "TAIPOPO rassemble les horaires, les photos de travail, les salaires, les indemnités, les demandes de paiement distinctes et les rapports.",
+    "settlement": "Suivez les salaires, les indemnités et les demandes de paiement distinctes en attente. Enregistrez les rapports en PDF.",
+    "release": "Sortie publique sur Android en préparation",
+    "support": "Assistance"
+  },
+  "hi": {
+    "summary": "TAIPOPO काम के घंटे, काम की तस्वीरें, वेतन, भत्ते, अलग भुगतान दावे और रिपोर्ट एक जगह रखता है।",
+    "settlement": "वेतन, भत्ते और बकाया अलग भुगतान दावे देखें। रिपोर्ट PDF में सहेजें।",
+    "release": "Android पर सार्वजनिक रिलीज़ की तैयारी",
+    "support": "सहायता"
+  },
+  "id": {
+    "summary": "TAIPOPO menyatukan jam kerja, foto pekerjaan, upah, tunjangan, tagihan terpisah, dan laporan.",
+    "settlement": "Tinjau upah, tunjangan, dan tagihan terpisah yang belum dibayar. Simpan laporan sebagai PDF.",
+    "release": "Rilis Android untuk umum sedang disiapkan",
+    "support": "Dukungan"
+  },
+  "it": {
+    "summary": "TAIPOPO riunisce orari, foto di lavoro, stipendi, indennità, richieste di pagamento separate e report.",
+    "settlement": "Controlla stipendi, indennità e richieste di pagamento separate ancora aperte. Salva i report in PDF.",
+    "release": "Distribuzione pubblica per Android in preparazione",
+    "support": "Assistenza"
+  },
+  "ja": {
+    "summary": "TAIPOPO は勤務時間、現場写真、収入、手当、別途請求、レポートをまとめて管理します。",
+    "settlement": "収入と手当、受領前の別途請求を確認し、レポートを PDF で保存できます。",
+    "release": "Android 版の一般公開に向けて準備中",
+    "support": "サポート"
+  },
+  "pt": {
+    "summary": "O TAIPOPO reúne horários, fotos do trabalho, salários, adicionais, cobranças separadas e relatórios.",
+    "settlement": "Consulte salários, adicionais e cobranças separadas pendentes. Salve os relatórios em PDF.",
+    "release": "Lançamento público no Android em preparação",
+    "support": "Suporte"
+  },
+  "ru": {
+    "summary": "TAIPOPO объединяет учёт времени, рабочие фото, доходы, надбавки, отдельные требования об оплате и отчёты.",
+    "settlement": "Проверяйте доходы, надбавки и неоплаченные отдельные требования. Сохраняйте отчёты в PDF.",
+    "release": "Готовится общедоступный выпуск для Android",
+    "support": "Поддержка"
+  },
+  "th": {
+    "summary": "TAIPOPO รวมเวลาทำงาน รูปภาพหน้างาน รายได้ เบี้ยเลี้ยง รายการเรียกเก็บแยกต่างหาก และรายงานไว้ในที่เดียว",
+    "settlement": "ตรวจสอบรายได้ เบี้ยเลี้ยง และรายการเรียกเก็บแยกต่างหากที่ยังไม่ได้รับเงิน พร้อมบันทึกรายงานเป็น PDF",
+    "release": "กำลังเตรียมเปิดให้ดาวน์โหลดแอป Android สำหรับผู้ใช้ทั่วไป",
+    "support": "ความช่วยเหลือ"
+  },
+  "tr": {
+    "summary": "TAIPOPO çalışma saatlerini, iş fotoğraflarını, kazançları, ek ödemeleri, ayrı ödeme taleplerini ve raporları bir araya getirir.",
+    "settlement": "Kazançları, ek ödemeleri ve henüz ödenmemiş ayrı talepleri inceleyin. Raporları PDF olarak kaydedin.",
+    "release": "Android için genel yayın hazırlanıyor",
+    "support": "Destek"
+  },
+  "vi": {
+    "summary": "TAIPOPO tập hợp giờ làm, ảnh công việc, thu nhập, phụ cấp, yêu cầu thanh toán riêng và báo cáo.",
+    "settlement": "Theo dõi thu nhập, phụ cấp và các yêu cầu thanh toán riêng chưa được trả. Lưu báo cáo dưới dạng PDF.",
+    "release": "Đang chuẩn bị phát hành công khai trên Android",
+    "support": "Hỗ trợ"
+  },
+  "zh": {
+    "summary": "TAIPOPO 将工时、工作照片、收入、津贴、单独请款和报告集中管理。",
+    "settlement": "查看收入、津贴和未收款的单独请款，并将报告保存为 PDF。",
+    "release": "Android 公开版正在准备中",
+    "financialNotice": "应用计算的金额及生成的结算记录、报告，仅为依据用户输入的记录和条件得出的参考结果，并不能据此确定实际应付金额、税款、扣除项目或法律上的权利义务。需要时，请另行核实相关内容。",
+    "support": "支持"
+  }
+}

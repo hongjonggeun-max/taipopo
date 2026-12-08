@@ -1,0 +1,178 @@
+{
+  "ko": {
+    "address": "근무지를 등록하거나 편집할 때 ‘주소’와 ‘상세 주소’를 직접 입력하고 저장하세요. 카메라는 선택한 근무지에 저장한 주소를 사용합니다.",
+    "cameraAddress": "선택한 근무지에 저장한 주소가 촬영 정보에 기본으로 표시됩니다. 저장한 주소가 없으면 주소가 표시되지 않습니다. 카메라 옵션에서 ‘근무지 주소’를 끌 수 있습니다. 사진에 GPS 좌표를 기록하는 설정은 별개입니다.",
+    "claims": "정산의 별도 청구에서 임금·수당과 따로 받아야 할 금액을 기록하세요. 대신 낸 자재비나 교통비, 따로 합의한 추가 작업비 등을 입력하고 지급 요청과 수령 상태를 관리할 수 있습니다.",
+    "release": "Android 일반 공개를 준비 중입니다. 내부 테스트로 제공된 빌드 21에서는 광고가 표시되지 않고 신규 PRO 구매를 제공하지 않습니다. 이전에 확인된 구매 권한은 유지됩니다.",
+    "termsReview": "이용약관 시행일은 아직 확정되지 않았습니다. 아래 문안은 2026-12-08에 검토했습니다.",
+    "splitBackup": "빌드 21의 ZIP 복원에서는 완전한 ZIP 파일 하나를 선택하세요. SD·USB의 분할 백업은 같은 백업 묶음의 파일을 모두 함께 보관하세요.",
+    "location": "카메라 좌표는 Android 위치 서비스에서 가져와 사진 기록에 저장합니다. 이 버전은 좌표를 주소로 변환하는 외부 서비스를 사용하지 않습니다.",
+    "guideWithdrawal": "설정 → 개인정보 선택에서 오류 진단을 끄면 새 오류 보고서 업로드가 중단됩니다. 이미 보낸 보고서와 설치 ID는 즉시 삭제되지 않습니다.",
+    "restore18": "빌드 18도 기존 기록을 유지하며 병합합니다. 기록이 없는 기기는 백업 설정을 가져오고 이 기기의 GPS 선택을 유지합니다. 같은 ID의 기록이나 파일이 충돌하면 적용 전에 중단됩니다."
+  },
+  "en": {
+    "address": "When you add or edit a workplace, enter and save its address and address details. The camera uses the address saved for the selected workplace.",
+    "cameraAddress": "Capture information shows the selected workplace’s saved address by default. If the workplace has no saved address, none appears. You can turn off Workplace address in Camera options. Recording GPS coordinates is a separate setting.",
+    "claims": "Use Separate claims in Settlement to track amounts owed separately from wages and allowances. You can add materials or travel you paid for, or a separately agreed charge for extra work. Track when you request payment and when you receive it.",
+    "release": "The public Android release is in preparation. Build 21, distributed to internal testers, shows no ads and offers no new PRO purchases. Previously verified purchase entitlements are retained.",
+    "termsReview": "The Terms of Use have no confirmed effective date. The text below was reviewed on 2026-12-08.",
+    "splitBackup": "In Build 21, ZIP restore accepts one complete ZIP file. For a split backup on SD or USB, keep every file from the same backup set together.",
+    "location": "The camera obtains coordinates from Android location services and saves them in the photo record. This version does not use an external service to convert coordinates into an address.",
+    "guideWithdrawal": "In Settings → Privacy choices, turn off crash diagnostics to stop new crash report uploads. Reports already sent and the installation ID are not deleted immediately.",
+    "restore18": "Build 18 also merges data while preserving existing records. A device with no records imports backup settings and keeps its GPS choice. A conflicting record with the same ID or a file conflict stops the restore before changes are applied."
+  },
+  "ja": {
+    "address": "勤務先を登録・編集する際は、住所と住所の詳細を手入力して保存してください。カメラでは選択した勤務先に保存された住所を使います。",
+    "cameraAddress": "撮影情報には、選択した勤務先の保存済み住所が標準で表示されます。住所が保存されていない場合は表示されません。カメラのオプションで住所表示をオフにできます。写真の GPS 座標記録は別の設定です。",
+    "claims": "精算の「別途請求」で、賃金や手当とは別に受け取る金額を管理できます。立て替えた材料費や交通費、別途合意した追加作業費などを登録し、支払いを依頼したか、受け取ったかを記録できます。",
+    "release": "Android 版の一般公開に向けて準備中です。内部テストで配布したビルド21では広告は表示されず、新規の PRO 購入もできません。確認済みの購入権限は維持されます。",
+    "termsReview": "利用規約の発効日は未確定です。以下の文面は2026-12-08に確認しました。",
+    "splitBackup": "ビルド21の ZIP 復元では、完全な ZIP ファイルを1つ選びます。SD・USB にある分割バックアップは、同じセットのファイルをすべて一緒に保管してください。",
+    "location": "撮影座標は Android の位置情報サービスから取得し、写真の記録に保存します。このバージョンは座標を住所に変換する外部サービスを使用しません。",
+    "guideWithdrawal": "設定の「プライバシーの選択」でエラー診断をオフにすると、新しい障害レポートの送信が止まります。送信済みのレポートとインストール ID は直ちには削除されません。",
+    "restore18": "ビルド18も既存の記録を残してデータを統合します。記録のない端末はバックアップの設定を読み込み、端末の GPS 設定を保持します。同じ ID の記録やファイルが競合すると、変更を適用する前に復元を中止します。"
+  },
+  "zh": {
+    "address": "新增或编辑工作地点时，请手动填写并保存地址和详细地址。相机使用所选工作地点保存的地址。",
+    "cameraAddress": "拍摄信息默认显示所选工作地点保存的地址。未保存地址时不会显示。可在相机选项中关闭地址显示。记录照片的 GPS 坐标是独立的设置。",
+    "claims": "在结算的“单独请款”中记录工资和津贴之外应收的款项，例如垫付的材料费、交通费或另行约定的额外工作费用。可以跟踪付款请求和收款状态。",
+    "release": "Android 公开版正在准备中。向内部测试者提供的版本 21 不展示广告，也不提供新的 PRO 购买。已验证的购买权益会保留。",
+    "termsReview": "使用条款的生效日期尚未确定。下列文案已于 2026-12-08 审阅。",
+    "splitBackup": "版本 21 的 ZIP 恢复只选一个完整的 ZIP 文件。请将 SD 卡或 USB 中同一组分卷备份的所有文件放在一起。",
+    "location": "相机通过 Android 位置服务获取坐标并将其保存到照片记录中。此版本不使用外部服务将坐标转换为地址。",
+    "guideWithdrawal": "在设置的“隐私选择”中关闭故障诊断，即可停止上传新的崩溃报告。已发送的报告和安装 ID 不会立即删除。",
+    "restore18": "版本 18 也会合并数据并保留现有记录。没有记录的设备会导入备份设置，同时保留本机的 GPS 选择。同一 ID 的记录或文件发生冲突时，会在应用更改前停止恢复。"
+  },
+  "vi": {
+    "address": "Khi thêm hoặc sửa nơi làm việc, hãy tự nhập và lưu địa chỉ cùng thông tin địa chỉ chi tiết. Máy ảnh sử dụng địa chỉ đã lưu của nơi làm việc được chọn.",
+    "cameraAddress": "Thông tin chụp mặc định hiển thị địa chỉ đã lưu của nơi làm việc được chọn. Nếu chưa lưu địa chỉ, mục này sẽ không hiện. Bạn có thể tắt hiển thị địa chỉ trong Tùy chọn máy ảnh. Việc ghi tọa độ GPS là một tùy chọn riêng.",
+    "claims": "Dùng Yêu cầu thanh toán riêng trong phần Quyết toán để theo dõi khoản phải thu ngoài tiền công và phụ cấp, chẳng hạn chi phí vật tư hoặc đi lại đã ứng trước, hay tiền công việc phát sinh đã thỏa thuận riêng. Bạn có thể ghi lại lúc yêu cầu thanh toán và lúc nhận tiền.",
+    "release": "Bản Android đang được chuẩn bị để phát hành công khai. Bản dựng 21 dành cho người thử nghiệm nội bộ không hiển thị quảng cáo và không hỗ trợ mua PRO mới. Quyền mua đã xác minh trước đây vẫn được giữ.",
+    "termsReview": "Ngày có hiệu lực của Điều khoản sử dụng chưa được xác định. Nội dung bên dưới được rà soát ngày 2026-12-08.",
+    "splitBackup": "Khôi phục ZIP trong bản dựng 21 chỉ chọn một tệp ZIP hoàn chỉnh. Với bản sao lưu chia phần trên SD hoặc USB, hãy giữ tất cả các tệp của cùng bộ sao lưu bên nhau.",
+    "location": "Máy ảnh lấy tọa độ từ dịch vụ vị trí Android và lưu vào hồ sơ ảnh. Phiên bản này không dùng dịch vụ bên ngoài để chuyển tọa độ thành địa chỉ.",
+    "guideWithdrawal": "Tắt chẩn đoán lỗi trong Cài đặt → Lựa chọn quyền riêng tư để ngừng tải lên báo cáo lỗi mới. Các báo cáo đã gửi và mã cài đặt không bị xóa ngay.",
+    "restore18": "Bản dựng 18 cũng hợp nhất dữ liệu và giữ lại hồ sơ hiện có. Thiết bị chưa có hồ sơ sẽ nhập cài đặt sao lưu và giữ lựa chọn GPS của thiết bị. Nếu hồ sơ trùng ID hoặc tệp bị xung đột, quá trình khôi phục dừng trước khi áp dụng thay đổi."
+  },
+  "th": {
+    "address": "เมื่อเพิ่มหรือแก้ไขสถานที่ทำงาน ให้กรอกและบันทึกที่อยู่และรายละเอียดที่อยู่ด้วยตนเอง กล้องใช้ที่อยู่ที่บันทึกไว้ของสถานที่ทำงานที่เลือก",
+    "cameraAddress": "ข้อมูลการถ่ายจะแสดงที่อยู่ที่บันทึกไว้ของสถานที่ทำงานที่เลือกตามค่าเริ่มต้น หากไม่ได้บันทึกที่อยู่ จะไม่มีการแสดงที่อยู่ คุณปิดการแสดงที่อยู่ได้ในตัวเลือกกล้อง การบันทึกพิกัด GPS เป็นการตั้งค่าแยกต่างหาก",
+    "claims": "ใช้รายการเรียกเก็บแยกต่างหากในหน้าสรุปยอดเพื่อบันทึกเงินนอกเหนือจากค่าแรงและเบี้ยเลี้ยง เช่น ค่าวัสดุหรือค่าเดินทางที่ออกไปก่อน หรือค่าทำงานเพิ่มเติมตามที่ตกลงแยกไว้ พร้อมติดตามการขอชำระและการได้รับเงิน",
+    "release": "กำลังเตรียมเปิดให้ดาวน์โหลดแอป Android สำหรับผู้ใช้ทั่วไป บิลด์ 21 ที่แจกให้ผู้ทดสอบภายในไม่มีโฆษณาและไม่เปิดให้ซื้อ PRO ใหม่ สิทธิ์การซื้อที่ตรวจสอบแล้วจะยังคงอยู่",
+    "termsReview": "ยังไม่ได้กำหนดวันที่ข้อกำหนดการใช้งานมีผลบังคับใช้ ข้อความด้านล่างได้รับการตรวจทานเมื่อ 2026-12-08",
+    "splitBackup": "การคืนค่า ZIP ในบิลด์ 21 ให้เลือกไฟล์ ZIP ที่สมบูรณ์หนึ่งไฟล์ หากเป็นข้อมูลสำรองแบบแบ่งส่วนบน SD หรือ USB ให้เก็บไฟล์ทุกไฟล์จากชุดเดียวกันไว้ด้วยกัน",
+    "location": "กล้องรับพิกัดจากบริการตำแหน่งของ Android แล้วบันทึกไว้ในข้อมูลภาพถ่าย รุ่นนี้ไม่ใช้บริการภายนอกเพื่อแปลงพิกัดเป็นที่อยู่",
+    "guideWithdrawal": "ปิดการวินิจฉัยข้อผิดพลาดในการตั้งค่า → ตัวเลือกความเป็นส่วนตัวเพื่อหยุดอัปโหลดรายงานใหม่ รายงานที่ส่งแล้วและรหัสการติดตั้งจะไม่ถูกลบทันที",
+    "restore18": "บิลด์ 18 จะรวมข้อมูลโดยเก็บบันทึกเดิมไว้เช่นกัน อุปกรณ์ที่ยังไม่มีบันทึกจะนำเข้าการตั้งค่าจากข้อมูลสำรองและคงการตั้งค่า GPS ของเครื่อง หากข้อมูลที่มี ID เดียวกันหรือไฟล์ขัดกัน ระบบจะหยุดคืนค่าก่อนใช้การเปลี่ยนแปลง"
+  },
+  "de": {
+    "address": "Geben Sie beim Anlegen oder Bearbeiten eines Arbeitsorts die Adresse und den Adresszusatz selbst ein und speichern Sie beides. Die Kamera verwendet die für den ausgewählten Arbeitsort gespeicherte Adresse.",
+    "cameraAddress": "Die Aufnahmeinformationen zeigen standardmäßig die gespeicherte Adresse des ausgewählten Arbeitsorts. Ohne gespeicherte Adresse erscheint keine. Die Anzeige lässt sich in den Kameraoptionen ausschalten. Die Aufzeichnung von GPS-Koordinaten ist eine separate Einstellung.",
+    "claims": "Erfassen Sie in der Abrechnung unter „Separate Forderungen“ Beträge außerhalb von Lohn und Zulagen, etwa vorgestreckte Material- oder Fahrtkosten oder ein gesondert vereinbartes Entgelt für Zusatzarbeiten. Halten Sie fest, wann Sie die Zahlung anfordern und erhalten.",
+    "release": "Die öffentliche Veröffentlichung für Android wird vorbereitet. Der an interne Tester verteilte Build 21 zeigt keine Werbung und bietet keine neuen PRO-Käufe an. Bereits bestätigte Kaufberechtigungen bleiben erhalten.",
+    "termsReview": "Das Inkrafttreten der Nutzungsbedingungen steht noch nicht fest. Der folgende Text wurde am 2026-12-08 geprüft.",
+    "splitBackup": "Wählen Sie für die ZIP-Wiederherstellung in Build 21 genau eine vollständige ZIP-Datei. Bewahren Sie bei einer geteilten Sicherung auf SD oder USB alle Dateien desselben Sicherungssatzes zusammen auf.",
+    "location": "Die Kamera bezieht Koordinaten von den Android-Standortdiensten und speichert sie im Fotodatensatz. Diese Version verwendet keinen externen Dienst, um Koordinaten in Adressen umzuwandeln.",
+    "guideWithdrawal": "Schalten Sie die Absturzdiagnose unter Einstellungen → Datenschutzauswahl aus, um neue Uploads zu stoppen. Bereits gesendete Berichte und die Installations-ID werden nicht sofort gelöscht.",
+    "restore18": "Auch Build 18 führt Daten zusammen und behält vorhandene Datensätze. Ein Gerät ohne Datensätze übernimmt die Sicherungseinstellungen, behält aber seine GPS-Auswahl. Bei Konflikten mit einer Datei oder einem Datensatz mit derselben ID stoppt die Wiederherstellung vor dem Anwenden von Änderungen."
+  },
+  "es": {
+    "address": "Al añadir o editar un lugar de trabajo, introduce y guarda manualmente la dirección y sus detalles. La cámara usa la dirección guardada del lugar de trabajo seleccionado.",
+    "cameraAddress": "La información de captura muestra por defecto la dirección guardada del lugar de trabajo seleccionado. Si no hay ninguna, no se muestra. Puedes desactivar la visualización de la dirección en Opciones de cámara. El registro de coordenadas GPS se configura por separado.",
+    "claims": "En Liquidación, usa «Cobros separados» para registrar importes pendientes al margen del salario y los complementos, como materiales o viajes que adelantaste o trabajos extra acordados aparte. Registra cuándo solicitas el pago y cuándo lo recibes.",
+    "release": "Se está preparando el lanzamiento público en Android. La compilación 21 distribuida a los participantes de las pruebas internas no muestra anuncios ni permite nuevas compras de PRO. Se mantienen los derechos de compra ya verificados.",
+    "termsReview": "Aún no se ha confirmado la fecha de entrada en vigor de los Términos de uso. El texto de abajo se revisó el 2026-12-08.",
+    "splitBackup": "En la compilación 21, la restauración ZIP admite un solo archivo ZIP completo. Si tienes una copia dividida en SD o USB, guarda juntos todos los archivos de ese conjunto.",
+    "location": "La cámara obtiene las coordenadas mediante los servicios de ubicación de Android y las guarda en el registro de la foto. Esta versión no usa un servicio externo para convertir coordenadas en direcciones.",
+    "guideWithdrawal": "Desactiva el diagnóstico de fallos en Ajustes → Opciones de privacidad para dejar de enviar informes nuevos. Los informes ya enviados y el ID de instalación no se eliminan de inmediato.",
+    "restore18": "La compilación 18 también combina los datos y conserva los registros existentes. Un dispositivo sin registros importa los ajustes de la copia y conserva su elección de GPS. Si hay un conflicto entre registros con el mismo ID o con un archivo, se detiene la restauración antes de aplicar cambios."
+  },
+  "fr": {
+    "address": "Lorsque vous ajoutez ou modifiez un lieu de travail, saisissez et enregistrez son adresse et son complément d’adresse. L’appareil photo utilise l’adresse enregistrée pour le lieu sélectionné.",
+    "cameraAddress": "Les informations de prise de vue affichent par défaut l’adresse enregistrée du lieu de travail sélectionné. Sans adresse enregistrée, aucune adresse ne s’affiche. Vous pouvez désactiver l’affichage de l’adresse dans les options de l’appareil photo. L’enregistrement des coordonnées GPS est un réglage distinct.",
+    "claims": "Dans Décompte, utilisez « Demandes de paiement distinctes » pour suivre les sommes dues en plus du salaire et des indemnités, par exemple les frais de matériel ou de déplacement avancés ou le prix de travaux supplémentaires convenu à part. Indiquez quand vous demandez le paiement et quand vous le recevez.",
+    "release": "La sortie publique sur Android est en préparation. La version 21 distribuée en test interne n’affiche aucune publicité et ne propose aucun nouvel achat PRO. Les droits liés aux achats déjà vérifiés sont conservés.",
+    "termsReview": "La date d’entrée en vigueur des conditions d’utilisation reste à fixer. Le texte ci-dessous a été revu le 2026-12-08.",
+    "splitBackup": "Dans la version 21, la restauration ZIP utilise un seul fichier ZIP complet. Conservez ensemble tous les fichiers du même jeu si la sauvegarde sur SD ou USB est fractionnée.",
+    "location": "L’appareil photo obtient les coordonnées via les services de localisation Android et les enregistre dans la fiche de la photo. Cette version n’utilise aucun service externe pour convertir les coordonnées en adresse.",
+    "guideWithdrawal": "Dans Paramètres → Choix de confidentialité, désactivez le diagnostic des plantages pour arrêter les nouveaux envois. Les rapports déjà envoyés et l’identifiant d’installation ne sont pas supprimés immédiatement.",
+    "restore18": "La version 18 fusionne aussi les données en conservant les enregistrements existants. Un appareil sans enregistrement importe les réglages de la sauvegarde et garde son choix GPS. Un conflit sur un fichier ou sur un enregistrement de même identifiant arrête la restauration avant toute modification."
+  },
+  "pt": {
+    "address": "Ao cadastrar ou editar um local de trabalho, digite e salve o endereço e o complemento. A câmera usa o endereço salvo do local de trabalho selecionado.",
+    "cameraAddress": "Por padrão, as informações da foto exibem o endereço salvo do local de trabalho selecionado. Se não houver endereço salvo, ele não é exibido. Você pode desativar a exibição nas opções da câmera. O registro de coordenadas GPS tem uma configuração separada.",
+    "claims": "Em Acerto, use Cobranças separadas para registrar valores devidos além do salário e dos adicionais, como materiais ou viagens que você pagou ou um serviço extra combinado à parte. Registre quando solicitou o pagamento e quando o recebeu.",
+    "release": "O lançamento público no Android está em preparação. A versão 21, distribuída a testadores internos, não exibe anúncios nem oferece novas compras PRO. Os direitos de compras já verificados são mantidos.",
+    "termsReview": "A data de entrada em vigor dos Termos de Uso ainda não foi definida. O texto abaixo foi revisado em 2026-12-08.",
+    "splitBackup": "Na versão 21, a restauração por ZIP aceita um único arquivo ZIP completo. Em um backup dividido no SD ou USB, guarde juntos todos os arquivos do mesmo conjunto.",
+    "location": "A câmera obtém as coordenadas pelos serviços de localização do Android e as salva no registro da foto. Esta versão não usa um serviço externo para converter coordenadas em endereço.",
+    "guideWithdrawal": "Em Configurações → Opções de privacidade, desligue o diagnóstico de falhas para interromper novos envios. Os relatórios já enviados e o ID de instalação não são excluídos imediatamente.",
+    "restore18": "A versão 18 também mescla dados e mantém os registros existentes. Um aparelho sem registros importa as configurações do backup e mantém sua opção de GPS. Se houver conflito com um registro de mesmo ID ou com um arquivo, a restauração para antes de aplicar alterações."
+  },
+  "it": {
+    "address": "Quando aggiungi o modifichi un luogo di lavoro, inserisci e salva manualmente l’indirizzo e i dettagli. La fotocamera usa l’indirizzo salvato del luogo selezionato.",
+    "cameraAddress": "Le informazioni di scatto mostrano per impostazione predefinita l’indirizzo salvato del luogo di lavoro selezionato. Se non è salvato alcun indirizzo, non appare. Puoi disattivarne la visualizzazione nelle opzioni della fotocamera. La registrazione delle coordinate GPS è un’impostazione separata.",
+    "claims": "Nel riepilogo compensi, usa Richieste di pagamento separate per registrare gli importi dovuti oltre a paga e indennità, per esempio materiali o viaggi anticipati o lavori aggiuntivi concordati a parte. Registra quando chiedi il pagamento e quando lo ricevi.",
+    "release": "La distribuzione pubblica per Android è in preparazione. La build 21, distribuita ai tester interni, non mostra annunci e non consente nuovi acquisti PRO. Restano validi i diritti degli acquisti già verificati.",
+    "termsReview": "La data di entrata in vigore dei Termini di utilizzo non è ancora stata confermata. Il testo qui sotto è stato esaminato il 2026-12-08.",
+    "splitBackup": "Nella build 21 il ripristino ZIP usa un solo file ZIP completo. Per un backup suddiviso su SD o USB, conserva insieme tutti i file dello stesso set.",
+    "location": "La fotocamera riceve le coordinate dai servizi di localizzazione Android e le salva nella scheda della foto. Questa versione non usa servizi esterni per convertire le coordinate in indirizzo.",
+    "guideWithdrawal": "In Impostazioni → Scelte sulla privacy, disattiva la diagnostica per interrompere l’invio di nuovi rapporti. I rapporti già inviati e l’ID installazione non vengono eliminati subito.",
+    "restore18": "Anche la build 18 unisce i dati mantenendo i record esistenti. Un dispositivo senza record importa le impostazioni del backup e mantiene la propria scelta GPS. Un conflitto su un file o su un record con lo stesso ID interrompe il ripristino prima dell’applicazione delle modifiche."
+  },
+  "ru": {
+    "address": "При добавлении или изменении места работы введите и сохраните адрес и его уточнение вручную. Камера использует адрес, сохранённый для выбранного места работы.",
+    "cameraAddress": "В сведениях о съёмке по умолчанию отображается сохранённый адрес выбранного места работы. Если адрес не сохранён, он не отображается. Показ адреса можно отключить в параметрах камеры. Запись координат GPS настраивается отдельно.",
+    "claims": "В разделе расчётов используйте «Отдельные требования об оплате» для сумм сверх зарплаты и надбавок, например расходов на материалы или проезд, которые вы оплатили сами, либо отдельно согласованной оплаты дополнительных работ. Отмечайте запрос и получение платежа.",
+    "release": "Готовится общедоступный выпуск для Android. В сборке 21, предоставленной участникам внутреннего тестирования, рекламы нет и новые покупки PRO недоступны. Ранее подтверждённые права по покупкам сохраняются.",
+    "termsReview": "Дата вступления Условий использования в силу ещё не установлена. Текст ниже проверен 2026-12-08.",
+    "splitBackup": "В сборке 21 для восстановления из ZIP выберите один полный ZIP-файл. Все части одного набора резервной копии на SD или USB храните вместе.",
+    "location": "Камера получает координаты от служб геолокации Android и сохраняет их в данных фотографии. Эта версия не использует внешний сервис для преобразования координат в адрес.",
+    "guideWithdrawal": "Отключите диагностику сбоев в меню «Настройки» → «Настройки конфиденциальности», чтобы прекратить отправку новых отчётов. Отправленные отчёты и идентификатор установки не удаляются сразу.",
+    "restore18": "Сборка 18 также объединяет данные и сохраняет существующие записи. Устройство без записей импортирует настройки из резервной копии и сохраняет свой выбор GPS. При конфликте файла или записи с совпадающим ID восстановление прекращается до применения изменений."
+  },
+  "tr": {
+    "address": "İş yeri eklerken veya düzenlerken adresi ve adres ayrıntılarını elle girip kaydedin. Kamera, seçili iş yeri için kaydedilmiş adresi kullanır.",
+    "cameraAddress": "Çekim bilgilerinde seçili iş yerinin kayıtlı adresi varsayılan olarak gösterilir. Kayıtlı adres yoksa adres gösterilmez. Adres gösterimini Kamera seçenekleri’nden kapatabilirsiniz. GPS koordinatlarını kaydetme ayrı bir ayardır.",
+    "claims": "Hesaplaşmadaki Ayrı ödeme talepleri bölümünde ücret ve ödeneklerden ayrı alacakları kaydedin. Önceden ödediğiniz malzeme veya ulaşım giderlerini ya da ayrıca kararlaştırılan ek iş ücretlerini ekleyebilir, ödeme talebini ve tahsilat durumunu takip edebilirsiniz.",
+    "release": "Android için genel yayın hazırlanıyor. Dahili test kullanıcılarına dağıtılan 21 numaralı derlemede reklam gösterilmez ve yeni PRO satın alımı sunulmaz. Önceden doğrulanmış satın alma hakları korunur.",
+    "termsReview": "Kullanım Şartları’nın yürürlük tarihi henüz kesinleşmemiştir. Aşağıdaki metin 2026-12-08 tarihinde gözden geçirilmiştir.",
+    "splitBackup": "21 numaralı derlemede ZIP geri yükleme için tek bir eksiksiz ZIP dosyası seçin. SD veya USB’deki parçalı yedeğin aynı yedek grubuna ait tüm dosyalarını bir arada tutun.",
+    "location": "Kamera koordinatları Android konum hizmetlerinden alır ve fotoğraf kaydına ekler. Bu sürüm, koordinatları adrese çevirmek için harici bir hizmet kullanmaz.",
+    "guideWithdrawal": "Yeni kilitlenme raporlarının gönderilmesini durdurmak için Ayarlar → Gizlilik tercihleri’nde tanılamayı kapatın. Gönderilmiş raporlar ve yükleme kimliği hemen silinmez.",
+    "restore18": "18 numaralı derleme de mevcut kayıtları koruyarak verileri birleştirir. Kaydı olmayan cihaz, yedekteki ayarları alır ve kendi GPS tercihini korur. Aynı kimliğe sahip bir kayıt veya dosya çakışırsa değişiklik uygulanmadan geri yükleme durur."
+  },
+  "ar": {
+    "address": "عند إضافة مكان عمل أو تعديله، أدخل العنوان وتفاصيله يدويًا واحفظهما. تستخدم الكاميرا العنوان المحفوظ لمكان العمل المحدد.",
+    "cameraAddress": "تعرض معلومات الالتقاط تلقائيًا العنوان المحفوظ لمكان العمل المحدد. إذا لم تحفظ عنوانًا، فلن يظهر في المعلومات. يمكنك إيقاف عرض العنوان من خيارات الكاميرا. تسجيل إحداثيات GPS إعداد منفصل.",
+    "claims": "استخدم المطالبات المنفصلة في التسوية لتسجيل المبالغ المستحقة خارج الأجر والبدلات، مثل تكاليف المواد أو التنقل التي دفعتها، أو أجر عمل إضافي اتُّفق عليه بشكل منفصل. سجّل متى طلبت الدفع ومتى استلمته.",
+    "release": "يجري التحضير للإصدار العام على Android. لا يعرض الإصدار 21 الموزع على المختبرين الداخليين إعلانات، ولا يتيح إجراء عمليات شراء جديدة لـ PRO. تبقى حقوق الشراء التي سبق التحقق منها سارية.",
+    "termsReview": "لم يُحدَّد بعد تاريخ سريان شروط الاستخدام. روجع النص أدناه في 2026-12-08.",
+    "splitBackup": "لاستعادة ZIP في الإصدار 21، اختر ملف ZIP كاملًا واحدًا. احتفظ بكل ملفات المجموعة معًا إذا كانت النسخة الاحتياطية على SD أو USB مقسّمة إلى أجزاء.",
+    "location": "تحصل الكاميرا على الإحداثيات من خدمات الموقع في Android وتحفظها في سجل الصورة. لا يستخدم هذا الإصدار خدمة خارجية لتحويل الإحداثيات إلى عنوان.",
+    "guideWithdrawal": "أوقف تشخيص الأعطال من الإعدادات ← خيارات الخصوصية لإيقاف رفع التقارير الجديدة. لا تُحذف التقارير المرسلة ومعرّف التثبيت فورًا.",
+    "restore18": "يدمج الإصدار 18 البيانات مع إبقاء السجلات الموجودة. يستورد الجهاز الذي ليس فيه سجلات إعدادات النسخة الاحتياطية ويحتفظ بخيار GPS على الجهاز. إذا تعارض ملف أو سجل يحمل المعرّف نفسه، تتوقف الاستعادة قبل تطبيق التغييرات."
+  },
+  "hi": {
+    "address": "कार्यस्थल जोड़ते या बदलते समय पता और उसके विवरण खुद भरकर सहेजें। कैमरा चुने गए कार्यस्थल का सहेजा गया पता इस्तेमाल करता है।",
+    "cameraAddress": "फ़ोटो खींचने की जानकारी में चुने गए कार्यस्थल का सहेजा गया पता डिफ़ॉल्ट रूप से दिखाई देता है। अगर पता सहेजा नहीं गया है, तो पता नहीं दिखता। कैमरा विकल्प में पता दिखाना बंद कर सकते हैं। GPS निर्देशांक रिकॉर्ड करना अलग सेटिंग है।",
+    "claims": "निपटान में अलग भुगतान दावे से वेतन और भत्तों के अलावा मिलने वाली रकम दर्ज करें। इसमें पहले दिए गए सामग्री या यात्रा खर्च या अलग से तय किए गए अतिरिक्त काम का पैसा शामिल हो सकता है। भुगतान माँगने और मिलने की स्थिति दर्ज करें।",
+    "release": "Android पर सार्वजनिक रिलीज़ की तैयारी चल रही है। आंतरिक परीक्षकों को दिए गए बिल्ड 21 में विज्ञापन नहीं दिखते और नई PRO खरीद उपलब्ध नहीं है। पहले सत्यापित किए गए खरीद अधिकार बने रहते हैं।",
+    "termsReview": "उपयोग की शर्तों के लागू होने की तारीख अभी तय नहीं है। नीचे के पाठ की समीक्षा 2026-12-08 को हुई।",
+    "splitBackup": "बिल्ड 21 में ZIP बहाल करने के लिए एक पूरी ZIP फ़ाइल चुनें। SD या USB पर कई हिस्सों वाले बैकअप के एक ही सेट की सभी फ़ाइलें साथ रखें।",
+    "location": "कैमरे को निर्देशांक Android की लोकेशन सेवाओं से मिलते हैं और वे फ़ोटो रिकॉर्ड में सहेजे जाते हैं। यह संस्करण निर्देशांकों को पते में बदलने के लिए बाहरी सेवा का इस्तेमाल नहीं करता।",
+    "guideWithdrawal": "नई क्रैश रिपोर्ट भेजना रोकने के लिए सेटिंग → गोपनीयता विकल्प में क्रैश की जानकारी भेजना बंद करें। पहले भेजी गई रिपोर्ट और इंस्टॉलेशन आईडी तुरंत नहीं मिटतीं।",
+    "restore18": "बिल्ड 18 भी मौजूदा रिकॉर्ड बनाए रखते हुए डेटा मिलाता है। जिस डिवाइस पर कोई रिकॉर्ड नहीं है, वह बैकअप सेटिंग लेता है और अपना GPS विकल्प बनाए रखता है। समान आईडी वाले रिकॉर्ड या फ़ाइल का टकराव होने पर बदलाव लागू होने से पहले बहाली रुक जाती है।"
+  },
+  "id": {
+    "address": "Saat menambah atau mengedit tempat kerja, isi alamat dan rinciannya secara manual, lalu simpan. Kamera menggunakan alamat yang disimpan untuk tempat kerja yang dipilih.",
+    "cameraAddress": "Informasi pengambilan foto secara bawaan menampilkan alamat yang disimpan untuk tempat kerja yang dipilih. Jika tidak ada alamat yang disimpan, alamat tidak ditampilkan. Tampilan alamat dapat dimatikan di Opsi kamera. Perekaman koordinat GPS memiliki pengaturan terpisah.",
+    "claims": "Gunakan Tagihan terpisah di bagian penyelesaian untuk mencatat uang yang harus diterima di luar upah dan tunjangan, misalnya biaya bahan atau perjalanan yang Anda talangi atau biaya pekerjaan tambahan yang disepakati terpisah. Catat status permintaan dan penerimaan pembayaran.",
+    "release": "Rilis Android untuk umum sedang disiapkan. Build 21 yang dibagikan kepada penguji internal tidak menampilkan iklan dan tidak menawarkan pembelian PRO baru. Hak pembelian yang sudah diverifikasi tetap berlaku.",
+    "termsReview": "Tanggal mulai berlaku Ketentuan Penggunaan belum dipastikan. Teks di bawah ini ditinjau pada 2026-12-08.",
+    "splitBackup": "Di build 21, pilih satu file ZIP lengkap untuk memulihkan ZIP. Untuk cadangan terbagi di SD atau USB, simpan semua file dalam set yang sama secara bersama-sama.",
+    "location": "Kamera mendapat koordinat dari layanan lokasi Android dan menyimpannya dalam catatan foto. Versi ini tidak menggunakan layanan eksternal untuk mengubah koordinat menjadi alamat.",
+    "guideWithdrawal": "Nonaktifkan diagnostik kerusakan di Setelan → Pilihan privasi untuk menghentikan pengiriman laporan baru. Laporan yang sudah dikirim dan ID penginstalan tidak langsung dihapus.",
+    "restore18": "Build 18 juga menggabungkan data sambil mempertahankan catatan yang ada. Perangkat tanpa catatan mengimpor setelan cadangan dan mempertahankan pilihan GPS perangkat. Konflik pada file atau catatan dengan ID yang sama akan menghentikan pemulihan sebelum perubahan diterapkan."
+  }
+}

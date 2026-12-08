@@ -4,7 +4,9 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const data = require('./privacy-content.json');
 const review = require('./website-disclosures.json');
-const { renderPolicy, renderDeletion, renderSupportProcessing } = require('./privacy-page.cjs');
+const { renderInline, renderPolicy, renderDeletion, renderSupportProcessing } = require('./privacy-page.cjs');
+const firebase = require('./firebase-web-text.json');
+const copy = require('./web-copy.json');
 assert.deepEqual(Object.keys(review.locales).sort(), Object.keys(data).sort());
 let count = 0;
 for (const [code, policy] of Object.entries(data)) {
@@ -14,23 +16,30 @@ for (const [code, policy] of Object.entries(data)) {
   assert.ok(!text.scope.includes('1.0.0+21') && !text.qrCandidate.includes('1.0.0+21'), code);
   assert.ok(text.qrLegacy.includes('ML Kit') && text.qrCandidate.includes('ZXing'), code);
   assert.ok(policy.body.includes(policy.revisionDate), code);
-  assert.equal(policy.zipBackup.version, '1.0.0 (17)', code);
+  assert.equal(policy.zipBackup.version, review.zipBackupVersion, code);
+  assert.equal(review.zipBackupVersion, '1.0.0 (19–21)');
+  assert.ok(policy.zipBackup.versionedRestore.startsWith(text.restoreConfirmationPlay18 + ' ' + copy[code].restore18 + '\n\n'), code);
+  assert.ok(policy.zipBackup.versionedRestore.endsWith(policy.zipBackup.restoreBehavior), code);
   assert.ok(policy.body.includes(policy.zipBackup.privacy) && policy.deletion.body.includes(policy.zipBackup.privacy), code);
-  assert.ok(text.gpsCache.includes('30') && text.currentBackup.includes('appDataFolder') && text.crashDeletion.includes('FID'), code);
+  assert.ok(text.gpsCache.includes('GPS') && text.currentBackup.includes('appDataFolder') && text.crashDeletion.includes('FID'), code);
   const resetRoute = policy.deletion.body.split('\n').find((line) => line.split(' > ').length === 3);
   assert.ok(resetRoute, code);
   assert.ok(!policy.deletion.body.split('\n').some((line) => line.split(' > ').length > 3), code);
   const privacy = fs.readFileSync(path.join(root, code, 'privacy/index.html'), 'utf8');
   assert.ok(privacy.includes(renderPolicy(policy).html), `Reviewed policy missing: ${code}`);
-  const visibleText = privacy.replace(/<[^>]*>/gu, '');
-  for (const value of [text.scope, text.qrLegacy, text.qrCandidate, text.international, text.otherInternational, text.deletion, text.localConfig, text.gpsChoice, text.gpsCache, text.currentBackup, text.crashDeletion]) {
-    const escaped = value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-    assert.ok(visibleText.includes(escaped), `Published fact missing: ${code}`);
+  for (const value of [text.scope, text.qrLegacy, text.qrCandidate, text.deletion, copy[code].release,
+    copy[code].address, copy[code].cameraAddress, copy[code].location, ...Object.values(firebase[code]),
+    ...text.currentBackup.split('\n\n'), ...text.crashDeletion.split('\n\n')]) {
+    assert.ok(privacy.includes(renderInline(value)), `Published fact missing: ${code}/${value}`);
   }
   const support = fs.readFileSync(path.join(root, code, 'support/index.html'), 'utf8');
   assert.ok(support.includes(renderSupportProcessing(policy)), `Mail/deletion notice missing: ${code}`);
   assert.equal((support.match(/data-web-review=/gu) || []).length, 1, `Repeated support notice: ${code}`);
-  assert.ok(fs.readFileSync(path.join(root, code, 'deletion/index.html'), 'utf8').includes(renderDeletion(policy).html));
+  const deletion = fs.readFileSync(path.join(root, code, 'deletion/index.html'), 'utf8');
+  assert.ok(deletion.includes(renderDeletion(policy).html));
+  for (const field of ['withdrawal', 'retention', 'inactivity', 'fidDeletion']) {
+    assert.ok(deletion.includes(renderInline(firebase[code][field])), `Deletion fact missing: ${code}/${field}`);
+  }
   for (const route of ['', 'support/', 'privacy/', 'deletion/', 'terms/']) {
     const html = fs.readFileSync(path.join(root, code, route, 'index.html'), 'utf8');
     assert.equal((html.match(/rel="canonical"/gu) || []).length, 1, `${code}/${route}: canonical`);

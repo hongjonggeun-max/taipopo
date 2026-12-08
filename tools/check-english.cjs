@@ -13,7 +13,7 @@ for(const width of [1440,768,360,320]){
   const picker=page.locator('.language-picker');
   await picker.locator('summary').click();
   await picker.locator(`a[lang="${targetLanguage}"]`).click();
-  await page.waitForURL(base+targetLanguage+'/'+(route==='privacy/'?'privacy/':''));
+  await page.waitForURL(base+targetLanguage+'/'+route);
   if(await page.locator('html').getAttribute('lang')!==(lang?'ko':'en'))throw Error('Language navigation');
  }
 }

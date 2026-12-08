@@ -26,7 +26,12 @@ const codes = [
 ];
 const policies = {};
 const existingPolicies = require('./privacy-content.json');
-const { zipBackupVersion } = require('./website-disclosures.json');
+const disclosures = require('./website-disclosures.json');
+const webCopy = require('./web-copy.json');
+const zipBackupVersion = disclosures.zipBackupVersion;
+const recordNotices = require('./record-tool-notices.json');
+const oldKoreanRecord = [...recordNotices.ko.paragraphs];
+const oldKoreanBackup = disclosures.locales.ko.currentBackup;
 
 for (const code of codes) {
   const source = JSON.parse(
@@ -42,9 +47,9 @@ for (const code of codes) {
     effectiveDate !== '2026-08-23' ||
     placeholders.length !== 1 ||
     !revisionDate ||
-    source.privacyPolicyNoticeVersion !== '2026-11-07' ||
+    !/^\d{4}-\d{2}-\d{2}$/u.test(source.privacyPolicyNoticeVersion) ||
     !source.privacyPolicyProcessingNotice?.includes('taipopo-site-theme') ||
-    !source.termsOfUseReviewNotice?.includes('2026-11-07') ||
+    !source.termsOfUseReviewNotice?.trim() ||
     !body.includes(controller) ||
     !body.includes('30') ||
     !body.includes(source.backupZipPrivacy) ||
@@ -53,6 +58,13 @@ for (const code of codes) {
   ) {
     throw new Error(`Incomplete privacy policy fields: ${code}`);
   }
+  const play18Confirmation = disclosures.locales[code].restoreConfirmationPlay18;
+  if (!play18Confirmation?.trim() || !source.backupMergeNotice?.trim()) {
+    throw new Error('Missing restore version guidance: ' + code);
+  }
+  const appVersion = 'TAIPOPO ' + zipBackupVersion;
+  const currentVersion = code === 'ar' ? '\u2066' + appVersion + '\u2069' : appVersion;
+  const versionedRestore = play18Confirmation + ' ' + webCopy[code].restore18 + '\n\n' + currentVersion + ' · ' + source.backupMergeNotice;
   policies[code] = {
     locale: code,
     effectiveDate,
@@ -67,14 +79,20 @@ for (const code of codes) {
       share: source.backupFileShareSubtitle,
       restore: source.externalBackupRestoreActionSubtitle,
       privacy: source.backupZipPrivacy,
+      restoreBehavior: source.backupMergeNotice,
+      versionedRestore,
     },
     deletion: {
       body: source.dataDeleteGuideBody,
       effectiveDate: source.policyEffectiveDate,
       notice: source.dataDeletePrivacyNotice,
     },
-    // This publication updates privacy/deletion guidance, not the deployed terms.
-    terms: existingPolicies[code].terms,
+    terms: {
+      title: source.termsOfUse,
+      body: source.termsOfUseBody,
+      effectiveDate: source.policyEffectiveDate,
+      reviewNotice: source.termsOfUseReviewNotice,
+    },
   };
   if (Object.values(policies[code].zipBackup).some((value) => !value?.trim())) {
     throw new Error(`Incomplete ZIP backup guidance: ${code}`);
@@ -87,10 +105,30 @@ for (const code of codes) {
     throw new Error(`Incomplete website notice: ${code}`);
   }
   policies[code].websiteNotice = { heading, paragraphs };
+  disclosures.locales[code].localConfig = ads;
+  for (const key of ['backupSharingNotice', 'backupMergeNotice', 'backupGpsAddressNotice', 'recordProtectionNotice', 'manualAddressLookupChoice', 'manualPurposeWorkplaceGpsAddress']) {
+    if (!source[key]?.trim()) throw new Error(`Missing current app copy: ${code}/${key}`);
+  }
+  // Public guidance uses the same localized semantics as the reviewed app.
+  // Preserve dates and historical build-17 documents independently.
+  disclosures.locales[code].currentBackup = [source.backupSharingNotice, versionedRestore, source.legacyDriveBackupNotice].join('\n\n');
+  disclosures.locales[code].gpsChoice = source.manualAddressLookupChoice;
+  disclosures.locales[code].gpsCache = [source.backupGpsAddressNotice, source.manualPurposeWorkplaceGpsAddress].join('\n\n');
+  recordNotices[code].paragraphs = source.recordProtectionNotice.split('\n\n').map(
+    (paragraph) => paragraph === source.backupMergeNotice ? versionedRestore : paragraph,
+  );
 }
 
 fs.writeFileSync(
   path.join(__dirname, 'privacy-content.json'),
   `${JSON.stringify(policies, null, 2)}\n`,
 );
+disclosures.zipBackupVersion = zipBackupVersion;
+fs.writeFileSync(path.join(__dirname, 'website-disclosures.json'), `${JSON.stringify(disclosures, null, 2)}\n`);
+fs.writeFileSync(path.join(__dirname, 'record-tool-notices.json'), `${JSON.stringify(recordNotices, null, 2)}\n`);
+const english = require('./english-text.json');
+for (const text of [...oldKoreanRecord, oldKoreanBackup]) delete english[text];
+recordNotices.ko.paragraphs.forEach((text, index) => { english[text] = recordNotices.en.paragraphs[index]; });
+english[disclosures.locales.ko.currentBackup] = disclosures.locales.en.currentBackup;
+fs.writeFileSync(path.join(__dirname, 'english-text.json'), `${JSON.stringify(english, null, 2)}\n`);
 console.log(`Exported ${codes.length} localized privacy policies.`);

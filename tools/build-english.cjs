@@ -4,6 +4,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const policies=require('./privacy-content.json');
 const {escapeHtml,renderPolicy,renderSupportProcessing}=require('./privacy-page.cjs');
+const { ko: homeKo, en: homeEn } = require('./home-copy.json');
 const pairs=Object.entries(require('./english-text.json')).sort((a,b)=>b[0].length-a[0].length);
 const languages=[['ar','العربية'],['de','Deutsch'],['en','English'],['es','Español'],['fr','Français'],['hi','हिन्दी'],['id','Bahasa Indonesia'],['it','Italiano'],['ja','日本語'],['ko','한국어'],['pt','Português'],['ru','Русский'],['th','ไทย'],['tr','Türkçe'],['vi','Tiếng Việt'],['zh','中文']];
 const englishNames=['Arabic','German','English','Spanish','French','Hindi','Indonesian','Italian','Japanese','Korean','Portuguese','Russian','Thai','Turkish','Vietnamese','Chinese'];
@@ -26,11 +27,16 @@ for(const file of ['index.html','support/index.html','privacy/index.html']){
   // Do not send their Korean text through the general UI translation table.
   let englishSource=ko.replace(/<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->/g,'')
     .replace(/<p class="legal-links">[\s\S]*?<\/p>/g,'')
+    .replace(/<p data-current-backup="[^"]*">[\s\S]*?<\/p>/g,'')
+    .replace(/<p data-release-status="[^"]*">[\s\S]*?<\/p>/g,'<p class="release-note"></p>')
+    .replace(/(<section\b[^>]*id="record-tool-notice"[^>]*>)[\s\S]*?<\/section>/u,'$1</section>')
     .replace(/<section class="glass" data-(?:support-processing|web-review)="[^"]*">[\s\S]*?<\/section>/g,'')
     .replace(/<title>[^<]*<\/title>/,`<title>TAIPOPO · ${nested?'Support':'Work records, photos, settlements and reports'}</title>`)
     .replace(/<meta property="og:title" content="[^"]*">/g,'<meta property="og:title" content="TAIPOPO · Organize your working day">')
     .replaceAll('aria-label="TAIPOPO(타이포포) 홈"','aria-label="TAIPOPO home"');
   if(file==='privacy/index.html') englishSource=englishSource.replace(/(<main\b[^>]*>)[\s\S]*?<\/main>/,'$1<!-- localized-privacy -->');
+  englishSource=englishSource.replaceAll(escapeHtml(homeKo.summary),escapeHtml(homeEn.summary))
+    .replaceAll(escapeHtml(homeKo.release),escapeHtml(homeEn.release));
   let en=englishSource.replace(/lang="ko"(?: dir="ltr")?/,'lang="en" dir="ltr"');
   for(const [k,v] of pairs)en=en.split(k).join(v.replaceAll('&','&amp;'));
   en=en.replace(/<details class="language-picker">[\s\S]*?<\/details>/,picker('en',nested?'../../':'../',true,file==='privacy/index.html'?'privacy/':''));

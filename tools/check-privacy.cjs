@@ -6,8 +6,10 @@ const arbDir = path.resolve(
   process.argv[2] || path.join(root, '../workshield/lib/l10n'),
 );
 const policies = require('./privacy-content.json');
-const { renderPolicy } = require('./privacy-page.cjs');
+const { renderInline, renderPolicy } = require('./privacy-page.cjs');
 const webDisclosures = require('./website-disclosures.json');
+const firebase = require('./firebase-web-text.json');
+const copy = require('./web-copy.json');
 const codes = [
   'ar',
   'de',
@@ -72,7 +74,6 @@ for (const code of codes) {
     source.zipBackup.version,
     source.noticeVersion,
     controller,
-    'Drive API',
     'appDataFolder',
     'Firebase Crashlytics',
     'ML Kit',
@@ -80,11 +81,10 @@ for (const code of codes) {
     'ZIP/PDF',
     'taipopo.app@gmail.com',
     '<div class="policy-content">',
-    ...['gpsChoice', 'gpsCache', 'currentBackup', 'crashDeletion'].map(
-      (field) => webDisclosures.locales[code][field]
-        .replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;').replaceAll('"', '&quot;'),
-    ),
+    ...[copy[code].address, copy[code].cameraAddress, copy[code].location,
+      ...Object.values(firebase[code]),
+      ...webDisclosures.locales[code].currentBackup.split('\n\n'),
+      webDisclosures.locales[code].crashDeletion].map(renderInline),
   ]) {
     if (!html.includes(required)) {
       throw new Error(`Missing ${JSON.stringify(required)} in ${code} privacy page.`);
@@ -116,7 +116,7 @@ if (
 }
 
 const rootPrivacy = fs.readFileSync(path.join(root, 'privacy/index.html'), 'utf8');
-if (!rootPrivacy.includes(renderPolicy(policies.ko).html)) {
+if (!rootPrivacy.includes(renderPolicy(policies.ko).html.replaceAll('href="../documents/build-17/"', 'href="../ko/documents/build-17/"'))) {
   throw new Error('The root privacy URL must contain the full Korean policy.');
 }
 for (const code of codes) {
