@@ -3,96 +3,112 @@
     "original": "원본 보기 (새 창)",
     "loading": "이미지를 불러오는 중…",
     "chooseLanguage": "언어를 목록에서 선택해 주세요.",
-    "theme": "테마 변경"
+    "theme": "테마 변경",
+    "dataError": "사용 안내 데이터를 불러오지 못했습니다. 아래에서 한국어 텍스트 안내를 읽거나 다시 시도할 수 있습니다."
   },
   "en": {
     "original": "View original (new tab)",
     "loading": "Loading images…",
     "chooseLanguage": "Choose a language from the list.",
-    "theme": "Change theme"
+    "theme": "Change theme",
+    "dataError": "The guide data could not be loaded. Read the text guide below or try again."
   },
   "zh": {
     "original": "查看原图（新标签页）",
     "loading": "正在加载图片…",
     "chooseLanguage": "请从列表选择语言。",
-    "theme": "切换主题"
+    "theme": "切换主题",
+    "dataError": "无法加载指南数据。您可以阅读下方的文字指南，或重试。"
   },
   "ja": {
     "original": "原本を開く（新しいタブ）",
     "loading": "画像を読み込み中…",
     "chooseLanguage": "一覧から言語を選択してください。",
-    "theme": "テーマを変更"
+    "theme": "テーマを変更",
+    "dataError": "使い方ガイドのデータを読み込めませんでした。下のテキストガイドを読むか、再試行してください。"
   },
   "hi": {
     "original": "मूल चित्र देखें (नया टैब)",
     "loading": "चित्र लोड हो रहे हैं…",
     "chooseLanguage": "सूची से भाषा चुनें।",
-    "theme": "थीम बदलें"
+    "theme": "थीम बदलें",
+    "dataError": "उपयोग मार्गदर्शिका का डेटा लोड नहीं हो सका। नीचे लिखित मार्गदर्शिका पढ़ें या फिर से कोशिश करें।"
   },
   "pt": {
     "original": "Ver original (nova aba)",
     "loading": "Carregando imagens…",
     "chooseLanguage": "Escolha um idioma na lista.",
-    "theme": "Mudar tema"
+    "theme": "Mudar tema",
+    "dataError": "Não foi possível carregar os dados do guia. Leia o guia em texto abaixo ou tente novamente."
   },
   "es": {
     "original": "Ver original (nueva pestaña)",
     "loading": "Cargando imágenes…",
     "chooseLanguage": "Elige un idioma de la lista.",
-    "theme": "Cambiar tema"
+    "theme": "Cambiar tema",
+    "dataError": "No se pudieron cargar los datos de la guía. Lee la guía en texto a continuación o inténtalo de nuevo."
   },
   "fr": {
     "original": "Voir l’original (nouvel onglet)",
     "loading": "Chargement des images…",
     "chooseLanguage": "Choisissez une langue dans la liste.",
-    "theme": "Changer de thème"
+    "theme": "Changer de thème",
+    "dataError": "Impossible de charger les données du guide. Consultez le guide au format texte ci-dessous ou réessayez."
   },
   "de": {
     "original": "Original öffnen (neuer Tab)",
     "loading": "Bilder werden geladen…",
     "chooseLanguage": "Wählen Sie eine Sprache aus der Liste.",
-    "theme": "Design wechseln"
+    "theme": "Design wechseln",
+    "dataError": "Die Daten des Handbuchs konnten nicht geladen werden. Lesen Sie die Textfassung unten oder versuchen Sie es erneut."
   },
   "id": {
     "original": "Lihat asli (tab baru)",
     "loading": "Memuat gambar…",
     "chooseLanguage": "Pilih bahasa dari daftar.",
-    "theme": "Ubah tema"
+    "theme": "Ubah tema",
+    "dataError": "Data panduan tidak dapat dimuat. Baca panduan teks di bawah ini atau coba lagi."
   },
   "vi": {
     "original": "Xem bản gốc (thẻ mới)",
     "loading": "Đang tải hình ảnh…",
     "chooseLanguage": "Chọn ngôn ngữ từ danh sách.",
-    "theme": "Đổi giao diện"
+    "theme": "Đổi giao diện",
+    "dataError": "Không tải được dữ liệu hướng dẫn. Hãy đọc bản hướng dẫn bằng văn bản bên dưới hoặc thử lại."
   },
   "ru": {
     "original": "Открыть оригинал (новая вкладка)",
     "loading": "Загрузка изображений…",
     "chooseLanguage": "Выберите язык из списка.",
-    "theme": "Сменить тему"
+    "theme": "Сменить тему",
+    "dataError": "Не удалось загрузить данные руководства. Прочитайте текстовую версию ниже или повторите попытку."
   },
   "tr": {
     "original": "Orijinali aç (yeni sekme)",
     "loading": "Görseller yükleniyor…",
     "chooseLanguage": "Listeden bir dil seçin.",
-    "theme": "Temayı değiştir"
+    "theme": "Temayı değiştir",
+    "dataError": "Kılavuz verileri yüklenemedi. Aşağıdaki metin kılavuzunu okuyun veya yeniden deneyin."
   },
   "ar": {
     "original": "عرض الأصل (علامة تبويب جديدة)",
     "loading": "جارٍ تحميل الصور…",
     "chooseLanguage": "اختر لغة من القائمة.",
-    "theme": "تغيير المظهر"
+    "theme": "تغيير المظهر",
+    "dataError": "تعذّر تحميل بيانات الدليل. اقرأ الدليل النصي أدناه أو أعد المحاولة."
   },
   "it": {
     "original": "Apri originale (nuova scheda)",
     "loading": "Caricamento immagini…",
     "chooseLanguage": "Scegli una lingua dall’elenco.",
-    "theme": "Cambia tema"
+    "theme": "Cambia tema",
+    "dataError": "Non è stato possibile caricare i dati della guida. Leggi la guida in formato testo qui sotto o riprova."
   },
   "th": {
     "original": "ดูต้นฉบับ (แท็บใหม่)",
     "loading": "กำลังโหลดรูปภาพ…",
     "chooseLanguage": "เลือกภาษาจากรายการ",
-    "theme": "เปลี่ยนธีม"
+    "theme": "เปลี่ยนธีม",
+    "dataError": "ไม่สามารถโหลดข้อมูลคู่มือได้ อ่านคู่มือแบบข้อความด้านล่างหรือลองอีกครั้ง"
   }
 }

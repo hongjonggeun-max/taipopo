@@ -254,7 +254,7 @@
             },
             {
               "id": "workplace-gps-address",
-              "title": "주소",
+              "title": "근무지 주소 입력",
               "body": "근무지를 등록하거나 편집할 때 ‘주소’와 ‘상세 주소’를 직접 입력하고 저장하세요. 카메라는 선택한 근무지에 저장한 주소를 사용합니다.",
               "notice": null,
               "icon": {
@@ -26276,5 +26276,5 @@
       ]
     }
   },
-  "contentVersion": "0139985c755ae257"
+  "contentVersion": "2b114d32710465f3"
 }

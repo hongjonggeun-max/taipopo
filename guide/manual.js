@@ -22,21 +22,31 @@ const chrome={
 
 const ui = JSON.parse(document.querySelector('#manual-ui').textContent);
 const pages = document.querySelector('#manual-pages');
+const controls = document.querySelector('.manual-controls');
 const toc = document.querySelector('#manual-toc');
 const contents = document.querySelector('#manual-chapter');
 const status = document.querySelector('#manual-status');
 const failure = document.querySelector('#manual-load-error');
 const retry = document.querySelector('#manual-retry');
+const choose = document.querySelector('#manual-choose-language');
+const picker = document.querySelector('.language-picker');
 const expectedOrder = ['guide-main', 'guide-gallery', 'guide-settlement', 'guide-report'];
 const version = document.querySelector('#main').dataset.manualVersion;
-let currentCode = new URL(location.href).searchParams.get('lang') || 'ko';
+let currentCode;
 let cycle = 0;
 let manifestPromise;
 let observers = [];
 let timers = [];
 const supports = code => Object.hasOwn(ui, code) && Object.hasOwn(chrome, code);
+function supportedLanguage(value) {
+  const code = value.trim().toLowerCase().split('-')[0];
+  return supports(code) ? code : null;
+}
+function requestedLanguage() {
+  return new URL(location.href).searchParams.get('lang') || 'ko';
+}
 function setThemeLabel() {
-  document.querySelector('#theme-toggle').setAttribute('aria-label', (supports(currentCode) ? ui[currentCode] : ui.ko).theme);
+  document.querySelector('#theme-toggle').setAttribute('aria-label', ui[document.documentElement.lang].theme);
 }
 new MutationObserver(setThemeLabel).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 function updateChrome(code) {
@@ -65,6 +75,7 @@ function updateChrome(code) {
   document.querySelector('#manual-intro').textContent = text.intro;
   document.querySelector('#manual-safety').textContent = text.safety;
   retry.textContent = text.retry;
+  choose.textContent = changeLanguage[code];
   document.title = `${text.title} · ${code === 'ko' ? 'TAIPOPO(타이포포)' : 'TAIPOPO'}`;
   setThemeLabel();
 }
@@ -84,13 +95,15 @@ function clearView() {
   timers.forEach(timer => clearTimeout(timer)); timers = [];
   pages.replaceChildren(); toc.replaceChildren();
   contents.replaceChildren(); contents.disabled = true;
+  controls.hidden = false;
   pages.dataset.loaded = '0'; pages.dataset.failed = '0';
   pages.dataset.state = 'loading'; pages.setAttribute('aria-busy', 'true');
   status.hidden = false; failure.hidden = true;
 }
-function showFailure(code, message) {
-  const text = supports(code) ? ui[code] : ui.ko;
-  document.querySelector('#manual-error-message').textContent = message || text.error;
+function showFailure(message, canRetry) {
+  document.querySelector('#manual-error-message').textContent = message;
+  retry.hidden = !canRetry;
+  choose.hidden = canRetry;
   status.hidden = true; failure.hidden = false;
   pages.dataset.state = 'error'; pages.setAttribute('aria-busy', 'false');
 }
@@ -119,10 +132,44 @@ function makeIcon(icon) {
   if (icon.matchTextDirection) span.classList.add('manual-app-icon-directional');
   return span;
 }
-function renderManual(data, item, code, token) {
-  const mounts = new Map();
+function showContents(code) {
   const hint = document.createElement('option'); hint.value = ''; hint.textContent = ui[code].contents;
   contents.append(hint); contents.disabled = false;
+}
+function addChapterToContents(id, title) {
+  const link = document.createElement('a'); link.href = `#${id}`; link.textContent = title; toc.append(link);
+  const option = document.createElement('option'); option.value = id; option.textContent = title; contents.append(option);
+}
+function renderTextGuide(code) {
+  // A script-enabled browser keeps the generated noscript markup as inert text.
+  const template = document.createElement('template');
+  template.innerHTML = document.querySelector('#manual-text-source').textContent;
+  const locale = template.content.querySelector(`.manual-nojs-locale[lang="${code}"]`);
+  if (!locale) return;
+
+  showContents(code);
+  for (const chapter of locale.querySelectorAll('[data-chapter-id]')) {
+    chapter.id = chapter.dataset.chapterId;
+    chapter.classList.add('manual-chapter');
+    const heading = chapter.querySelector('h2');
+    heading.id = `${chapter.id}-title`;
+    heading.className = 'manual-chapter-title';
+    chapter.setAttribute('aria-labelledby', heading.id);
+    for (const feature of chapter.querySelectorAll('[data-feature-id]')) {
+      feature.id = `manual-feature-${feature.dataset.featureId}`;
+    }
+    const original = chapter.querySelector('[data-screen-id]');
+    if (original) {
+      original.id = original.dataset.screenId;
+      original.classList.add('manual-open-original');
+    }
+    addChapterToContents(chapter.id, heading.textContent);
+    pages.append(chapter);
+  }
+}
+function renderManual(data, item, code, token) {
+  const mounts = new Map();
+  showContents(code);
   for (const [index, chapter] of item.chapters.entries()) {
     const section = document.createElement('section'); section.className = 'manual-chapter'; section.id = chapter.id;
     const heading = document.createElement('h2'); heading.className = 'manual-chapter-title'; heading.id = `${chapter.id}-title`;
@@ -130,8 +177,7 @@ function renderManual(data, item, code, token) {
     const title = `${index + 1}. ${chapter.title}`; heading.append(document.createTextNode(title));
     section.setAttribute('aria-labelledby', heading.id); section.append(heading); pages.append(section);
     if (chapter.screen) mounts.set(chapter.screen, section);
-    const link = document.createElement('a'); link.href = `#${chapter.id}`; link.textContent = title; toc.append(link);
-    const option = document.createElement('option'); option.value = chapter.id; option.textContent = title; contents.append(option);
+    addChapterToContents(chapter.id, title);
   }
   renderImages(data, item, code, token, mounts);
   for (const chapter of item.chapters) {
@@ -224,18 +270,25 @@ function renderImages(data, item, code, token, mounts) {
     button.addEventListener('click', requestImage);
     requestImage();
   }
+}
+function scrollToGuideAnchor(token) {
   requestAnimationFrame(() => {
     if (token !== cycle) return;
     let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { /* Invalid anchors do not change the selected images. */ }
     if (expectedOrder.includes(id) || /^manual-(?:category-\d|feature-[\w-]+)$/u.test(id)) document.getElementById(id)?.scrollIntoView({ block: 'start' });
   });
 }
-async function chooseLanguage(code, updateUrl = true) {
+async function chooseLanguage(requested, updateUrl = true) {
+  const code = supportedLanguage(requested);
   currentCode = code;
   const token = ++cycle;
   clearView();
-  if (!supports(code)) {
-    updateChrome('ko'); showFailure('ko', ui.ko.chooseLanguage); return;
+  if (!code) {
+    const interfaceCode = supportedLanguage(navigator.language) || 'en';
+    updateChrome(interfaceCode);
+    controls.hidden = true;
+    showFailure(ui[interfaceCode].chooseLanguage, false);
+    return;
   }
   updateChrome(code); status.textContent = ui[code].loading;
   if (updateUrl) { const url = new URL(location.href); url.searchParams.set('lang', code); history.replaceState(null, '', url); }
@@ -244,14 +297,24 @@ async function chooseLanguage(code, updateUrl = true) {
     const data = await manifestPromise;
     if (token !== cycle) return;
     renderManual(data, validateLocale(data, code), code, token);
-  } catch (_) { if (token === cycle) showFailure(code); }
+  } catch (_) {
+    if (token !== cycle) return;
+    clearView();
+    renderTextGuide(code);
+    showFailure(ui[code].dataError, true);
+  }
+  scrollToGuideAnchor(token);
 }
 contents.addEventListener('change', () => { if (contents.value) { document.getElementById(contents.value)?.scrollIntoView({ block: 'start' }); history.replaceState(null, '', `#${contents.value}`); } });
 document.querySelector('.language-options').addEventListener('click', event => {
   const link = event.target.closest('a[lang]');
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault(); document.querySelector('.language-picker').open = false; chooseLanguage(link.lang);
+  event.preventDefault(); picker.open = false; chooseLanguage(link.lang);
 });
 retry.addEventListener('click', () => { manifestPromise = undefined; chooseLanguage(currentCode); });
-window.addEventListener('popstate', () => chooseLanguage(new URL(location.href).searchParams.get('lang') || 'ko', false));
-chooseLanguage(currentCode, false);
+choose.addEventListener('click', () => {
+  picker.open = true;
+  picker.querySelector('summary').focus();
+});
+window.addEventListener('popstate', () => chooseLanguage(requestedLanguage(), false));
+chooseLanguage(requestedLanguage(), false);

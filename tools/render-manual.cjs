@@ -4,6 +4,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { applyManualCopy } = require('./manual-copy.cjs');
 const policies = require('./privacy-content.json');
+const webText = require('./manual-web-text.json');
 const { restoreParagraphs } = require('./backup-copy.cjs');
 const digest = value => crypto.createHash('sha256').update(value).digest('hex');
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -14,6 +15,8 @@ const locales = data.locales;
 ui = structuredClone(ui);
 for (const { code } of languages) {
   applyManualCopy(code, locales[code].chapters);
+  if (!webText[code]?.dataError) throw Error(`Missing manual data error copy: ${code}`);
+  ui[code].dataError = webText[code].dataError;
   ui[code].safety = restoreParagraphs(code, policies[code].zipBackup).join('\n\n');
 }
 const previewFile = path.join(root, 'guide/previews.json');
@@ -28,7 +31,22 @@ for (const { code } of languages) for (const image of locales[code].images) {
 const version = digest(JSON.stringify({ data, ui, view: ['tools/manual-template.html', 'guide/manual.js', 'guide/manual.css', 'language.css'].map(relative => fs.readFileSync(path.join(root, relative), 'utf8').replaceAll('\r\n', '\n')) })).slice(0, 16);
 data.contentVersion = version;
 const picker = languages.map(l => `<a href="./?lang=${l.code}" lang="${l.code}">${esc(l.name)}</a>`).join('');
-const originals = languages.map(l => `<details class="manual-nojs-locale" lang="${l.code}" dir="${l.code === 'ar' ? 'rtl' : 'ltr'}"><summary>${esc(l.name)}</summary>${locales[l.code].chapters.map((chapter, index) => { const image = locales[l.code].images.find(i => i.id === chapter.screen); return `<section><h2>${index + 1}. ${esc(chapter.title)}</h2>${image ? `<p><a class="manual-nojs-original" href="${image.src}?v=${image.sha256.slice(0, 12)}" target="_blank" rel="noopener">${esc(ui[l.code].original)}: ${esc(image.title)}</a></p>` : ''}${chapter.features.map(feature => `<article class="manual-feature"><div class="manual-feature-copy"><h3>${esc(feature.title)}</h3><p class="manual-feature-body">${esc(feature.body)}</p>${feature.notice ? `<p class="manual-feature-notice">${esc(feature.notice)}</p>` : ''}</div></article>`).join('')}</section>`; }).join('')}</details>`).join('');
+// The same static chapter markup serves no-JavaScript visitors and failed data requests.
+const originals = languages.map(({ code, name }) => {
+  const { chapters, images } = locales[code];
+  const sections = chapters.map((chapter, index) => {
+    const image = images.find(item => item.id === chapter.screen);
+    const original = image
+      ? `<p><a class="manual-nojs-original" data-screen-id="${image.id}" href="${image.src}?v=${image.sha256.slice(0, 12)}" target="_blank" rel="noopener">${esc(ui[code].original)}: ${esc(image.title)}</a></p>`
+      : '';
+    const features = chapter.features.map(feature => {
+      const notice = feature.notice ? `<p class="manual-feature-notice">${esc(feature.notice)}</p>` : '';
+      return `<article class="manual-feature" data-feature-id="${esc(feature.id)}"><div class="manual-feature-copy"><h3>${esc(feature.title)}</h3><p class="manual-feature-body">${esc(feature.body)}</p>${notice}</div></article>`;
+    }).join('');
+    return `<section data-chapter-id="${esc(chapter.id)}"><h2>${index + 1}. ${esc(chapter.title)}</h2>${original}<div class="manual-feature-list">${features}</div></section>`;
+  }).join('');
+  return `<details class="manual-nojs-locale" lang="${code}" dir="${code === 'ar' ? 'rtl' : 'ltr'}"><summary>${esc(name)}</summary>${sections}</details>`;
+}).join('');
 let html = fs.readFileSync(path.join(root, 'tools/manual-template.html'), 'utf8')
   .replaceAll('__MANUAL_VERSION__', version)
   .replaceAll('__HEADER_VERSION__', digest(fs.readFileSync(path.join(root, 'language.css'), 'utf8').replaceAll('\r\n', '\n')).slice(0, 12))

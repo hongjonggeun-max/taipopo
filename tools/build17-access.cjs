@@ -7,9 +7,9 @@ function build17Path(locale, source, document) {
   if (!['app','web'].includes(source) || !['terms','privacy'].includes(document)) throw Error('Invalid preserved document');
   return `/${locale}/documents/build-17/${source}/${document}/`;
 }
-function renderBuild17Access(locale) {
+function renderBuild17Access(locale, documentStatus) {
   const text=copy[locale];
   if (!text) throw Error(`Build17 copy missing: ${locale}`);
-  return `<section class="glass policy-build-access" aria-labelledby="build17-access-heading"><h2 id="build17-access-heading">${escape(text.entryHeading)}</h2><p>${escape(text.buildHelp)}</p><p>${escape(text.currentReview)}</p><p><a class="button" href="../documents/build-17/">${escape(text.viewBuild17)}</a></p></section>`;
+  return `<section class="glass policy-build-access" aria-labelledby="build17-access-heading"><h2 id="build17-access-heading">${escape(text.entryHeading)}</h2><p>${escape(text.buildHelp)}</p>${documentStatus ? `<p>${escape(documentStatus)}</p>` : ''}<p><a class="button" href="../documents/build-17/">${escape(text.viewBuild17)}</a></p></section>`;
 }
 module.exports={copy,escape,build17Path,renderBuild17Access};

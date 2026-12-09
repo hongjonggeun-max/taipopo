@@ -16,7 +16,7 @@ function applyManualCopy(code, chapters) {
   const zipActions = labels.zipActions.replace(/\{(\w+)\}/gu, (_, key) => labels.buttons[key]);
   const reviewed = {
     ...overrides[code],
-    'workplace-gps-address': { body: current.address },
+    'workplace-gps-address': { ...overrides[code]['workplace-gps-address'], body: current.address },
     'camera-address': { body: current.cameraAddress },
     'settlement-claim': { body: [current.claims, labels.currentClaimLabel].filter(Boolean).join(' ') },
     'backup-device': { title: `SD · ${mediaActions}` },

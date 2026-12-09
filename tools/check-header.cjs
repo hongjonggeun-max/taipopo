@@ -47,10 +47,12 @@ const output = process.env.HEADER_QA_OUTPUT || path.resolve('test-results/header
       await page.touchscreen.tap(r.x + r.width / 2, y);
       await page.waitForURL('**/guide/**');
       await page.waitForFunction(code => document.documentElement.lang === code && document.querySelector('#manual-pages')?.dataset.state === 'ready', code);
-      assert.equal(await page.locator('.manual-chapter').count(), 6);
-      assert.equal(await page.locator('.manual-feature').count(), 113);
+      const chapters = data.locales[code].chapters;
+      const featureCount = chapters.reduce((total, chapter) => total + chapter.features.length, 0);
+      assert.equal(await page.locator('.manual-chapter').count(), chapters.length);
+      assert.equal(await page.locator('.manual-feature').count(), featureCount);
       assert.equal(await page.locator('.language-picker').getAttribute('open'), null);
-      result.guideTaps.push({ code, position, destination: page.url(), chapterCount: 6, featureCount: 113 });
+      result.guideTaps.push({ code, position, destination: page.url(), chapterCount: chapters.length, featureCount });
     }
     for (const code of ['ko', 'ar']) for (const theme of ['light', 'dark']) for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 1000 }); await page.goto(base + (code === 'ko' ? '' : 'ar/'));

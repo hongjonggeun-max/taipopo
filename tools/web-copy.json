@@ -8,7 +8,14 @@
     "splitBackup": "빌드 21의 ZIP 복원에서는 완전한 ZIP 파일 하나를 선택하세요. SD·USB의 분할 백업은 같은 백업 묶음의 파일을 모두 함께 보관하세요.",
     "location": "카메라 좌표는 Android 위치 서비스에서 가져와 사진 기록에 저장합니다. 이 버전은 좌표를 주소로 변환하는 외부 서비스를 사용하지 않습니다.",
     "guideWithdrawal": "설정 → 개인정보 선택에서 오류 진단을 끄면 새 오류 보고서 업로드가 중단됩니다. 이미 보낸 보고서와 설치 ID는 즉시 삭제되지 않습니다.",
-    "restore18": "빌드 18도 기존 기록을 유지하며 병합합니다. 기록이 없는 기기는 백업 설정을 가져오고 이 기기의 GPS 선택을 유지합니다. 같은 ID의 기록이나 파일이 충돌하면 적용 전에 중단됩니다."
+    "restore18": "빌드 18도 기존 기록을 유지하며 병합합니다. 기록이 없는 기기는 백업 설정을 가져오고 이 기기의 GPS 선택을 유지합니다. 같은 ID의 기록이나 파일이 충돌하면 적용 전에 중단됩니다.",
+    "termsAcceptance": {
+      "quoted": "‘동의하고 계속’을 누른",
+      "description": "약관에 명시적으로 동의한"
+    },
+    "termsStatus": "이 페이지에는 이용약관 검토본이 표시됩니다.",
+    "privacyStatus": "이 페이지에는 현재 공개 중인 개인정보처리방침이 표시됩니다.",
+    "play21TermsNotice": "Play 21의 ‘확인 후 계속’은 문안을 확인하고 진행하는 절차이며 정식 이용약관 동의로 기록되지 않습니다."
   },
   "en": {
     "address": "When you add or edit a workplace, enter and save its address and address details. The camera uses the address saved for the selected workplace.",
@@ -19,7 +26,13 @@
     "splitBackup": "In Build 21, ZIP restore accepts one complete ZIP file. For a split backup on SD or USB, keep every file from the same backup set together.",
     "location": "The camera obtains coordinates from Android location services and saves them in the photo record. This version does not use an external service to convert coordinates into an address.",
     "guideWithdrawal": "In Settings → Privacy choices, turn off crash diagnostics to stop new crash report uploads. Reports already sent and the installation ID are not deleted immediately.",
-    "restore18": "Build 18 also merges data while preserving existing records. A device with no records imports backup settings and keeps its GPS choice. A conflicting record with the same ID or a file conflict stops the restore before changes are applied."
+    "restore18": "Build 18 also merges data while preserving existing records. A device with no records imports backup settings and keeps its GPS choice. A conflicting record with the same ID or a file conflict stops the restore before changes are applied.",
+    "termsAcceptance": {
+      "quoted": "tap ‘Agree and continue’",
+      "description": "explicitly accept the Terms"
+    },
+    "termsStatus": "This is the review version of the Terms of Use.",
+    "privacyStatus": "This is the currently published Privacy Policy."
   },
   "ja": {
     "address": "勤務先を登録・編集する際は、住所と住所の詳細を手入力して保存してください。カメラでは選択した勤務先に保存された住所を使います。",
@@ -30,7 +43,13 @@
     "splitBackup": "ビルド21の ZIP 復元では、完全な ZIP ファイルを1つ選びます。SD・USB にある分割バックアップは、同じセットのファイルをすべて一緒に保管してください。",
     "location": "撮影座標は Android の位置情報サービスから取得し、写真の記録に保存します。このバージョンは座標を住所に変換する外部サービスを使用しません。",
     "guideWithdrawal": "設定の「プライバシーの選択」でエラー診断をオフにすると、新しい障害レポートの送信が止まります。送信済みのレポートとインストール ID は直ちには削除されません。",
-    "restore18": "ビルド18も既存の記録を残してデータを統合します。記録のない端末はバックアップの設定を読み込み、端末の GPS 設定を保持します。同じ ID の記録やファイルが競合すると、変更を適用する前に復元を中止します。"
+    "restore18": "ビルド18も既存の記録を残してデータを統合します。記録のない端末はバックアップの設定を読み込み、端末の GPS 設定を保持します。同じ ID の記録やファイルが競合すると、変更を適用する前に復元を中止します。",
+    "termsAcceptance": {
+      "quoted": "「同意して続ける」を押した",
+      "description": "規約への同意を明示した"
+    },
+    "termsStatus": "このページは利用規約の確認用文面です。",
+    "privacyStatus": "このページは現在公開されているプライバシーポリシーです。"
   },
   "zh": {
     "address": "新增或编辑工作地点时，请手动填写并保存地址和详细地址。相机使用所选工作地点保存的地址。",
@@ -41,7 +60,13 @@
     "splitBackup": "版本 21 的 ZIP 恢复只选一个完整的 ZIP 文件。请将 SD 卡或 USB 中同一组分卷备份的所有文件放在一起。",
     "location": "相机通过 Android 位置服务获取坐标并将其保存到照片记录中。此版本不使用外部服务将坐标转换为地址。",
     "guideWithdrawal": "在设置的“隐私选择”中关闭故障诊断，即可停止上传新的崩溃报告。已发送的报告和安装 ID 不会立即删除。",
-    "restore18": "版本 18 也会合并数据并保留现有记录。没有记录的设备会导入备份设置，同时保留本机的 GPS 选择。同一 ID 的记录或文件发生冲突时，会在应用更改前停止恢复。"
+    "restore18": "版本 18 也会合并数据并保留现有记录。没有记录的设备会导入备份设置，同时保留本机的 GPS 选择。同一 ID 的记录或文件发生冲突时，会在应用更改前停止恢复。",
+    "termsAcceptance": {
+      "quoted": "点击“同意并继续”",
+      "description": "明确接受条款"
+    },
+    "termsStatus": "本页为使用条款审阅稿。",
+    "privacyStatus": "本页为当前发布的隐私政策。"
   },
   "vi": {
     "address": "Khi thêm hoặc sửa nơi làm việc, hãy tự nhập và lưu địa chỉ cùng thông tin địa chỉ chi tiết. Máy ảnh sử dụng địa chỉ đã lưu của nơi làm việc được chọn.",
@@ -52,7 +77,13 @@
     "splitBackup": "Khôi phục ZIP trong bản dựng 21 chỉ chọn một tệp ZIP hoàn chỉnh. Với bản sao lưu chia phần trên SD hoặc USB, hãy giữ tất cả các tệp của cùng bộ sao lưu bên nhau.",
     "location": "Máy ảnh lấy tọa độ từ dịch vụ vị trí Android và lưu vào hồ sơ ảnh. Phiên bản này không dùng dịch vụ bên ngoài để chuyển tọa độ thành địa chỉ.",
     "guideWithdrawal": "Tắt chẩn đoán lỗi trong Cài đặt → Lựa chọn quyền riêng tư để ngừng tải lên báo cáo lỗi mới. Các báo cáo đã gửi và mã cài đặt không bị xóa ngay.",
-    "restore18": "Bản dựng 18 cũng hợp nhất dữ liệu và giữ lại hồ sơ hiện có. Thiết bị chưa có hồ sơ sẽ nhập cài đặt sao lưu và giữ lựa chọn GPS của thiết bị. Nếu hồ sơ trùng ID hoặc tệp bị xung đột, quá trình khôi phục dừng trước khi áp dụng thay đổi."
+    "restore18": "Bản dựng 18 cũng hợp nhất dữ liệu và giữ lại hồ sơ hiện có. Thiết bị chưa có hồ sơ sẽ nhập cài đặt sao lưu và giữ lựa chọn GPS của thiết bị. Nếu hồ sơ trùng ID hoặc tệp bị xung đột, quá trình khôi phục dừng trước khi áp dụng thay đổi.",
+    "termsAcceptance": {
+      "quoted": "bấm “Đồng ý và tiếp tục”",
+      "description": "chấp nhận Điều khoản một cách rõ ràng"
+    },
+    "termsStatus": "Đây là bản Điều khoản sử dụng để xem xét.",
+    "privacyStatus": "Đây là Chính sách quyền riêng tư hiện đang được công bố."
   },
   "th": {
     "address": "เมื่อเพิ่มหรือแก้ไขสถานที่ทำงาน ให้กรอกและบันทึกที่อยู่และรายละเอียดที่อยู่ด้วยตนเอง กล้องใช้ที่อยู่ที่บันทึกไว้ของสถานที่ทำงานที่เลือก",
@@ -63,7 +94,13 @@
     "splitBackup": "การคืนค่า ZIP ในบิลด์ 21 ให้เลือกไฟล์ ZIP ที่สมบูรณ์หนึ่งไฟล์ หากเป็นข้อมูลสำรองแบบแบ่งส่วนบน SD หรือ USB ให้เก็บไฟล์ทุกไฟล์จากชุดเดียวกันไว้ด้วยกัน",
     "location": "กล้องรับพิกัดจากบริการตำแหน่งของ Android แล้วบันทึกไว้ในข้อมูลภาพถ่าย รุ่นนี้ไม่ใช้บริการภายนอกเพื่อแปลงพิกัดเป็นที่อยู่",
     "guideWithdrawal": "ปิดการวินิจฉัยข้อผิดพลาดในการตั้งค่า → ตัวเลือกความเป็นส่วนตัวเพื่อหยุดอัปโหลดรายงานใหม่ รายงานที่ส่งแล้วและรหัสการติดตั้งจะไม่ถูกลบทันที",
-    "restore18": "บิลด์ 18 จะรวมข้อมูลโดยเก็บบันทึกเดิมไว้เช่นกัน อุปกรณ์ที่ยังไม่มีบันทึกจะนำเข้าการตั้งค่าจากข้อมูลสำรองและคงการตั้งค่า GPS ของเครื่อง หากข้อมูลที่มี ID เดียวกันหรือไฟล์ขัดกัน ระบบจะหยุดคืนค่าก่อนใช้การเปลี่ยนแปลง"
+    "restore18": "บิลด์ 18 จะรวมข้อมูลโดยเก็บบันทึกเดิมไว้เช่นกัน อุปกรณ์ที่ยังไม่มีบันทึกจะนำเข้าการตั้งค่าจากข้อมูลสำรองและคงการตั้งค่า GPS ของเครื่อง หากข้อมูลที่มี ID เดียวกันหรือไฟล์ขัดกัน ระบบจะหยุดคืนค่าก่อนใช้การเปลี่ยนแปลง",
+    "termsAcceptance": {
+      "quoted": "แล้วกด “ยอมรับและดำเนินการต่อ”",
+      "description": "และแสดงเจตนายอมรับข้อกำหนดอย่างชัดเจน"
+    },
+    "termsStatus": "นี่คือข้อกำหนดการใช้งานฉบับสำหรับตรวจสอบ",
+    "privacyStatus": "นี่คือนโยบายความเป็นส่วนตัวที่เผยแพร่อยู่ในปัจจุบัน"
   },
   "de": {
     "address": "Geben Sie beim Anlegen oder Bearbeiten eines Arbeitsorts die Adresse und den Adresszusatz selbst ein und speichern Sie beides. Die Kamera verwendet die für den ausgewählten Arbeitsort gespeicherte Adresse.",
@@ -74,7 +111,13 @@
     "splitBackup": "Wählen Sie für die ZIP-Wiederherstellung in Build 21 genau eine vollständige ZIP-Datei. Bewahren Sie bei einer geteilten Sicherung auf SD oder USB alle Dateien desselben Sicherungssatzes zusammen auf.",
     "location": "Die Kamera bezieht Koordinaten von den Android-Standortdiensten und speichert sie im Fotodatensatz. Diese Version verwendet keinen externen Dienst, um Koordinaten in Adressen umzuwandeln.",
     "guideWithdrawal": "Schalten Sie die Absturzdiagnose unter Einstellungen → Datenschutzauswahl aus, um neue Uploads zu stoppen. Bereits gesendete Berichte und die Installations-ID werden nicht sofort gelöscht.",
-    "restore18": "Auch Build 18 führt Daten zusammen und behält vorhandene Datensätze. Ein Gerät ohne Datensätze übernimmt die Sicherungseinstellungen, behält aber seine GPS-Auswahl. Bei Konflikten mit einer Datei oder einem Datensatz mit derselben ID stoppt die Wiederherstellung vor dem Anwenden von Änderungen."
+    "restore18": "Auch Build 18 führt Daten zusammen und behält vorhandene Datensätze. Ein Gerät ohne Datensätze übernimmt die Sicherungseinstellungen, behält aber seine GPS-Auswahl. Bei Konflikten mit einer Datei oder einem Datensatz mit derselben ID stoppt die Wiederherstellung vor dem Anwenden von Änderungen.",
+    "termsAcceptance": {
+      "quoted": "„Zustimmen und fortfahren“ wählen",
+      "description": "den Bedingungen ausdrücklich zustimmen"
+    },
+    "termsStatus": "Hier finden Sie die Prüffassung der Nutzungsbedingungen.",
+    "privacyStatus": "Hier finden Sie die aktuell veröffentlichte Datenschutzerklärung."
   },
   "es": {
     "address": "Al añadir o editar un lugar de trabajo, introduce y guarda manualmente la dirección y sus detalles. La cámara usa la dirección guardada del lugar de trabajo seleccionado.",
@@ -85,7 +128,13 @@
     "splitBackup": "En la compilación 21, la restauración ZIP admite un solo archivo ZIP completo. Si tienes una copia dividida en SD o USB, guarda juntos todos los archivos de ese conjunto.",
     "location": "La cámara obtiene las coordenadas mediante los servicios de ubicación de Android y las guarda en el registro de la foto. Esta versión no usa un servicio externo para convertir coordenadas en direcciones.",
     "guideWithdrawal": "Desactiva el diagnóstico de fallos en Ajustes → Opciones de privacidad para dejar de enviar informes nuevos. Los informes ya enviados y el ID de instalación no se eliminan de inmediato.",
-    "restore18": "La compilación 18 también combina los datos y conserva los registros existentes. Un dispositivo sin registros importa los ajustes de la copia y conserva su elección de GPS. Si hay un conflicto entre registros con el mismo ID o con un archivo, se detiene la restauración antes de aplicar cambios."
+    "restore18": "La compilación 18 también combina los datos y conserva los registros existentes. Un dispositivo sin registros importa los ajustes de la copia y conserva su elección de GPS. Si hay un conflicto entre registros con el mismo ID o con un archivo, se detiene la restauración antes de aplicar cambios.",
+    "termsAcceptance": {
+      "quoted": "pulsar «Aceptar y continuar»",
+      "description": "aceptar expresamente las Condiciones"
+    },
+    "termsStatus": "Esta es la versión de revisión de las Condiciones de uso.",
+    "privacyStatus": "Esta es la Política de Privacidad publicada actualmente."
   },
   "fr": {
     "address": "Lorsque vous ajoutez ou modifiez un lieu de travail, saisissez et enregistrez son adresse et son complément d’adresse. L’appareil photo utilise l’adresse enregistrée pour le lieu sélectionné.",
@@ -96,7 +145,13 @@
     "splitBackup": "Dans la version 21, la restauration ZIP utilise un seul fichier ZIP complet. Conservez ensemble tous les fichiers du même jeu si la sauvegarde sur SD ou USB est fractionnée.",
     "location": "L’appareil photo obtient les coordonnées via les services de localisation Android et les enregistre dans la fiche de la photo. Cette version n’utilise aucun service externe pour convertir les coordonnées en adresse.",
     "guideWithdrawal": "Dans Paramètres → Choix de confidentialité, désactivez le diagnostic des plantages pour arrêter les nouveaux envois. Les rapports déjà envoyés et l’identifiant d’installation ne sont pas supprimés immédiatement.",
-    "restore18": "La version 18 fusionne aussi les données en conservant les enregistrements existants. Un appareil sans enregistrement importe les réglages de la sauvegarde et garde son choix GPS. Un conflit sur un fichier ou sur un enregistrement de même identifiant arrête la restauration avant toute modification."
+    "restore18": "La version 18 fusionne aussi les données en conservant les enregistrements existants. Un appareil sans enregistrement importe les réglages de la sauvegarde et garde son choix GPS. Un conflit sur un fichier ou sur un enregistrement de même identifiant arrête la restauration avant toute modification.",
+    "termsAcceptance": {
+      "quoted": "appuyé sur « Accepter et continuer »",
+      "description": "accepté explicitement les Conditions"
+    },
+    "termsStatus": "Cette version des Conditions d’utilisation est en cours de révision.",
+    "privacyStatus": "Cette page présente la Politique de confidentialité actuellement publiée."
   },
   "pt": {
     "address": "Ao cadastrar ou editar um local de trabalho, digite e salve o endereço e o complemento. A câmera usa o endereço salvo do local de trabalho selecionado.",
@@ -107,7 +162,13 @@
     "splitBackup": "Na versão 21, a restauração por ZIP aceita um único arquivo ZIP completo. Em um backup dividido no SD ou USB, guarde juntos todos os arquivos do mesmo conjunto.",
     "location": "A câmera obtém as coordenadas pelos serviços de localização do Android e as salva no registro da foto. Esta versão não usa um serviço externo para converter coordenadas em endereço.",
     "guideWithdrawal": "Em Configurações → Opções de privacidade, desligue o diagnóstico de falhas para interromper novos envios. Os relatórios já enviados e o ID de instalação não são excluídos imediatamente.",
-    "restore18": "A versão 18 também mescla dados e mantém os registros existentes. Um aparelho sem registros importa as configurações do backup e mantém sua opção de GPS. Se houver conflito com um registro de mesmo ID ou com um arquivo, a restauração para antes de aplicar alterações."
+    "restore18": "A versão 18 também mescla dados e mantém os registros existentes. Um aparelho sem registros importa as configurações do backup e mantém sua opção de GPS. Se houver conflito com um registro de mesmo ID ou com um arquivo, a restauração para antes de aplicar alterações.",
+    "termsAcceptance": {
+      "quoted": "toca em “Concordar e continuar”",
+      "description": "aceita expressamente os Termos"
+    },
+    "termsStatus": "Esta é a versão em revisão dos Termos de Uso.",
+    "privacyStatus": "Esta é a Política de Privacidade publicada atualmente."
   },
   "it": {
     "address": "Quando aggiungi o modifichi un luogo di lavoro, inserisci e salva manualmente l’indirizzo e i dettagli. La fotocamera usa l’indirizzo salvato del luogo selezionato.",
@@ -118,7 +179,13 @@
     "splitBackup": "Nella build 21 il ripristino ZIP usa un solo file ZIP completo. Per un backup suddiviso su SD o USB, conserva insieme tutti i file dello stesso set.",
     "location": "La fotocamera riceve le coordinate dai servizi di localizzazione Android e le salva nella scheda della foto. Questa versione non usa servizi esterni per convertire le coordinate in indirizzo.",
     "guideWithdrawal": "In Impostazioni → Scelte sulla privacy, disattiva la diagnostica per interrompere l’invio di nuovi rapporti. I rapporti già inviati e l’ID installazione non vengono eliminati subito.",
-    "restore18": "Anche la build 18 unisce i dati mantenendo i record esistenti. Un dispositivo senza record importa le impostazioni del backup e mantiene la propria scelta GPS. Un conflitto su un file o su un record con lo stesso ID interrompe il ripristino prima dell’applicazione delle modifiche."
+    "restore18": "Anche la build 18 unisce i dati mantenendo i record esistenti. Un dispositivo senza record importa le impostazioni del backup e mantiene la propria scelta GPS. Un conflitto su un file o su un record con lo stesso ID interrompe il ripristino prima dell’applicazione delle modifiche.",
+    "termsAcceptance": {
+      "quoted": "premendo “Accetta e continua”",
+      "description": "accettando espressamente le Condizioni"
+    },
+    "termsStatus": "Questa è la versione in revisione delle Condizioni d’uso.",
+    "privacyStatus": "Questa è l’Informativa sulla privacy attualmente pubblicata."
   },
   "ru": {
     "address": "При добавлении или изменении места работы введите и сохраните адрес и его уточнение вручную. Камера использует адрес, сохранённый для выбранного места работы.",
@@ -129,7 +196,13 @@
     "splitBackup": "В сборке 21 для восстановления из ZIP выберите один полный ZIP-файл. Все части одного набора резервной копии на SD или USB храните вместе.",
     "location": "Камера получает координаты от служб геолокации Android и сохраняет их в данных фотографии. Эта версия не использует внешний сервис для преобразования координат в адрес.",
     "guideWithdrawal": "Отключите диагностику сбоев в меню «Настройки» → «Настройки конфиденциальности», чтобы прекратить отправку новых отчётов. Отправленные отчёты и идентификатор установки не удаляются сразу.",
-    "restore18": "Сборка 18 также объединяет данные и сохраняет существующие записи. Устройство без записей импортирует настройки из резервной копии и сохраняет свой выбор GPS. При конфликте файла или записи с совпадающим ID восстановление прекращается до применения изменений."
+    "restore18": "Сборка 18 также объединяет данные и сохраняет существующие записи. Устройство без записей импортирует настройки из резервной копии и сохраняет свой выбор GPS. При конфликте файла или записи с совпадающим ID восстановление прекращается до применения изменений.",
+    "termsAcceptance": {
+      "quoted": "нажатия «Принять и продолжить»",
+      "description": "явного принятия Условий"
+    },
+    "termsStatus": "Это версия Условий использования для проверки.",
+    "privacyStatus": "Это опубликованная в настоящее время Политика конфиденциальности."
   },
   "tr": {
     "address": "İş yeri eklerken veya düzenlerken adresi ve adres ayrıntılarını elle girip kaydedin. Kamera, seçili iş yeri için kaydedilmiş adresi kullanır.",
@@ -140,7 +213,13 @@
     "splitBackup": "21 numaralı derlemede ZIP geri yükleme için tek bir eksiksiz ZIP dosyası seçin. SD veya USB’deki parçalı yedeğin aynı yedek grubuna ait tüm dosyalarını bir arada tutun.",
     "location": "Kamera koordinatları Android konum hizmetlerinden alır ve fotoğraf kaydına ekler. Bu sürüm, koordinatları adrese çevirmek için harici bir hizmet kullanmaz.",
     "guideWithdrawal": "Yeni kilitlenme raporlarının gönderilmesini durdurmak için Ayarlar → Gizlilik tercihleri’nde tanılamayı kapatın. Gönderilmiş raporlar ve yükleme kimliği hemen silinmez.",
-    "restore18": "18 numaralı derleme de mevcut kayıtları koruyarak verileri birleştirir. Kaydı olmayan cihaz, yedekteki ayarları alır ve kendi GPS tercihini korur. Aynı kimliğe sahip bir kayıt veya dosya çakışırsa değişiklik uygulanmadan geri yükleme durur."
+    "restore18": "18 numaralı derleme de mevcut kayıtları koruyarak verileri birleştirir. Kaydı olmayan cihaz, yedekteki ayarları alır ve kendi GPS tercihini korur. Aynı kimliğe sahip bir kayıt veya dosya çakışırsa değişiklik uygulanmadan geri yükleme durur.",
+    "termsAcceptance": {
+      "quoted": "“Kabul et ve devam et” düğmesine bastığınızda",
+      "description": "Koşulları açıkça kabul ettiğinizde"
+    },
+    "termsStatus": "Bu, Kullanım Koşullarının inceleme sürümüdür.",
+    "privacyStatus": "Bu, şu anda yayımlanan Gizlilik Politikasıdır."
   },
   "ar": {
     "address": "عند إضافة مكان عمل أو تعديله، أدخل العنوان وتفاصيله يدويًا واحفظهما. تستخدم الكاميرا العنوان المحفوظ لمكان العمل المحدد.",
@@ -151,7 +230,13 @@
     "splitBackup": "لاستعادة ZIP في الإصدار 21، اختر ملف ZIP كاملًا واحدًا. احتفظ بكل ملفات المجموعة معًا إذا كانت النسخة الاحتياطية على SD أو USB مقسّمة إلى أجزاء.",
     "location": "تحصل الكاميرا على الإحداثيات من خدمات الموقع في Android وتحفظها في سجل الصورة. لا يستخدم هذا الإصدار خدمة خارجية لتحويل الإحداثيات إلى عنوان.",
     "guideWithdrawal": "أوقف تشخيص الأعطال من الإعدادات ← خيارات الخصوصية لإيقاف رفع التقارير الجديدة. لا تُحذف التقارير المرسلة ومعرّف التثبيت فورًا.",
-    "restore18": "يدمج الإصدار 18 البيانات مع إبقاء السجلات الموجودة. يستورد الجهاز الذي ليس فيه سجلات إعدادات النسخة الاحتياطية ويحتفظ بخيار GPS على الجهاز. إذا تعارض ملف أو سجل يحمل المعرّف نفسه، تتوقف الاستعادة قبل تطبيق التغييرات."
+    "restore18": "يدمج الإصدار 18 البيانات مع إبقاء السجلات الموجودة. يستورد الجهاز الذي ليس فيه سجلات إعدادات النسخة الاحتياطية ويحتفظ بخيار GPS على الجهاز. إذا تعارض ملف أو سجل يحمل المعرّف نفسه، تتوقف الاستعادة قبل تطبيق التغييرات.",
+    "termsAcceptance": {
+      "quoted": "والضغط على «الموافقة والمتابعة»",
+      "description": "والموافقة صراحةً على الشروط"
+    },
+    "termsStatus": "هذه صيغة مراجعة لشروط الاستخدام.",
+    "privacyStatus": "هذه سياسة الخصوصية المنشورة حاليًا."
   },
   "hi": {
     "address": "कार्यस्थल जोड़ते या बदलते समय पता और उसके विवरण खुद भरकर सहेजें। कैमरा चुने गए कार्यस्थल का सहेजा गया पता इस्तेमाल करता है।",
@@ -162,7 +247,13 @@
     "splitBackup": "बिल्ड 21 में ZIP बहाल करने के लिए एक पूरी ZIP फ़ाइल चुनें। SD या USB पर कई हिस्सों वाले बैकअप के एक ही सेट की सभी फ़ाइलें साथ रखें।",
     "location": "कैमरे को निर्देशांक Android की लोकेशन सेवाओं से मिलते हैं और वे फ़ोटो रिकॉर्ड में सहेजे जाते हैं। यह संस्करण निर्देशांकों को पते में बदलने के लिए बाहरी सेवा का इस्तेमाल नहीं करता।",
     "guideWithdrawal": "नई क्रैश रिपोर्ट भेजना रोकने के लिए सेटिंग → गोपनीयता विकल्प में क्रैश की जानकारी भेजना बंद करें। पहले भेजी गई रिपोर्ट और इंस्टॉलेशन आईडी तुरंत नहीं मिटतीं।",
-    "restore18": "बिल्ड 18 भी मौजूदा रिकॉर्ड बनाए रखते हुए डेटा मिलाता है। जिस डिवाइस पर कोई रिकॉर्ड नहीं है, वह बैकअप सेटिंग लेता है और अपना GPS विकल्प बनाए रखता है। समान आईडी वाले रिकॉर्ड या फ़ाइल का टकराव होने पर बदलाव लागू होने से पहले बहाली रुक जाती है।"
+    "restore18": "बिल्ड 18 भी मौजूदा रिकॉर्ड बनाए रखते हुए डेटा मिलाता है। जिस डिवाइस पर कोई रिकॉर्ड नहीं है, वह बैकअप सेटिंग लेता है और अपना GPS विकल्प बनाए रखता है। समान आईडी वाले रिकॉर्ड या फ़ाइल का टकराव होने पर बदलाव लागू होने से पहले बहाली रुक जाती है।",
+    "termsAcceptance": {
+      "quoted": "“सहमत होकर जारी रखें” दबाते हैं",
+      "description": "शर्तों को स्पष्ट रूप से स्वीकार करते हैं"
+    },
+    "termsStatus": "यह उपयोग की शर्तों का समीक्षा संस्करण है।",
+    "privacyStatus": "यह वर्तमान में प्रकाशित गोपनीयता नीति है।"
   },
   "id": {
     "address": "Saat menambah atau mengedit tempat kerja, isi alamat dan rinciannya secara manual, lalu simpan. Kamera menggunakan alamat yang disimpan untuk tempat kerja yang dipilih.",
@@ -173,6 +264,12 @@
     "splitBackup": "Di build 21, pilih satu file ZIP lengkap untuk memulihkan ZIP. Untuk cadangan terbagi di SD atau USB, simpan semua file dalam set yang sama secara bersama-sama.",
     "location": "Kamera mendapat koordinat dari layanan lokasi Android dan menyimpannya dalam catatan foto. Versi ini tidak menggunakan layanan eksternal untuk mengubah koordinat menjadi alamat.",
     "guideWithdrawal": "Nonaktifkan diagnostik kerusakan di Setelan → Pilihan privasi untuk menghentikan pengiriman laporan baru. Laporan yang sudah dikirim dan ID penginstalan tidak langsung dihapus.",
-    "restore18": "Build 18 juga menggabungkan data sambil mempertahankan catatan yang ada. Perangkat tanpa catatan mengimpor setelan cadangan dan mempertahankan pilihan GPS perangkat. Konflik pada file atau catatan dengan ID yang sama akan menghentikan pemulihan sebelum perubahan diterapkan."
+    "restore18": "Build 18 juga menggabungkan data sambil mempertahankan catatan yang ada. Perangkat tanpa catatan mengimpor setelan cadangan dan mempertahankan pilihan GPS perangkat. Konflik pada file atau catatan dengan ID yang sama akan menghentikan pemulihan sebelum perubahan diterapkan.",
+    "termsAcceptance": {
+      "quoted": "mengetuk “Setuju dan lanjutkan”",
+      "description": "menyatakan persetujuan secara tegas terhadap Ketentuan"
+    },
+    "termsStatus": "Ini adalah versi tinjauan Ketentuan Penggunaan.",
+    "privacyStatus": "Ini adalah Kebijakan Privasi yang saat ini dipublikasikan."
   }
 }

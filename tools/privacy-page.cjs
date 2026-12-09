@@ -175,7 +175,7 @@ function renderPolicy(policy) {
   metadata[revisionIndex] = metadata[revisionIndex].replace(policy.revisionDate, webDisclosures.privacyRevisionDate);
 
   const html = [
-    renderBuild17Access(policy.locale),
+    renderBuild17Access(policy.locale, copy.privacyStatus),
     `<section class="glass policy-summary">${renderLines([...metadata, zipBackupScope(policy), review.scope])}</section>`,
     ...sections.map(
       (section) =>
@@ -198,7 +198,10 @@ function renderPolicy(policy) {
 function renderTerms(policy) {
   const terms = policy.terms;
   const copy = webCopy[policy.locale];
-  const lines = terms.body.replace(policy.zipBackup.restoreBehavior, restoreParagraphs(policy.locale, policy.zipBackup).join('\n\n'))
+  const { quoted, description } = copy.termsAcceptance;
+  if (!terms.body.includes(quoted)) throw new Error(`Review the Terms acceptance wording: ${policy.locale}`);
+  const lines = terms.body.replace(quoted, description)
+    .replace(policy.zipBackup.restoreBehavior, restoreParagraphs(policy.locale, policy.zipBackup).join('\n\n'))
     .replace(reviewedDisclosure(policy).gpsChoice, `${copy.address}\n\n${copy.location}`)
     .replaceAll('{effectiveDate}', terms.effectiveDate).split('\n');
   const title = lines.shift();
@@ -214,7 +217,9 @@ function renderTerms(policy) {
   if (sections.filter((s) => s.heading).length !== 11) {
     throw new Error('Terms source must retain all 11 sections.');
   }
-  const html = renderBuild17Access(policy.locale) + `<section class="glass policy-summary" data-review-version="${webDisclosures.reviewDate}">${renderLines([webCopy[policy.locale].termsReview])}</section>` +
+  const status = [copy.termsReview];
+  if (copy.play21TermsNotice) status.push(copy.play21TermsNotice);
+  const html = renderBuild17Access(policy.locale, copy.termsStatus) + `<section class="glass policy-summary" data-review-version="${webDisclosures.reviewDate}">${renderLines(status)}</section>` +
     sections.map((section) => `<section class="glass">${section.heading ? `<h2>${escapeHtml(section.heading)}</h2>` : ''}${renderLines(section.lines)}</section>`).join('');
   return { title, html };
 }

@@ -4,6 +4,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const data = require('../guide/manual.json');
+const webText = require('./manual-web-text.json');
 const base = (process.env.MANUAL_BASE_URL || 'http://127.0.0.1:4173/taipopo/').replace(/\/?$/u, '/');
 const output = process.env.MANUAL_QA_OUTPUT || path.resolve('test-results/manual-images');
 const digest = b => crypto.createHash('sha256').update(b).digest('hex');
@@ -26,6 +27,38 @@ const digest = b => crypto.createHash('sha256').update(b).digest('hex');
     assert.equal(await page.locator('#manual-pages .manual-feature').count(), 110);
     assert.equal(await page.locator('#manual-chapter option').count(), 7);
     assert.equal(new URL(await page.locator('#site-footer .brand').getAttribute('href'), page.url()).href, new URL(`${code}/`, base).href);
+  }
+  async function inspectTextFallback(page, code) {
+    await page.waitForFunction(code => document.documentElement.lang === code &&
+      document.querySelector('#manual-pages').dataset.state === 'error', code);
+    assert.equal(await page.locator('#main').getAttribute('data-manual-version'), data.contentVersion);
+    assert.equal(await page.locator('#manual-error-message').textContent(), webText[code].dataError);
+    assert.equal(await page.locator('#manual-retry').isVisible(), true);
+    assert.equal(await page.locator('#manual-choose-language').isVisible(), false);
+    assert.equal(await page.locator('.manual-image').count(), 0);
+    assert.equal(await page.locator('#manual-toc a').count(), 6);
+    assert.equal(await page.locator('#manual-chapter option').count(), 7);
+    assert.equal(await page.locator('#manual-pages .manual-nojs-original').count(), 4);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    const content = await page.locator('#manual-pages .manual-chapter').evaluateAll(chapters =>
+      chapters.map(chapter => ({
+        id: chapter.id,
+        title: chapter.querySelector('h2').textContent,
+        features: [...chapter.querySelectorAll('.manual-feature')].map(feature => ({
+          id: feature.id,
+          title: feature.querySelector('h3').textContent,
+          body: feature.querySelector('.manual-feature-body').textContent,
+          notice: feature.querySelector('.manual-feature-notice')?.textContent ?? null,
+        })),
+      })));
+    assert.deepEqual(content, data.locales[code].chapters.map((chapter, index) => ({
+      id: chapter.id,
+      title: `${index + 1}. ${chapter.title}`,
+      features: chapter.features.map(({ id, title, body, notice }) => ({
+        id: `manual-feature-${id}`, title, body, notice,
+      })),
+    })));
+    assert.equal(await page.locator('html').getAttribute('dir'), code === 'ar' ? 'rtl' : 'ltr');
   }
   async function inspectIcons(page, code, theme) {
     await page.evaluate(() => document.fonts.ready);
@@ -146,10 +179,39 @@ const digest = b => crypto.createHash('sha256').update(b).digest('hex');
     }
     const faultContext = await browser.newContext(); const fault = await faultContext.newPage();
     fault.on('pageerror', e => results.jsErrors.push(e.message));
-    await fault.route('**/guide/manual.json?*', route => route.fulfill({ status: 503, body: 'Unavailable' }));
-    await fault.goto(base + 'guide/?lang=ar'); await fault.waitForFunction(() => document.querySelector('#manual-pages').dataset.state === 'error');
-    assert.equal(await fault.locator('.manual-image').count(), 0); assert.equal(await fault.locator('#manual-load-error').isVisible(), true);
-    await fault.unroute('**/guide/manual.json?*'); await fault.locator('#manual-retry').click(); await ready(fault, 'ar'); results.faults.push('manifest-503-visible-error-and-retry');
+    const manifestRoute = '**/guide/manual.json?*';
+    for (const [requested, code, width] of [['en-US', 'en', 1440], ['th-TH', 'th', 390], ['TH', 'th', 390]]) {
+      await fault.setViewportSize({ width, height: 900 });
+      await fault.route(manifestRoute, route => route.abort());
+      await fault.goto(base + 'guide/?lang=' + requested + '#manual-feature-workplace-gps-address');
+      await inspectTextFallback(fault, code);
+      assert.equal(await fault.locator('#manual-feature-workplace-gps-address').count(), 1);
+      await fault.locator('#manual-chapter').selectOption('manual-category-0');
+      assert.equal(new URL(fault.url()).hash, '#manual-category-0');
+      await fault.unroute(manifestRoute);
+      await fault.locator('#manual-retry').click();
+      await ready(fault, code);
+    }
+    results.faults.push('blocked-manifest-localized-text-and-retry-en-us-th-th-th');
+    await fault.route(manifestRoute, route => route.fulfill({ status: 503, body: 'Unavailable' }));
+    for (const code of data.localeOrder) {
+      await fault.goto(base + 'guide/?lang=' + code);
+      await inspectTextFallback(fault, code);
+    }
+    results.faults.push('manifest-503-full-current-text-16-locales');
+    await fault.unroute(manifestRoute);
+    await fault.route(manifestRoute, route => {
+      const stale = structuredClone(data);
+      stale.contentVersion = 'stale';
+      stale.locales.ar.chapters[0].features[0].body = 'STALE DATA';
+      return route.fulfill({ json: stale });
+    });
+    await fault.goto(base + 'guide/?lang=ar');
+    await inspectTextFallback(fault, 'ar');
+    await fault.unroute(manifestRoute);
+    await fault.locator('#manual-retry').click();
+    await ready(fault, 'ar');
+    results.faults.push('stale-manifest-rejected-current-text-and-retry');
     await fault.route('**/guide/images/ar/guide-gallery.webp?*', route => route.fulfill({ status: 404, body: 'Not found' }));
     await fault.reload(); await fault.waitForFunction(() => document.querySelector('#manual-pages').dataset.state === 'partial-error');
     assert.equal(await fault.locator('#guide-gallery .manual-page-error').isVisible(), true); assert.equal(await fault.locator('.manual-image:visible').count(), 3);
@@ -172,16 +234,24 @@ const digest = b => crypto.createHash('sha256').update(b).digest('hex');
     await fault.unroute('**/guide/images/ar/guide-gallery.webp?*');
     await fault.route('**/guide/manual.json?*', route => { const partial = structuredClone(data); delete partial.locales.ar; return route.fulfill({ contentType: 'application/json', body: JSON.stringify(partial) }); });
     await fault.reload(); await fault.waitForFunction(() => document.querySelector('#manual-pages').dataset.state === 'error');
-    assert.equal(await fault.locator('.manual-image').count(), 0); results.faults.push('missing-locale-no-korean-fallback');
+    await inspectTextFallback(fault, 'ar'); results.faults.push('missing-locale-same-language-html');
     await fault.unroute('**/guide/manual.json?*');
     await fault.goto(base + 'guide/?lang=unsupported'); await fault.waitForFunction(() => document.querySelector('#manual-pages').dataset.state === 'error');
-    assert.equal(await fault.locator('.manual-image').count(), 0); await changeLanguage(fault, 'en'); await ready(fault, 'en'); results.faults.push('unsupported-language-explicit-selection');
+    assert.equal(await fault.locator('#manual-pages .manual-feature').count(), 0);
+    assert.equal(await fault.locator('#manual-retry').isVisible(), false);
+    await fault.locator('#manual-choose-language').click();
+    assert.equal(await fault.locator('#language-picker-summary').evaluate(element => element === document.activeElement), true);
+    await fault.locator('#site-header .language-options a[lang="en"]').click();
+    await ready(fault, 'en');
+    results.faults.push('unsupported-language-explicit-selection');
     await fault.route('**/guide/images/ar/*.webp?*', async route => { await new Promise(resolve => setTimeout(resolve, 250)); await route.continue().catch(() => {}); });
     await changeLanguage(fault, 'ar'); await changeLanguage(fault, 'ko'); await ready(fault, 'ko');
     await fault.waitForTimeout(350); await inspect(fault, 'ko'); results.faults.push('rapid-language-switch-late-callbacks-ignored'); await faultContext.close();
     const nojs = await browser.newContext({ javaScriptEnabled: false }); const p = await nojs.newPage();
     await p.goto(base + 'guide/?lang=ar');
     assert.equal(await p.locator('.manual-image, .manual-topic').count(), 0);
+    assert.equal(await p.locator('#manual-status').isVisible(), false);
+    assert.equal(await p.locator('#manual-chapter').isVisible(), false);
     assert.equal(await p.locator('.manual-nojs details[lang="ar"] .manual-nojs-original').count(), 4);
     assert.equal(await p.locator('.manual-nojs details').count(), 16);
     assert.equal(await p.locator('.manual-nojs details[lang="ar"] .manual-feature-body').count(), 110);

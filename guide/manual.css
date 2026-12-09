@@ -21,6 +21,7 @@ html[dir=rtl] .manual-controls select{background-position:left var(--manual-cont
 .manual-original-link[data-error=true] .manual-annotations{display:none}
 .manual-page-error,#manual-load-error{padding-block:16px;color:var(--ink);overflow-wrap:anywhere}
 .manual-page-error p,#manual-load-error p{margin-bottom:12px}
+.manual-controls[hidden],#manual-load-error [hidden]{display:none}
 .manual-safety,.manual-contact{margin-block:24px;max-width:75ch;line-height:1.8;overflow-wrap:anywhere}
 .manual-safety{font-size:16px;white-space:pre-line;color:var(--body)}
 .manual-contact{color:var(--teal)}
