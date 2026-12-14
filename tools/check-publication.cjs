@@ -14,16 +14,16 @@ for (const [code, policy] of Object.entries(data)) {
   assert.ok(!text.scope.includes('1.0.0+21') && !text.qrCandidate.includes('1.0.0+21'), code);
   assert.ok(text.qrLegacy.includes('ML Kit') && text.qrCandidate.includes('ZXing'), code);
   assert.ok(policy.body.includes(policy.revisionDate), code);
-  assert.equal(policy.zipBackup.version, '1.0.0 (17)', code);
+  assert.equal(policy.zipBackup.version, '1.0.0 (18)', code);
   assert.ok(policy.body.includes(policy.zipBackup.privacy) && policy.deletion.body.includes(policy.zipBackup.privacy), code);
-  assert.ok(text.gpsCache.includes('30') && text.currentBackup.includes('appDataFolder') && text.crashDeletion.includes('FID'), code);
+  assert.ok(text.gpsCache.includes('GPS') && text.currentBackup.includes('appDataFolder') && text.crashDeletion.includes('FID'), code);
   const resetRoute = policy.deletion.body.split('\n').find((line) => line.split(' > ').length === 3);
   assert.ok(resetRoute, code);
   assert.ok(!policy.deletion.body.split('\n').some((line) => line.split(' > ').length > 3), code);
   const privacy = fs.readFileSync(path.join(root, code, 'privacy/index.html'), 'utf8');
   assert.ok(privacy.includes(renderPolicy(policy).html), `Reviewed policy missing: ${code}`);
   const visibleText = privacy.replace(/<[^>]*>/gu, '');
-  for (const value of [text.scope, text.qrLegacy, text.qrCandidate, text.international, text.otherInternational, text.deletion, text.localConfig, text.gpsChoice, text.gpsCache, text.currentBackup, text.crashDeletion]) {
+  for (const value of [text.scope, text.qrLegacy, text.qrCandidate, text.deletion, text.localConfig, text.gpsChoice, text.gpsCache, text.currentBackup, text.crashDeletion]) {
     const escaped = value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
     assert.ok(visibleText.includes(escaped), `Published fact missing: ${code}`);
   }

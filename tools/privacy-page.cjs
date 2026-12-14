@@ -1,6 +1,7 @@
 const officialKoreanPolicyUrl =
   'https://taipopo.app/ko/privacy/';
 const webDisclosures = require('./website-disclosures.json');
+const { renderBuild17Access } = require('./build17-access.cjs');
 
 function reviewedDisclosure(policy) {
   const review = webDisclosures.locales[policy.locale];
@@ -70,7 +71,6 @@ function renderPolicy(policy) {
     '{effectiveDate}',
     policy.effectiveDate,
   );
-  resolvedBody = resolvedBody.replace(policy.revisionDate, webDisclosures.reviewDate);
   const qrSection = /(\n7\. [^\n]+\n)[\s\S]*?(?=\n\n8\. )/u;
   if (!qrSection.test(resolvedBody)) throw new Error('Missing versioned QR policy section');
   resolvedBody = resolvedBody.replace(qrSection, (_, heading) =>
@@ -109,6 +109,7 @@ function renderPolicy(policy) {
   }
 
   const html = [
+    renderBuild17Access(policy.locale),
     `<section class="glass policy-summary">${renderLines([...metadata, `TAIPOPO ${policy.zipBackup.version}`, review.scope])}</section>`,
     ...sections.map(
       (section) =>
@@ -123,7 +124,7 @@ function renderPolicy(policy) {
           return `<section class="glass" data-notice-version="${escapeHtml(policy.noticeVersion)}"><h2>${escapeHtml(heading)}</h2>${renderLines(body)}</section>`;
         })
       : []),
-    renderWebDisclosure(policy, ['international', 'otherInternational', 'deletion']),
+    renderWebDisclosure(policy, ['deletion']),
   ].join('');
   return { title, html };
 }
@@ -144,7 +145,7 @@ function renderTerms(policy) {
   if (sections.filter((s) => s.heading).length !== 11) {
     throw new Error('Terms source must retain all 11 sections.');
   }
-  const html = `<section class="glass policy-summary" data-review-version="${escapeHtml(policy.noticeVersion)}">${renderLines([terms.reviewNotice])}</section>` +
+  const html = renderBuild17Access(policy.locale) + `<section class="glass policy-summary" data-review-version="${escapeHtml(policy.noticeVersion)}">${renderLines([terms.reviewNotice.split('\n')[0]])}</section>` +
     sections.map((section) => `<section class="glass">${section.heading ? `<h2>${escapeHtml(section.heading)}</h2>` : ''}${renderLines(section.lines)}</section>`).join('');
   return { title, html };
 }
@@ -158,7 +159,7 @@ function renderDeletion(policy) {
   const title = lines.shift();
   const revisionLine = policy.body.split('\n').find((line) => line.includes(policy.revisionDate));
   if (!revisionLine) throw new Error('Missing localized revision date');
-  lines.unshift(`TAIPOPO ${policy.zipBackup.version}`, revisionLine.replace(policy.revisionDate, webDisclosures.reviewDate));
+  lines.unshift(`TAIPOPO ${policy.zipBackup.version}`, revisionLine);
   const sections = [];
   let current = { heading: null, lines: [] };
   for (const line of lines) {
@@ -174,7 +175,7 @@ function renderDeletion(policy) {
     section.lines.push('', review[field]);
   }
   if (sections.filter((s) => s.heading).length < 6) throw new Error('Deletion source is incomplete.');
-  const html = sections.map((section) => `<section class="glass">${section.heading ? `<h2>${escapeHtml(section.heading)}</h2>` : ''}${renderLines(section.lines)}</section>`).join('') +
+  const html = renderBuild17Access(policy.locale) + sections.map((section) => `<section class="glass">${section.heading ? `<h2>${escapeHtml(section.heading)}</h2>` : ''}${renderLines(section.lines)}</section>`).join('') +
     `<section class="glass" data-review-version="${escapeHtml(policy.noticeVersion)}">${renderLines(policy.deletion.notice.split('\n'))}</section>` +
     renderWebDisclosure(policy, ['deletion']);
   return { title, html };

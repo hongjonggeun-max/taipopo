@@ -3,112 +3,112 @@
     "original": "원본 보기 (새 창)",
     "loading": "이미지를 불러오는 중…",
     "chooseLanguage": "언어를 목록에서 선택해 주세요.",
-    "safety": "삭제·복원 전 중요한 기록을 별도로 백업하세요. 복원 시 현재 데이터가 바뀔 수 있습니다.",
+    "safety": "복원은 기존 기록을 유지하면서 백업에만 있는 기록과 파일을 병합합니다. 같은 ID의 내용이나 파일이 다르면 적용 전에 중단하며 아무것도 변경하지 않습니다. 근무지 정보 차이는 확인창에서 선택한 내용만 반영하고 과거 기록은 유지합니다. 기기에 기록이 있으면 기존 설정을 유지합니다. 기록이 없는 기기에서는 백업 설정을 가져오며 이 기기의 GPS 선택은 유지합니다.",
     "theme": "테마 변경"
   },
   "en": {
     "original": "View original (new tab)",
     "loading": "Loading images…",
     "chooseLanguage": "Choose a language from the list.",
-    "safety": "Back up important records before deleting or restoring data. A restore may replace current data.",
+    "safety": "Restoration merges records and files found only in the backup while preserving existing records. If content for the same ID or a file differs, it stops before applying anything and makes no changes. Workplace information differences are applied only as selected in the confirmation dialog; historical records are preserved. If the device already has records, existing settings are kept. On a device with no records, backup settings are imported while this device’s GPS choice is kept.",
     "theme": "Change theme"
   },
   "zh": {
     "original": "查看原图（新标签页）",
     "loading": "正在加载图片…",
     "chooseLanguage": "请从列表选择语言。",
-    "safety": "删除或恢复前，请单独备份重要记录。恢复可能替换当前数据。",
+    "safety": "恢复会保留现有记录，并合并仅存在于备份中的记录和文件。如果相同ID的内容或文件不同，会在应用前停止，不进行任何更改。工作地点信息的差异仅按确认窗口中的选择应用，历史记录会保留。 设备已有记录时，会保留现有设置。设备没有记录时，会导入备份中的设置，并保留本设备的GPS选择。",
     "theme": "切换主题"
   },
   "ja": {
     "original": "原本を開く（新しいタブ）",
     "loading": "画像を読み込み中…",
     "chooseLanguage": "一覧から言語を選択してください。",
-    "safety": "削除・復元前に重要な記録を別途バックアップしてください。復元で現在のデータが置き換わる場合があります。",
+    "safety": "復元では、既存の記録を保持し、バックアップにのみ存在する記録とファイルを統合します。同じIDの内容やファイルが異なる場合は、適用前に中止し、何も変更しません。勤務先情報の相違は確認画面で選んだ内容のみを反映し、過去の記録は保持します。 端末に記録がある場合は既存の設定を保持します。記録がない端末ではバックアップの設定を取り込み、この端末のGPSの選択は保持します。",
     "theme": "テーマを変更"
   },
   "hi": {
     "original": "मूल चित्र देखें (नया टैब)",
     "loading": "चित्र लोड हो रहे हैं…",
     "chooseLanguage": "सूची से भाषा चुनें।",
-    "safety": "डेटा मिटाने या बहाल करने से पहले जरूरी रिकॉर्ड अलग से बैकअप करें। बहाली वर्तमान डेटा को बदल सकती है।",
+    "safety": "पुनर्स्थापना मौजूदा रिकॉर्ड सुरक्षित रखते हुए केवल बैकअप में मौजूद रिकॉर्ड और फ़ाइलें मर्ज करती है। एक ही ID की सामग्री या किसी फ़ाइल में अंतर होने पर कुछ भी लागू करने से पहले रुक जाती है और कोई बदलाव नहीं करती। कार्यस्थल की जानकारी में अंतर केवल पुष्टि विंडो में चुने गए विकल्प के अनुसार लागू होते हैं; पुराने रिकॉर्ड सुरक्षित रहते हैं। यदि डिवाइस पर पहले से रिकॉर्ड हैं, तो मौजूदा सेटिंग रखी जाती हैं। बिना रिकॉर्ड वाले डिवाइस पर बैकअप की सेटिंग आयात की जाती हैं, लेकिन इस डिवाइस का GPS विकल्प बरकरार रहता है।",
     "theme": "थीम बदलें"
   },
   "pt": {
     "original": "Ver original (nova aba)",
     "loading": "Carregando imagens…",
     "chooseLanguage": "Escolha um idioma na lista.",
-    "safety": "Faça uma cópia dos registros importantes antes de excluir ou restaurar. A restauração pode substituir os dados atuais.",
+    "safety": "A restauração combina os registros e arquivos presentes apenas no backup, preservando os registros existentes. Se o conteúdo do mesmo ID ou de um arquivo for diferente, ela para antes de aplicar qualquer coisa e não faz alterações. As diferenças nos dados do local de trabalho só são aplicadas conforme a escolha na confirmação; os registros anteriores são preservados. Se o dispositivo já tiver registros, as configurações existentes são mantidas. Em um dispositivo sem registros, as configurações do backup são importadas, mantendo a escolha de GPS deste dispositivo.",
     "theme": "Mudar tema"
   },
   "es": {
     "original": "Ver original (nueva pestaña)",
     "loading": "Cargando imágenes…",
     "chooseLanguage": "Elige un idioma de la lista.",
-    "safety": "Guarda una copia de los registros importantes antes de eliminar o restaurar. La restauración puede sustituir los datos actuales.",
+    "safety": "La restauración combina los registros y archivos que solo están en la copia de seguridad y conserva los registros existentes. Si difiere el contenido de un mismo ID o de un archivo, se detiene antes de aplicar nada y no realiza cambios. Las diferencias en los datos del lugar de trabajo solo se aplican según lo elegido en la confirmación; se conservan los registros anteriores. Si el dispositivo ya tiene registros, se conservan los ajustes existentes. En un dispositivo sin registros se importan los ajustes de la copia de seguridad, conservando la elección de GPS de este dispositivo.",
     "theme": "Cambiar tema"
   },
   "fr": {
     "original": "Voir l’original (nouvel onglet)",
     "loading": "Chargement des images…",
     "chooseLanguage": "Choisissez une langue dans la liste.",
-    "safety": "Sauvegardez séparément les données importantes avant suppression ou restauration. La restauration peut remplacer les données actuelles.",
+    "safety": "La restauration fusionne les enregistrements et fichiers présents uniquement dans la sauvegarde tout en conservant les enregistrements existants. Si le contenu d’un même identifiant ou d’un fichier diffère, elle s’arrête avant toute application et ne modifie rien. Les différences concernant le lieu de travail sont appliquées uniquement selon le choix dans la confirmation ; les anciens enregistrements sont conservés. Si l’appareil contient déjà des enregistrements, les réglages existants sont conservés. Sur un appareil sans enregistrements, les réglages de la sauvegarde sont importés, tandis que le choix GPS de cet appareil est conservé.",
     "theme": "Changer de thème"
   },
   "de": {
     "original": "Original öffnen (neuer Tab)",
     "loading": "Bilder werden geladen…",
     "chooseLanguage": "Wählen Sie eine Sprache aus der Liste.",
-    "safety": "Sichern Sie wichtige Aufzeichnungen vor dem Löschen oder Wiederherstellen separat. Die Wiederherstellung kann aktuelle Daten ersetzen.",
+    "safety": "Bei der Wiederherstellung werden nur in der Sicherung vorhandene Einträge und Dateien zusammengeführt; bestehende Einträge bleiben erhalten. Bei abweichendem Inhalt derselben ID oder einer Datei wird vor der Übernahme ohne Änderungen abgebrochen. Unterschiede bei Arbeitsplatzangaben werden nur gemäß der Auswahl im Bestätigungsdialog übernommen; frühere Einträge bleiben erhalten. Sind auf dem Gerät bereits Einträge vorhanden, bleiben die bisherigen Einstellungen erhalten. Auf einem Gerät ohne Einträge werden die Einstellungen aus der Sicherung übernommen; die GPS-Auswahl dieses Geräts bleibt erhalten.",
     "theme": "Design wechseln"
   },
   "id": {
     "original": "Lihat asli (tab baru)",
     "loading": "Memuat gambar…",
     "chooseLanguage": "Pilih bahasa dari daftar.",
-    "safety": "Cadangkan catatan penting secara terpisah sebelum menghapus atau memulihkan. Pemulihan dapat mengganti data saat ini.",
+    "safety": "Pemulihan menggabungkan catatan dan file yang hanya ada dalam cadangan sambil mempertahankan catatan yang ada. Jika isi untuk ID yang sama atau suatu file berbeda, proses berhenti sebelum menerapkan apa pun tanpa membuat perubahan. Perbedaan informasi tempat kerja hanya diterapkan sesuai pilihan di dialog konfirmasi; catatan lama tetap dipertahankan. Jika perangkat sudah memiliki catatan, pengaturan yang ada dipertahankan. Pada perangkat tanpa catatan, pengaturan cadangan diimpor sementara pilihan GPS perangkat ini tetap dipertahankan.",
     "theme": "Ubah tema"
   },
   "vi": {
     "original": "Xem bản gốc (thẻ mới)",
     "loading": "Đang tải hình ảnh…",
     "chooseLanguage": "Chọn ngôn ngữ từ danh sách.",
-    "safety": "Sao lưu riêng các ghi chép quan trọng trước khi xóa hoặc khôi phục. Khôi phục có thể thay thế dữ liệu hiện tại.",
+    "safety": "Khôi phục gộp các bản ghi và tệp chỉ có trong bản sao lưu, đồng thời giữ nguyên bản ghi hiện có. Nếu nội dung của cùng một ID hoặc một tệp khác nhau, quá trình dừng trước khi áp dụng và không thay đổi gì. Khác biệt về thông tin nơi làm việc chỉ được áp dụng theo lựa chọn trong hộp xác nhận; bản ghi cũ được giữ nguyên. Nếu thiết bị đã có bản ghi, cài đặt hiện có được giữ nguyên. Trên thiết bị không có bản ghi, cài đặt từ bản sao lưu được nhập vào, còn lựa chọn GPS của thiết bị này vẫn được giữ nguyên.",
     "theme": "Đổi giao diện"
   },
   "ru": {
     "original": "Открыть оригинал (новая вкладка)",
     "loading": "Загрузка изображений…",
     "chooseLanguage": "Выберите язык из списка.",
-    "safety": "Сохраните важные записи отдельно перед удалением или восстановлением. Восстановление может заменить текущие данные.",
+    "safety": "При восстановлении добавляются записи и файлы, имеющиеся только в резервной копии; существующие записи сохраняются. Если содержимое одного и того же ID или файла отличается, процесс останавливается до применения без каких-либо изменений. Различия в данных рабочего места применяются только согласно выбору в окне подтверждения; прежние записи сохраняются. Если на устройстве уже есть записи, существующие настройки сохраняются. На устройстве без записей импортируются настройки из резервной копии, при этом выбор GPS на этом устройстве сохраняется.",
     "theme": "Сменить тему"
   },
   "tr": {
     "original": "Orijinali aç (yeni sekme)",
     "loading": "Görseller yükleniyor…",
     "chooseLanguage": "Listeden bir dil seçin.",
-    "safety": "Silmeden veya geri yüklemeden önce önemli kayıtları ayrıca yedekleyin. Geri yükleme mevcut verileri değiştirebilir.",
+    "safety": "Geri yükleme, mevcut kayıtları koruyarak yalnızca yedekte bulunan kayıt ve dosyaları birleştirir. Aynı kimliğe ait içerik veya bir dosya farklıysa herhangi bir şey uygulanmadan durur ve hiçbir değişiklik yapmaz. İş yeri bilgisi farklılıkları yalnızca onay penceresindeki seçime göre uygulanır; geçmiş kayıtlar korunur. Cihazda zaten kayıtlar varsa mevcut ayarlar korunur. Kayıt bulunmayan bir cihazda yedek ayarları içe aktarılır; bu cihazdaki GPS seçimi korunur.",
     "theme": "Temayı değiştir"
   },
   "ar": {
     "original": "عرض الأصل (علامة تبويب جديدة)",
     "loading": "جارٍ تحميل الصور…",
     "chooseLanguage": "اختر لغة من القائمة.",
-    "safety": "احفظ نسخة منفصلة من السجلات المهمة قبل الحذف أو الاستعادة. قد تستبدل الاستعادة البيانات الحالية.",
+    "safety": "تدمج الاستعادة السجلات والملفات الموجودة في النسخة الاحتياطية فقط مع الحفاظ على السجلات الحالية. إذا اختلف المحتوى للمعرّف نفسه أو اختلف ملف، تتوقف قبل تطبيق أي شيء ولا تُجري أي تغيير. تُطبّق اختلافات معلومات مكان العمل وفق الاختيار في نافذة التأكيد فقط، وتُحفظ السجلات السابقة. إذا كانت هناك سجلات على الجهاز، تُحفظ الإعدادات الحالية. أما على جهاز بلا سجلات، فتُستورد إعدادات النسخة الاحتياطية مع الحفاظ على اختيار GPS على هذا الجهاز.",
     "theme": "تغيير المظهر"
   },
   "it": {
     "original": "Apri originale (nuova scheda)",
     "loading": "Caricamento immagini…",
     "chooseLanguage": "Scegli una lingua dall’elenco.",
-    "safety": "Salva separatamente i dati importanti prima di eliminare o ripristinare. Il ripristino può sostituire i dati attuali.",
+    "safety": "Il ripristino unisce i record e i file presenti solo nel backup, conservando i record esistenti. Se il contenuto dello stesso ID o di un file differisce, si interrompe prima di applicare qualsiasi modifica e non cambia nulla. Le differenze nei dati del luogo di lavoro vengono applicate solo secondo la scelta nella conferma; i record precedenti vengono conservati. Se il dispositivo contiene già dei record, le impostazioni esistenti vengono conservate. Su un dispositivo senza record vengono importate le impostazioni del backup, mantenendo la scelta GPS di questo dispositivo.",
     "theme": "Cambia tema"
   },
   "th": {
     "original": "ดูต้นฉบับ (แท็บใหม่)",
     "loading": "กำลังโหลดรูปภาพ…",
     "chooseLanguage": "เลือกภาษาจากรายการ",
-    "safety": "สำรองบันทึกสำคัญแยกไว้ก่อนลบหรือกู้คืน การกู้คืนอาจแทนที่ข้อมูลปัจจุบัน",
+    "safety": "การกู้คืนจะรวมบันทึกและไฟล์ที่มีเฉพาะในข้อมูลสำรอง โดยเก็บบันทึกปัจจุบันไว้ หากเนื้อหาของ ID เดียวกันหรือไฟล์แตกต่างกัน จะหยุดก่อนนำไปใช้และไม่เปลี่ยนแปลงสิ่งใด ความแตกต่างของข้อมูลสถานที่ทำงานจะใช้เฉพาะตามที่เลือกในหน้าต่างยืนยัน โดยเก็บบันทึกเก่าไว้ หากอุปกรณ์มีบันทึกอยู่แล้ว จะเก็บการตั้งค่าปัจจุบันไว้ หากอุปกรณ์ไม่มีบันทึก จะนำเข้าการตั้งค่าจากข้อมูลสำรอง โดยยังคงตัวเลือก GPS ของอุปกรณ์นี้ไว้",
     "theme": "เปลี่ยนธีม"
   }
 }

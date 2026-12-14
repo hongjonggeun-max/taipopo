@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { brandImages } = require('./site-brand.cjs');
+const { brandImages, footerBrand } = require('./site-brand.cjs');
 const notices = require('./record-tool-notices.json');
 const root = path.resolve(__dirname, '..');
 const cssVersions = Object.fromEntries(['styles.css', 'language.css'].map(name => [name, crypto.createHash('sha256').update(fs.readFileSync(path.join(root, name), 'utf8').replaceAll('\r\n', '\n')).digest('hex').slice(0, 12)]));
@@ -26,6 +26,7 @@ for (const prefix of ['', ...Object.keys(notices).map(code => `${code}/`)]) {
       const notice = notices[code];
       html = html.replace(/(<section\b[^>]*id="record-tool-notice"[^>]*>)[\s\S]*?(<\/section>)/u, (_, open, close) => `${open}<h2>${escapeHtml(notice.title)}</h2>${notice.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}${close}`);
     }
+    html = footerBrand(html, assets, route ? '../' : './');
     html = versionStyles(html);
     if (html !== before) { fs.writeFileSync(file, html); updated++; }
   }

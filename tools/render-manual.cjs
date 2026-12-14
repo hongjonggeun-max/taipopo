@@ -2,6 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { brandImages } = require('./site-brand.cjs');
 const digest = value => crypto.createHash('sha256').update(value).digest('hex');
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 function renderManual(root, input, ui) {
@@ -24,6 +25,7 @@ const originals = languages.map(l => `<details class="manual-nojs-locale" lang="
 let html = fs.readFileSync(path.join(root, 'tools/manual-template.html'), 'utf8')
   .replaceAll('__MANUAL_VERSION__', version)
   .replaceAll('__HEADER_VERSION__', digest(fs.readFileSync(path.join(root, 'language.css'), 'utf8').replaceAll('\r\n', '\n')).slice(0, 12))
+  .replace('__FOOTER_BRAND__', brandImages('../'))
   .replace('<!--PICKER-->', picker)
   .replace('<!--MANUAL_UI-->', JSON.stringify(ui).replaceAll('<', '\\u003c'))
   .replace('<!--ORIGINALS-->', originals);

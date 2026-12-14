@@ -7,10 +7,10 @@ Static, dependency-free introduction, privacy and support site in 16 languages f
 - Run `tools/check-english.cjs` with Playwright alongside the existing website/manual checks.
 
 - Home: `index.html`
-- Image manual: `guide/` keeps the existing language URLs, header/footer and theme. It displays the complete published app guide in all 16 languages: six chapters (Main, Gallery, Settlement, Report, Camera, Settings), 113 feature instructions and two notices, plus the four current overview images. A contents selector navigates to each chapter. Continuous vertical scrolling preserves each image's proportions; original-image links open the unchanged WebP in a new tab. No offline availability is promised.
-- Full text is resolved without running the app by tools/manual-content-export.cjs from manual_feature_catalog.dart, manual_camera_settings_features.dart and ARBs; the Production-only Drive entries are included and every referenced string is checked against generated Dart. Only resolved public text and glyph/style data are published; source paths and parser metadata stay out of the guide manifest.
+- Image manual: `guide/` keeps the existing language URLs, header/footer and theme. It displays the complete current app guide in all 16 languages: six chapters (Main, Gallery, Settlement, Report, Camera, Settings), 110 feature instructions and four notices, plus the four current overview images. A contents selector navigates to each chapter. Continuous vertical scrolling preserves each image's proportions; original-image links open the unchanged WebP in a new tab. No offline availability is promised.
+- Full text is resolved without running the app by tools/manual-content-export.cjs from manual_feature_catalog.dart, manual_camera_settings_features.dart and ARBs. Production has `directDriveEnabled=false`, so the three direct Drive entries are excluded; every referenced string is checked against generated Dart. Only resolved public text and glyph/style data are published; source paths and parser metadata stay out of the guide manifest.
 - Manual export reads the current app's `manual_overview_catalog.dart`, `app_language_options.dart`, `pubspec.yaml`, per-language `assets/manual/*/manifest.json` and the explicit public UI strings. Run `node tools/sync-manual.cjs C:/TAIPOPO/development/app-current`, then `node tools/build-seo.cjs`. The exporter copies only 64 active WebPs byte-for-byte; 1,968 archived manifest entries are excluded. Existing app target rectangles remain a separate presentation layer; originals are never redrawn, recompressed, cropped or mirrored. Website-only previews remove verified blank rows and remap annotations as described below. Never copy full ARBs, archived captures or private app source here. Edit `tools/manual-template.html`, `guide/manual.css` and `guide/manual.js` for layout; generated HTML/JSON and copied images must come from the exporter.
-- Validate image provenance with `node tools/check-manual-assets.cjs C:/TAIPOPO/development/app-current` and isolated browser coverage with `node tools/check-manual.cjs` (`PLAYWRIGHT_MODULE` may point at an external installed Playwright package). `MANUAL_BASE_URL` switches the same browser checks to the deployed site. Missing/corrupt manifests or images show errors and retry controls, never older text or another language. With JavaScript disabled, all six chapters, 113 instructions, notices and original-image links remain available in explicitly selected language sections. Actual app icons use the unchanged Production +21 Material Icons font subset, credited in assets/manual/LICENSE-MaterialIcons.txt.
+- Validate image provenance with `node tools/check-manual-assets.cjs <explicit-app-source>` and isolated browser coverage with `node tools/check-manual.cjs` (`PLAYWRIGHT_MODULE` may point at an external installed Playwright package). `MANUAL_BASE_URL` switches the same browser checks to the deployed site. Missing/corrupt manifests or images show errors and retry controls, never older text or another language. With JavaScript disabled, all six chapters, 110 instructions, notices and original-image links remain available in explicitly selected language sections. Actual app icons use the unchanged Production +21 Material Icons font subset, credited in assets/manual/LICENSE-MaterialIcons.txt.
 - Support / four-question email templates: `support/index.html`, `site.js`
 - Privacy: `privacy/index.html` and `/{language}/privacy/`. The local review includes the full policy and common website/email/rights notices in 16 languages; production must be checked separately.
 - Terms drafts: `terms/index.html` and `/{language}/terms/`. These remain clearly labeled review copies with an unconfirmed effective date and `noindex,follow`; publication does not establish an effective date.
@@ -51,6 +51,27 @@ Publish validated, authorized website changes from the root of `main` using the 
 The application source repository is separate and must not be copied here. Do not commit signing keys, account credentials, screenshots containing personal records, or test data.
 
 ## Privacy and release notes
+
+The 2026-12-02 local copy review aligns home, guide, terms, privacy and deletion with build 18 behavior. Restore adds missing records while preserving existing records; conflicts stop before application. Devices with records retain their settings. Devices without records import backup settings while retaining this device's GPS choice. ZIP export opens the Android share sheet, where the user chooses Drive or another receiving app, and ZIP restore uses the system file picker. Saved workplace addresses are separate from photo GPS. This review changes no consent mechanism or legal effective date and does not authorize publication.
+
+Use `C:/TAIPOPO/development/integrated-copy-update-20261202` as the explicit app source for this candidate. Its generated localization getters must match its ARBs before exporting:
+
+```powershell
+node tools/sync-privacy.cjs C:/TAIPOPO/development/integrated-copy-update-20261202/lib/l10n
+node tools/sync-manual.cjs C:/TAIPOPO/development/integrated-copy-update-20261202
+node tools/build-legal.cjs
+node tools/build-seo.cjs
+node tools/build17-documents.cjs
+node tools/check-privacy.cjs C:/TAIPOPO/development/integrated-copy-update-20261202/lib/l10n
+node tools/check-legal.cjs C:/TAIPOPO/development/integrated-copy-update-20261202/lib/l10n
+node tools/check-manual-assets.cjs C:/TAIPOPO/development/integrated-copy-update-20261202
+node tools/check-publication.cjs
+node tools/check-versioned-documents.cjs
+```
+
+`sync-privacy.cjs` imports current app legal bodies and shared backup/GPS/record guidance into the locale sources. `build-legal.cjs` applies those sources to the existing page layouts and fixes same-language privacy navigation. `sync-manual.cjs` also refreshes the optional GPS-only source, preventing older candidate wording from returning. The app policy's own revision date is retained; the website review date is separate. Regenerating the general English/localized pages must be followed by the legal, SEO and build-17 document generators.
+
+The common privacy, terms and deletion pages explain Settings → About → Build and link to each language's `documents/build-17/` hub. Its app and historical website documents are separate preserved records, not a determination of legal applicability. The 64 originals and `tools/build17-copy.json` were copied unchanged from the reviewed `site-internal-candidate-review-20261124` archive; `tools/build17-manifest.json` pins every original SHA-256. Never translate or update these historical texts/dates in a current-copy sync. Archive pages remain `noindex,follow` and outside the sitemap.
 
 The 2026-11-07 local review uses the actual app working tree as its source. The policy effective date stays 2026-08-23; the body revision and new notice version are 2026-11-07. Neutral photo-record wording replaces evidence claims in the policy. The previous 2026-10-25 website release/account addendum is preserved separately. The new common notice explains GitHub Pages/IP processing, theme removal and refusal, received email versus website storage, conditional privacy rights and technical permissions versus legal grounds. Terms retain all 11 app clauses and the existing unconfirmed effective date, which the app also uses for its deletion guide. No legal compliance, final publication, SDK behavior change or store approval is implied.
 
@@ -95,7 +116,9 @@ IPv6 records were not added and are not needed for this website review. Do not p
 
 The certificate covers both `taipopo.app` and `www.taipopo.app`, and Enforce HTTPS is enabled. Public access, HTTP/HTTPS redirects, main assets and basic mobile layout passed the domain-connection checks. Preserve this completed state. The [.app registry requires HTTPS](https://www.registry.google/domains/app/) through HSTS preloading. See [HTTPS guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https) for future certificate problems.
 
-## OAuth and Google Play handoff
+## Historical OAuth and Google Play handoff
+
+The following records describe the earlier direct Drive integration. The current production flow uses local ZIPs and a user-selected receiving app; it does not offer direct Google account connection, Drive API upload/restore/management or automatic upload resume.
 
 - OAuth configuration in `taipopo-26591` is saved: homepage `https://taipopo.app/`, privacy `https://taipopo.app/ko/privacy/`, authorized domain `taipopo.app`. Search Console ownership is confirmed. The app remains External / Testing. Saved Branding fields are not verification approval or published Branding; the Verification Center currently says verification is not required while the app is in Testing. Follow [Google brand verification requirements](https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification) before a separately approved verification/publication step.
 - The product currently requests `https://www.googleapis.com/auth/drive.appdata` for appDataFolder backups, not access to all Drive files. [Google's scope reference](https://developers.google.com/workspace/drive/api/guides/api-specific-auth) classifies it as non-sensitive; that does not establish that branding, project or consent-screen review is complete. Do not add Drive scopes or change Android package/signing OAuth clients as part of the website connection.

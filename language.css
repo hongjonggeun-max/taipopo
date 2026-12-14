@@ -50,6 +50,15 @@ main.wrap>footer:not(.footer){padding-block:24px 32px;display:grid;gap:8px;font-
   #record-tool-notice,.glass[data-support-processing],.glass[data-web-review]{width:calc(100% - 40px)}
   .glass[data-support-processing],.glass[data-web-review]{padding:24px}
 }
+/* Let workflow grid/flex text shrink to the narrow reading container. */
+.workflow>*,.workflow-list>div>div{min-inline-size:0}
+.workflow-copy p{overflow-wrap:anywhere}
+/* Keep the rotated phone and circular decoration within narrow viewports. */
+@media(max-width:420px){
+  .product-stage{min-inline-size:0}
+  .phone{max-inline-size:100%}
+  .stage-orbit{max-inline-size:calc(100% + 24px);height:auto;aspect-ratio:1}
+}
 /* Browser zoom can leave less than 260 CSS pixels for the whole header. */
 @media(max-width:260px){
   main>section.glass>h2{overflow-wrap:anywhere;word-break:normal}

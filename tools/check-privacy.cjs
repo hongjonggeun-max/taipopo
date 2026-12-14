@@ -72,7 +72,6 @@ for (const code of codes) {
     source.zipBackup.version,
     source.noticeVersion,
     controller,
-    'Drive API',
     'appDataFolder',
     'Firebase Crashlytics',
     'ML Kit',
@@ -116,7 +115,7 @@ if (
 }
 
 const rootPrivacy = fs.readFileSync(path.join(root, 'privacy/index.html'), 'utf8');
-if (!rootPrivacy.includes(renderPolicy(policies.ko).html)) {
+if (!rootPrivacy.includes(renderPolicy(policies.ko).html.replaceAll('href="../documents/build-17/"', 'href="../ko/documents/build-17/"'))) {
   throw new Error('The root privacy URL must contain the full Korean policy.');
 }
 for (const code of codes) {
