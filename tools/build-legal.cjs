@@ -2,6 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
+const documentsOnly = process.argv.includes('--documents-only');
 const policies = require('./privacy-content.json');
 const { reviewDate } = require('./website-disclosures.json');
 const { escapeHtml, officialKoreanPolicyUrl, renderPolicy, renderTerms, renderDeletion, renderSupportProcessing } = require('./privacy-page.cjs');
@@ -49,10 +50,11 @@ function legalFooter(html, code, nested) {
 
 function updateSet(code, prefix) {
   const policy = policies[code];
-  if (!/^\d{4}-\d{2}-\d{2}$/u.test(policy.noticeVersion) || !policy.terms?.reviewNotice) {
+  if (!/^\d{4}-\d{2}-\d{2}$/u.test(policy.noticeVersion) || !policy.terms?.version) {
     throw new Error(`Run sync-privacy.cjs with the current app source first: ${code}`);
   }
-  for (const relative of ['index.html', 'support/index.html', 'privacy/index.html']) {
+  const pages = documentsOnly ? ['privacy/index.html'] : ['index.html', 'support/index.html', 'privacy/index.html'];
+  for (const relative of pages) {
     const file = path.join(root, prefix, relative);
     let html = fs.readFileSync(file, 'utf8');
     if (relative === 'privacy/index.html') {
@@ -84,13 +86,14 @@ function updateSet(code, prefix) {
   html = html.replace(/<(div|section) class="page-intro">[\s\S]*?<\/\1>/u,
     `<section class="page-intro"><h1>${escapeHtml(terms.title)}</h1></section>`);
   html = html.replace(/<meta name="description" content="[^"]*">/u,
-    `<meta name="description" content="${escapeHtml(webCopy[code].termsReview)}">`);
+    `<meta name="description" content="${escapeHtml(policy.terms.effectiveDate ? terms.title : webCopy[code].termsStatus)}">`);
   html = html.replace(/<details class="language-picker">[\s\S]*?<\/details>/u,
     (picker) => picker.replaceAll('/privacy/', '/terms/'));
   html = legalFooter(localizeShell(html, code, 'terms/index.html'), code, true);
   html = preserveLocaleNavigation(html, prefix);
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, html.replace(/\s*$/u, '') + '\n');
+  if (documentsOnly) return;
   const deletion = renderDeletion(policy);
   const deletionTarget = path.join(root, prefix, 'deletion/index.html');
   const deletionSource = fs.existsSync(deletionTarget) ? fs.readFileSync(deletionTarget, 'utf8') : source;
@@ -111,5 +114,7 @@ function updateSet(code, prefix) {
 
 for (const code of Object.keys(policies)) updateSet(code, code);
 updateSet('ko', '');
-applyHomepageNotices(root);
-console.log('Updated policy/support notices and 16 localized terms/deletion drafts plus Korean root routes. No deployment.');
+if (!documentsOnly) applyHomepageNotices(root);
+console.log(documentsOnly
+  ? 'Updated 16 localized privacy policies and terms pages plus Korean root routes.'
+  : 'Updated policy/support notices and 16 localized terms/deletion drafts plus Korean root routes.');

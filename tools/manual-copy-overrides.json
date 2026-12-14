@@ -24,6 +24,11 @@
     },
     "camera-gps-record": {
       "notice": "撮影座標は Android の位置情報サービスから取得します。Google Play 開発者サービスがある端末では、GPS、Wi-Fi、携帯電話網、センサーの信号が組み合わされる場合があります。アプリが受け取った座標は、端末内の写真記録に保存します。「Google 位置情報の精度」は、アプリの GPS 記録設定とは別の端末設定です。有効にすると、Google は無線信号やセンサー情報などの位置精度データを定期的に収集・処理します。アプリで GPS 記録をオフにしても、この端末設定は変わりません。"
+    },
+    "backup-share": {
+      "title": "ZIP · バックアップ / 復元",
+      "body": "ZIP 画面で、保存するには「バックアップZIPを保存」、共有するには「バックアップZIPを共有」をタップします。ZIP の注意事項を読み、「続ける」をタップすると、Android のファイル選択画面または共有メニューが開きます。復元するには「復元」をタップし、完全な ZIP ファイルを 1 つ選びます。\n\nこの標準ZIPは、バックアップ対象の業務データ、設定、写真などの暗号化されていないコピーであり、規約の確認・同意記録は含みません。元の写真とその位置情報、撮影時刻、端末メタデータのほか、勤務先、住所、勤務記録、給与、メモが含まれる場合があります。保存または共有する前に、保存先と共有相手を確認してください。アプリの外にZIPを保存すると、その場所にコピーが残ります。\n\nギャラリーで撮影座標を除外する設定は、その写真コピーの共有に適用されます。バックアップ ZIP には写真の原本が保存され、写真記録に保存した撮影座標も含まれる場合があります。",
+      "notice": "Androidのファイル選択画面で保存先を選びます。端末内の保存先を選ぶと、その場所にZIPが保存されます。クラウド上の保存先を選ぶと、そのサービスにファイルが送られる場合があります。Androidの共有画面でZIPを受け取るアプリを選びます。保存完了は選んだアプリで確認してください。復元時はシステムのファイル選択画面でバックアップファイルを自分で選びます。外部コピーは保存したアプリや保存先で直接管理・削除してください。TAIPOPOによる直接アップロードや自動再開は提供していません。"
     }
   },
   "vi": {
@@ -62,6 +67,11 @@
     },
     "camera-gps-record": {
       "notice": "Tọa độ chụp ảnh được lấy từ dịch vụ vị trí của Android. Trên thiết bị có Dịch vụ Google Play, các tín hiệu GPS, Wi-Fi, mạng di động và cảm biến có thể được kết hợp. Tọa độ mà ứng dụng nhận được sẽ được lưu trong bản ghi ảnh trên thiết bị của bạn. Độ chính xác của vị trí trên Google là chế độ cài đặt riêng của thiết bị, tách biệt với cài đặt ghi GPS của ứng dụng. Khi bật, Google định kỳ thu thập và xử lý dữ liệu về độ chính xác của vị trí, như thông tin tín hiệu không dây và cảm biến. Tắt ghi GPS trong ứng dụng không thay đổi chế độ cài đặt này của thiết bị."
+    },
+    "backup-share": {
+      "title": "ZIP · Sao lưu / Khôi phục",
+      "body": "Trên màn hình ZIP, chạm “Lưu ZIP sao lưu” để lưu hoặc “Chia sẻ ZIP sao lưu” để chia sẻ. Đọc thông báo về ZIP rồi chạm “Tiếp tục” để mở trình chọn tệp hoặc bảng chia sẻ của Android. Để khôi phục, chạm “Khôi phục” rồi chọn một tệp ZIP đầy đủ.\n\nTệp ZIP tiêu chuẩn này là bản sao không được mã hóa của dữ liệu công việc, cài đặt, ảnh và dữ liệu khác thuộc phạm vi sao lưu; không bao gồm bản ghi xác nhận hoặc chấp nhận Điều khoản. Tệp có thể bao gồm ảnh gốc và siêu dữ liệu vị trí, thời gian chụp, thiết bị, cùng với nơi làm việc, địa chỉ, hồ sơ làm việc, tiền lương và ghi chú. Kiểm tra nơi lưu và người nhận trước khi lưu hoặc chia sẻ tệp. Nếu lưu ZIP bên ngoài ứng dụng, một bản sao sẽ vẫn nằm ở vị trí đó.\n\nTùy chọn loại bỏ tọa độ chụp trong Thư viện chỉ áp dụng cho lần chia sẻ bản sao ảnh đó. ZIP sao lưu giữ ảnh gốc và có thể chứa cả tọa độ chụp đã lưu trong bản ghi ảnh.",
+      "notice": "Chọn nơi lưu trong trình chọn tệp Android. Nếu chọn bộ nhớ thiết bị, tệp ZIP được lưu tại đó. Nếu chọn một vị trí trên đám mây, tệp có thể được gửi tới dịch vụ đó. Trong bảng chia sẻ Android, chọn ứng dụng sẽ nhận tệp ZIP. Kiểm tra việc lưu hoàn tất trong ứng dụng đã chọn. Khi khôi phục, tự chọn tệp sao lưu trong trình chọn tệp của hệ thống. Quản lý hoặc xóa bản sao bên ngoài tại ứng dụng hoặc bộ nhớ đã lưu. TAIPOPO không cung cấp tải lên trực tiếp hoặc tự động tiếp tục."
     }
   },
   "zh": {
@@ -85,6 +95,11 @@
     },
     "camera-gps-record": {
       "notice": "拍摄坐标来自 Android 位置信息服务。在安装了 Google Play 服务的设备上，可能会结合使用 GPS、Wi-Fi、移动网络和传感器信号。应用收到的坐标保存在设备上的照片记录中。Google 位置信息精确度是独立于应用 GPS 记录选项的设备设置。开启后，Google 会定期收集和处理无线信号、传感器信息等位置精确度数据。在应用中关闭 GPS 记录不会更改这项设备设置。"
+    },
+    "backup-share": {
+      "title": "ZIP · 备份 / 恢复",
+      "body": "在 ZIP 页面，点击“保存备份 ZIP”保存，或点击“分享备份 ZIP”分享。阅读 ZIP 提示后，点击“继续”打开 Android 文件选择器或分享面板。要恢复，请点击“恢复”，然后选择一个完整的 ZIP 文件。\n\n此标准 ZIP 是备份范围内的工作数据、设置、照片等数据的未加密副本，不包含条款确认或接受记录。它可能包含原始照片及其位置、拍摄时间和设备元数据，以及工作地点、地址、工作记录、工资和备注。保存或分享前，请确认保存位置和接收方。如果将 ZIP 保存在应用外，副本会留在该位置。\n\n在图库中选择排除拍摄坐标，只适用于此次分享的照片副本。备份 ZIP 会保留原始照片，也可能包含照片记录中保存的拍摄坐标。",
+      "notice": "在 Android 文件选择器中选择保存位置。如果选择设备存储，ZIP 文件将保存在该位置。如果选择云端位置，文件可能会发送到相应服务。在 Android 分享面板中选择接收 ZIP 文件的应用。请在所选应用中确认保存完成。恢复时，请在系统文件选择器中自行选择备份文件。外部副本需在保存它的应用或存储位置直接管理或删除。TAIPOPO不提供直接上传或自动续传。"
     }
   },
   "hi": {
@@ -124,6 +139,11 @@
     "camera-gps-record": {
       "notice": "फ़ोटो के स्थान निर्देशांक Android की स्थान सेवाओं से मिलते हैं। Google Play सेवाओं वाले डिवाइस पर GPS, वाई-फ़ाई, मोबाइल नेटवर्क और सेंसर के सिग्नल एक साथ इस्तेमाल हो सकते हैं। ऐप को मिले निर्देशांक आपके डिवाइस के फ़ोटो रिकॉर्ड में सहेजे जाते हैं। Google की जगह की सटीक जानकारी की सेटिंग, ऐप की GPS रिकॉर्डिंग सेटिंग से अलग है। इसे चालू करने पर Google वायरलेस सिग्नल और सेंसर की जानकारी जैसे स्थान की सटीकता से जुड़े डेटा को समय-समय पर इकट्ठा और प्रोसेस करता है। ऐप में GPS रिकॉर्डिंग बंद करने से डिवाइस की यह सेटिंग नहीं बदलती।",
       "body": "कैमरा → कैमरा विकल्प → जीपीएस स्थान रिकार्ड\n\nनए इंस्टॉल में GPS रिकॉर्डिंग डिफ़ॉल्ट रूप से बंद रहती है। कैमरे में GPS चालू करने का विकल्प चुनने पर स्थान की अनुमति माँगी जाती है। अनुमति न देकर या नोटिस बंद करके भी GPS बंद रखते हुए फ़ोटो ले सकते हैं। इसे कैमरा विकल्पों में कभी भी बदल सकते हैं।\n\nGPS रिकॉर्डिंग चालू करने और स्थान की अनुमति देने पर, मान्य कैप्चर निर्देशांक आपके डिवाइस के फ़ोटो रिकॉर्ड में सहेजे जाते हैं। GPS बंद होने, अनुमति न देने या स्थान न मिलने पर भी आप फ़ोटो ले और सहेज सकते हैं।\n\nमौजूदा निर्देशांक, पते, फ़ोटो और मूल फ़ोटो का EXIF आपके डिवाइस पर सुरक्षित रहता है। इस संस्करण में गैलरी से साझा फ़ोटो, फ़ोटो ZIP और निपटान PDF के साथ अलग से संलग्न फ़ोटो के लिए ऐसी प्रतियाँ जिनसे छिपा हुआ EXIF हटा दिया गया है उपयोग होती हैं। हटाने की पुष्टि न हो सके तो वह फ़ोटो साझा नहीं होती। चित्र में पहले से दिख रहे निर्देशांक या पते बने रहते हैं। मूल फ़ोटो वाली बैकअप ZIP में मूल EXIF और फ़ोटो रिकॉर्ड का GPS डेटा हो सकता है। साझा करने से पहले सामग्री और प्राप्तकर्ता ऐप जाँचें।"
+    },
+    "backup-share": {
+      "title": "ZIP · बैकअप / पुनर्स्थापित करें",
+      "body": "ZIP स्क्रीन पर सहेजने के लिए “बैकअप ZIP सहेजें” पर या साझा करने के लिए “बैकअप ZIP साझा करें” पर टैप करें। ZIP सूचना पढ़ें और Android फ़ाइल चयनकर्ता या शेयर मेनू खोलने के लिए “जारी रखें” पर टैप करें। पुनर्स्थापित करने के लिए “पुनर्स्थापित करें” पर टैप करें और एक पूरी ZIP फ़ाइल चुनें।\n\nयह मानक ZIP बैकअप में शामिल कार्य डेटा, सेटिंग, फ़ोटो और अन्य डेटा की बिना एन्क्रिप्ट की गई प्रति है; इसमें शर्तों की पुष्टि या स्वीकृति के अभिलेख शामिल नहीं होते। इसमें मूल फ़ोटो और उनके स्थान, कैप्चर समय और डिवाइस मेटाडेटा के साथ कार्यस्थल, पते, कार्य रिकॉर्ड, वेतन और नोट शामिल हो सकते हैं। फ़ाइल सहेजने या साझा करने से पहले जगह और प्राप्तकर्ता की जाँच करें। अगर आप ZIP को ऐप के बाहर सहेजते हैं, तो उसकी एक प्रति उस जगह रहती है।\n\nगैलरी में फ़ोटो लेते समय के निर्देशांक हटाने का विकल्प केवल उस फ़ोटो कॉपी को साझा करने पर लागू होता है। बैकअप ZIP में मूल फ़ोटो सुरक्षित रहती हैं और फ़ोटो रिकॉर्ड में सहेजे गए निर्देशांक भी शामिल हो सकते हैं।",
+      "notice": "Android के फ़ाइल चयनकर्ता में सहेजने की जगह चुनें। डिवाइस का स्टोरेज चुनने पर ZIP वहीं सहेजी जाती है। क्लाउड में कोई जगह चुनने पर फ़ाइल उस सेवा को भेजी जा सकती है। Android के शेयर मेनू में वह ऐप चुनें जिसे ZIP भेजनी है। चुने हुए ऐप में सहेजना पूरा होने की जाँच करें। पुनर्स्थापना के लिए सिस्टम फ़ाइल चयनकर्ता में बैकअप फ़ाइल स्वयं चुनें। बाहरी प्रतियाँ उसी ऐप या स्टोरेज में प्रबंधित या हटाएँ जहाँ आपने उन्हें सहेजा था। TAIPOPO सीधे अपलोड या अपने आप फिर शुरू करने की सुविधा नहीं देता।"
     }
   },
   "id": {
@@ -147,6 +167,11 @@
     },
     "camera-gps-record": {
       "notice": "Koordinat pemotretan diperoleh dari layanan lokasi Android. Pada perangkat dengan layanan Google Play, sinyal GPS, Wi-Fi, jaringan seluler, dan sensor dapat digabungkan. Koordinat yang diterima aplikasi disimpan dalam catatan foto di perangkat Anda. Akurasi Lokasi Google terpisah dari pengaturan perekaman GPS aplikasi. Jika diaktifkan, Google secara berkala mengumpulkan dan memproses data akurasi lokasi, seperti informasi sinyal nirkabel dan sensor. Menonaktifkan perekaman GPS di aplikasi tidak mengubah pengaturan perangkat tersebut."
+    },
+    "backup-share": {
+      "title": "ZIP · Cadangan / Pulihkan",
+      "body": "Di layar ZIP, ketuk “Simpan ZIP cadangan” untuk menyimpan atau “Bagikan ZIP cadangan” untuk membagikan. Baca pemberitahuan ZIP, lalu ketuk “Lanjutkan” untuk membuka pemilih file atau menu berbagi Android. Untuk memulihkan, ketuk “Pulihkan” dan pilih satu file ZIP yang lengkap.\n\nZIP standar ini adalah salinan tanpa enkripsi dari data kerja, pengaturan, foto, dan data lain yang termasuk dalam cadangan; catatan konfirmasi atau penerimaan Ketentuan tidak disertakan. File ini dapat berisi foto asli beserta metadata lokasi, waktu pengambilan, dan perangkat, serta tempat kerja, alamat, catatan kerja, gaji, dan memo. Periksa lokasi penyimpanan dan penerima sebelum menyimpan atau membagikan file. Jika ZIP disimpan di luar aplikasi, salinannya tetap ada di lokasi tersebut.\n\nPilihan untuk mengecualikan koordinat pengambilan di Galeri hanya berlaku untuk salinan foto yang dibagikan saat itu. ZIP cadangan menyimpan foto asli dan juga dapat memuat koordinat pengambilan yang tersimpan dalam catatan foto.",
+      "notice": "Pilih lokasi di pemilih file Android. Jika memilih penyimpanan perangkat, ZIP disimpan di lokasi tersebut. Jika memilih lokasi penyimpanan awan, file dapat dikirim ke layanan tersebut. Di menu berbagi Android, pilih aplikasi yang akan menerima ZIP. Periksa penyelesaian penyimpanan di aplikasi yang dipilih. Untuk memulihkan, pilih sendiri file cadangan di pemilih file sistem. Kelola atau hapus salinan eksternal di aplikasi atau penyimpanan tempat Anda menyimpannya. TAIPOPO tidak menyediakan unggahan langsung atau pelanjutan otomatis."
     }
   },
   "th": {
@@ -170,6 +195,11 @@
     },
     "camera-gps-record": {
       "notice": "พิกัดขณะถ่ายภาพมาจากบริการตำแหน่งของ Android อุปกรณ์ที่มีบริการ Google Play อาจใช้สัญญาณ GPS, Wi-Fi, เครือข่ายมือถือ และเซ็นเซอร์ร่วมกัน พิกัดที่แอปได้รับจะบันทึกไว้ในระเบียนภาพถ่ายบนอุปกรณ์ของคุณ ความแม่นยำของตำแหน่งของ Google เป็นการตั้งค่าอุปกรณ์ที่แยกจากการบันทึก GPS ของแอป เมื่อเปิดใช้งาน Google จะเก็บรวบรวมและประมวลผลข้อมูลความแม่นยำของตำแหน่งเป็นระยะ เช่น ข้อมูลสัญญาณไร้สายและเซ็นเซอร์ การปิดการบันทึก GPS ในแอปจะไม่เปลี่ยนการตั้งค่าอุปกรณ์นี้"
+    },
+    "backup-share": {
+      "title": "ZIP · สำรองข้อมูล / คืนค่า",
+      "body": "ในหน้า ZIP ให้แตะ “บันทึก ZIP สำรอง” เพื่อบันทึก หรือ “แชร์ ZIP สำรอง” เพื่อแชร์ อ่านข้อความแจ้งเกี่ยวกับ ZIP แล้วแตะ “ดำเนินการต่อ” เพื่อเปิดตัวเลือกไฟล์หรือเมนูแชร์ของ Android หากต้องการกู้คืน ให้แตะ “คืนค่า” แล้วเลือกไฟล์ ZIP ที่สมบูรณ์หนึ่งไฟล์\n\nไฟล์ ZIP มาตรฐานนี้เป็นสำเนาที่ไม่ได้เข้ารหัสของข้อมูลที่อยู่ในขอบเขตการสำรอง เช่น ข้อมูลงาน การตั้งค่า และรูปภาพ โดยไม่รวมบันทึกการยืนยันหรือยอมรับข้อกำหนด อาจมีรูปภาพต้นฉบับและข้อมูลเมตาตำแหน่ง เวลาในการถ่าย และอุปกรณ์ รวมถึงสถานที่ทำงาน ที่อยู่ บันทึกการทำงาน ค่าจ้าง และบันทึกย่อ ตรวจสอบตำแหน่งจัดเก็บและผู้รับก่อนบันทึกหรือแชร์ไฟล์ หากบันทึก ZIP นอกแอป สำเนาจะยังอยู่ในตำแหน่งที่บันทึก\n\nตัวเลือกไม่รวมพิกัดการถ่ายในแกลเลอรีมีผลกับการแชร์สำเนารูปภาพครั้งนั้น ไฟล์ ZIP สำรองจะเก็บรูปต้นฉบับและอาจมีพิกัดการถ่ายที่บันทึกไว้ในประวัติรูปภาพด้วย",
+      "notice": "เลือกตำแหน่งในตัวเลือกไฟล์ของ Android หากเลือกพื้นที่จัดเก็บบนอุปกรณ์ ไฟล์ ZIP จะบันทึกไว้ที่ตำแหน่งนั้น หากเลือกตำแหน่งบนคลาวด์ ระบบอาจส่งไฟล์ไปยังบริการนั้น ในเมนูแชร์ของ Android ให้เลือกแอปที่จะรับไฟล์ ZIP ตรวจสอบการบันทึกเสร็จสิ้นในแอปที่เลือก เมื่อต้องการกู้คืน ให้เลือกไฟล์สำรองด้วยตนเองในตัวเลือกไฟล์ของระบบ จัดการหรือลบสำเนาภายนอกในแอปหรือพื้นที่จัดเก็บที่บันทึกไว้ TAIPOPO ไม่มีการอัปโหลดโดยตรงหรือเริ่มต่ออัตโนมัติ"
     }
   },
   "ru": {
@@ -202,6 +232,11 @@
     },
     "camera-gps-record": {
       "notice": "Координаты съёмки поступают от служб геолокации Android. На устройствах с сервисами Google Play могут совместно использоваться сигналы GPS, Wi-Fi, мобильных сетей и датчиков. Полученные приложением координаты сохраняются в записях фотографий на устройстве. «Точность геолокации Google» — отдельная настройка устройства, не связанная с настройкой записи GPS в приложении. Когда она включена, Google периодически собирает и обрабатывает данные о точности местоположения, в том числе сведения о беспроводных сигналах и датчиках. Отключение записи GPS в приложении не изменяет эту настройку устройства."
+    },
+    "backup-share": {
+      "title": "ZIP · Резервное копирование / Восстановить",
+      "body": "На экране ZIP нажмите «Сохранить резервный ZIP», чтобы сохранить архив, или «Поделиться резервным ZIP», чтобы поделиться им. Прочитайте уведомление о ZIP и нажмите «Продолжить», чтобы открыть окно выбора файлов или меню отправки Android. Для восстановления нажмите «Восстановить» и выберите один полный ZIP-файл.\n\nЭтот стандартный ZIP-файл — незашифрованная копия рабочих данных, настроек, фотографий и других данных, включённых в резервную копию; записи о подтверждении или принятии Условий в него не входят. Он может содержать исходные фотографии и метаданные о местоположении, времени съемки и устройстве, а также места работы, адреса, записи о работе, оплату и заметки. Перед сохранением или отправкой файла проверьте место хранения и получателя. Если сохранить ZIP вне приложения, в выбранном месте останется копия.\n\nПараметр исключения координат съёмки в галерее действует при отправке этих копий фотографий. Резервный ZIP сохраняет оригиналы фотографий и может содержать координаты съёмки, сохранённые в записях о фотографиях.",
+      "notice": "Выберите место в окне выбора файлов Android. Если вы выберете хранилище устройства, ZIP сохранится в указанном месте. Если вы выберете облачное хранилище, файл может быть отправлен в соответствующий сервис. В меню Android «Поделиться» выберите приложение, которое получит ZIP. Проверьте завершение сохранения в выбранном приложении. Для восстановления самостоятельно выберите файл копии в системном средстве выбора файлов. Управляйте внешними копиями или удаляйте их в том приложении или хранилище, где они сохранены. TAIPOPO не предоставляет прямую загрузку и автоматическое возобновление."
     }
   },
   "tr": {
@@ -225,6 +260,11 @@
     },
     "camera-gps-record": {
       "notice": "Çekim koordinatları Android konum hizmetlerinden alınır. Google Play hizmetleri bulunan cihazlarda GPS, Wi-Fi, mobil ağ ve sensör sinyalleri birleştirilebilir. Uygulamanın aldığı koordinatlar cihazınızdaki fotoğraf kayıtlarına kaydedilir. Google Konum Doğruluğu, uygulamanın GPS kayıt ayarından ayrı bir cihaz ayarıdır. Etkinleştirildiğinde Google, kablosuz sinyal ve sensör bilgileri gibi konum doğruluğu verilerini düzenli olarak toplar ve işler. Uygulamada GPS kaydını kapatmak bu cihaz ayarını değiştirmez."
+    },
+    "backup-share": {
+      "title": "ZIP · Yedekleme / Geri yükle",
+      "body": "ZIP ekranında kaydetmek için “Yedek ZIP’i kaydet”, paylaşmak için “Yedek ZIP’i paylaş” düğmesine dokunun. ZIP uyarısını okuyun ve Android dosya seçicisini veya paylaşım menüsünü açmak için “Devam et” düğmesine dokunun. Geri yüklemek için “Geri yükle” düğmesine dokunun ve eksiksiz bir ZIP dosyası seçin.\n\nBu standart ZIP, yedeğe dâhil edilen iş verileri, ayarlar, fotoğraflar ve diğer verilerin şifrelenmemiş bir kopyasıdır; Koşulları onaylama veya kabul kayıtlarını içermez. Orijinal fotoğraflar ve bunların konum, çekim zamanı ve cihaz meta verilerinin yanı sıra iş yerleri, adresler, çalışma kayıtları, ücret ve notları içerebilir. Dosyayı kaydetmeden veya paylaşmadan önce kayıt konumunu ve alıcıyı kontrol edin. ZIP dosyasını uygulama dışında kaydederseniz o konumda bir kopya kalır.\n\nGaleride çekim koordinatlarını hariç tutma seçeneği o anda paylaşılan fotoğraf kopyaları için geçerlidir. Yedekleme ZIP dosyası orijinal fotoğrafları korur ve fotoğraf kayıtlarında saklanan çekim koordinatlarını da içerebilir.",
+      "notice": "Android dosya seçicisinde kayıt konumunu seçin. Cihaz depolama alanını seçerseniz ZIP dosyası oraya kaydedilir. Bulutta bir konum seçerseniz dosya ilgili hizmete gönderilebilir. Android paylaşım menüsünde ZIP dosyasını alacak uygulamayı seçin. Kaydetmenin tamamlandığını seçtiğiniz uygulamada kontrol edin. Geri yüklemek için sistem dosya seçicisinden yedek dosyasını kendiniz seçin. Harici kopyaları kaydettiğiniz uygulama veya depolama alanında yönetin ya da silin. TAIPOPO doğrudan yükleme veya otomatik sürdürme sunmaz."
     }
   },
   "ar": {
@@ -254,6 +294,11 @@
     },
     "camera-gps-record": {
       "notice": "تأتي إحداثيات التصوير من خدمات الموقع في Android. على الأجهزة التي تتوفر فيها خدمات Google Play، قد تُدمج إشارات GPS وWi-Fi وشبكات الهاتف المحمول والمستشعرات. تُحفظ الإحداثيات التي يتلقاها التطبيق في سجلات الصور على جهازك. إعداد دقة الموقع من Google منفصل عن إعداد تسجيل GPS في التطبيق. عند تفعيله، تجمع Google دوريًا بيانات دقة الموقع وتعالجها، مثل معلومات الإشارات اللاسلكية والمستشعرات. إيقاف تسجيل GPS في التطبيق لا يغيّر إعداد الجهاز هذا."
+    },
+    "backup-share": {
+      "title": "ZIP · النسخ الاحتياطي / استعادة",
+      "body": "في شاشة ZIP، اضغط على «حفظ ملف ZIP الاحتياطي» للحفظ أو «مشاركة ملف ZIP الاحتياطي» للمشاركة. اقرأ تنبيه ZIP، ثم اضغط على «متابعة» لفتح منتقي الملفات أو قائمة المشاركة في Android. للاستعادة، اضغط على «استعادة» واختر ملف ZIP واحدًا كاملاً.\n\nملف ZIP القياسي هذا نسخة غير مشفرة من بيانات العمل والإعدادات والصور وغيرها من البيانات المشمولة بالنسخ الاحتياطي، ولا يتضمن سجلات تأكيد الشروط أو قبولها. قد يتضمن الصور الأصلية وبيانات الموقع ووقت الالتقاط والجهاز، إلى جانب مواقع العمل والعناوين وسجلات العمل والأجور والملاحظات. تحقّق من مكان الحفظ ومن الجهة التي تشارك معها الملف. تبقى نسخة من ملف ZIP في المكان الذي تحفظه فيه خارج التطبيق.\n\nيسري خيار استبعاد إحداثيات الالتقاط في المعرض على مشاركة نُسخ الصور تلك. يحتفظ ملف ZIP الاحتياطي بالصور الأصلية، وقد يتضمن أيضًا إحداثيات الالتقاط المحفوظة في سجلات الصور.",
+      "notice": "اختر مكان الحفظ في منتقي ملفات Android. إذا اخترت مساحة تخزين على الجهاز، يُحفظ ملف ZIP هناك. إذا اخترت موقعًا سحابيًا، فقد يُرسل الملف إلى تلك الخدمة. في نافذة المشاركة في Android، اختر التطبيق الذي سيتلقى ملف ZIP. تحقّق من اكتمال الحفظ في التطبيق المختار. للاستعادة، اختر ملف النسخة الاحتياطية بنفسك من منتقي ملفات النظام. أدِر النسخ الخارجية أو احذفها من التطبيق أو مساحة التخزين التي حفظتها فيها. لا يوفر TAIPOPO الرفع المباشر أو الاستئناف التلقائي."
     }
   },
   "de": {
@@ -286,6 +331,11 @@
     },
     "camera-gps-record": {
       "notice": "Aufnahmekoordinaten stammen von den Android-Standortdiensten. Auf Geräten mit Google Play-Diensten können GPS-, WLAN-, Mobilfunk- und Sensorsignale kombiniert werden. Die von der App empfangenen Koordinaten werden in Fotodatensätzen auf Ihrem Gerät gespeichert. Die Google-Standortgenauigkeit ist von der GPS-Aufzeichnung der App getrennt. Ist sie aktiviert, erhebt und verarbeitet Google regelmäßig Daten zur Standortgenauigkeit, etwa Funk- und Sensorinformationen. Das Ausschalten der GPS-Aufzeichnung in der App ändert diese Geräteeinstellung nicht."
+    },
+    "backup-share": {
+      "title": "ZIP · Sicherung / Wiederherstellen",
+      "body": "Tippen Sie auf dem ZIP-Bildschirm zum Speichern auf „Sicherungs-ZIP speichern“ oder zum Teilen auf „Sicherungs-ZIP teilen“. Lesen Sie den ZIP-Hinweis und tippen Sie auf „Weiter“, um die Dateiauswahl oder das Teilen-Menü von Android zu öffnen. Tippen Sie zum Wiederherstellen auf „Wiederherstellen“ und wählen Sie eine vollständige ZIP-Datei aus.\n\nDiese Standard-ZIP-Datei ist eine unverschlüsselte Kopie der für das Backup vorgesehenen Arbeitsdaten, Einstellungen, Fotos und weiterer gesicherter Daten; Bestätigungs- und Annahmeprotokolle zu den Bedingungen sind nicht enthalten. Sie kann Originalfotos mit Standort-, Aufnahmezeit- und Gerätemetadaten sowie Arbeitsorte, Adressen, Arbeitsaufzeichnungen, Lohnangaben und Notizen enthalten. Prüfen Sie den Speicherort und den Empfänger, bevor Sie die Datei speichern oder teilen. Wird die ZIP-Datei außerhalb der App gespeichert, bleibt dort eine Kopie.\n\nDie Galerieoption zum Ausschließen der Aufnahmekoordinaten gilt für diesen Freigabevorgang mit Fotokopien. Das Sicherungs-ZIP bewahrt die Originalfotos und kann auch die in den Fotoeinträgen gespeicherten Aufnahmekoordinaten enthalten.",
+      "notice": "Wählen Sie den Speicherort in der Android-Dateiauswahl. Bei Gerätespeicher wird die ZIP-Datei am gewählten Ort gespeichert. Bei einem Cloud-Speicherort kann die Datei an den ausgewählten Dienst übertragen werden. Wählen Sie im Android-Teilen-Dialog die App aus, die die ZIP-Datei erhalten soll. Prüfen Sie in der gewählten App, ob das Speichern abgeschlossen ist. Wählen Sie zur Wiederherstellung die Sicherungsdatei selbst in der Systemdateiauswahl aus. Externe Kopien verwalten oder löschen Sie in der App oder am Speicherort, an dem Sie sie gespeichert haben. TAIPOPO bietet weder direkte Uploads noch automatisches Fortsetzen."
     }
   },
   "es": {
@@ -324,6 +374,11 @@
     },
     "camera-gps-record": {
       "notice": "Las coordenadas de captura proceden de los servicios de ubicación de Android. En dispositivos con Servicios de Google Play, pueden combinarse señales de GPS, Wi-Fi, redes móviles y sensores. Las coordenadas recibidas por la aplicación se guardan en los registros de fotos del dispositivo. La Precisión de la ubicación de Google es independiente del registro GPS de la aplicación. Si está activada, Google recopila y procesa periódicamente datos de precisión de ubicación, como información de señales inalámbricas y sensores. Desactivar el registro GPS en la aplicación no cambia ese ajuste del dispositivo."
+    },
+    "backup-share": {
+      "title": "ZIP · Copia de seguridad / Restaurar",
+      "body": "En la pantalla ZIP, pulsa «Guardar ZIP de respaldo» para guardar o «Compartir ZIP de respaldo» para compartir. Lee el aviso sobre el ZIP y pulsa «Continuar» para abrir el selector de archivos o el menú de compartir de Android. Para restaurar, pulsa «Restaurar» y elige un archivo ZIP completo.\n\nEste ZIP estándar es una copia sin cifrar de los datos de trabajo, ajustes, fotos y demás datos incluidos en la copia de seguridad; no incluye registros de confirmación o aceptación de las Condiciones. Puede incluir fotos originales y sus metadatos de ubicación, hora de captura y dispositivo, junto con lugares de trabajo, direcciones, registros de trabajo, pagos y notas. Compruebe la ubicación y el destinatario antes de guardar o compartir el archivo. Si guarda el ZIP fuera de la aplicación, queda una copia en esa ubicación.\n\nLa opción de excluir las coordenadas de captura en la galería se aplica a las copias de fotos que compartes en esa ocasión. El ZIP de copia de seguridad conserva las fotos originales y también puede incluir las coordenadas de captura guardadas en sus registros.",
+      "notice": "Elija dónde guardar el archivo en el selector de archivos de Android. Si elige el almacenamiento del dispositivo, el ZIP se guarda allí. Si elige una ubicación en la nube, el archivo puede enviarse a ese servicio. En el menú Compartir de Android, elija la aplicación que recibirá el ZIP. Compruebe que se ha guardado por completo en la aplicación elegida. Para restaurar, seleccione usted mismo el archivo de respaldo en el selector de archivos del sistema. Gestione o elimine las copias externas en la aplicación o el almacenamiento donde las guardó. TAIPOPO no ofrece carga directa ni reanudación automática."
     }
   },
   "fr": {
@@ -350,6 +405,11 @@
     },
     "camera-gps-record": {
       "notice": "Les coordonnées de prise de vue proviennent des services de localisation Android. Sur les appareils dotés des services Google Play, les signaux GPS, Wi-Fi, de réseau mobile et des capteurs peuvent être combinés. Les coordonnées reçues par l’application sont enregistrées dans les fiches photo sur votre appareil. La Précision de la localisation Google est indépendante de l’enregistrement GPS de l’application. Lorsqu’elle est activée, Google collecte et traite périodiquement des données de précision de localisation, notamment des informations de signaux sans fil et de capteurs. Désactiver l’enregistrement GPS dans l’application ne modifie pas ce réglage de l’appareil."
+    },
+    "backup-share": {
+      "title": "ZIP · Sauvegarde / Restaurer",
+      "body": "Sur l’écran ZIP, touchez « Enregistrer le ZIP de sauvegarde » pour enregistrer ou « Partager le ZIP de sauvegarde » pour partager. Lisez l’avis sur le ZIP, puis touchez « Continuer » pour ouvrir le sélecteur de fichiers ou le menu de partage Android. Pour restaurer, touchez « Restaurer » et sélectionnez un fichier ZIP complet.\n\nCe ZIP standard est une copie non chiffrée des données de travail, réglages, photos et autres données incluses dans la sauvegarde ; il ne contient pas les traces de confirmation ou d'acceptation des Conditions. Il peut inclure les photos originales et leurs métadonnées de lieu, d’heure de prise de vue et d’appareil, ainsi que les lieux de travail, adresses, relevés de travail, salaires et notes. Vérifiez l’emplacement et le destinataire avant d’enregistrer ou de partager le fichier. Si vous enregistrez le ZIP hors de l’application, une copie reste à cet emplacement.\n\nDans la galerie, l’option d’exclusion des coordonnées de prise de vue s’applique à ce partage de copies de photos. Le ZIP de sauvegarde conserve les photos originales et peut aussi inclure les coordonnées de prise de vue enregistrées dans les fiches des photos.",
+      "notice": "Choisissez un emplacement dans le sélecteur de fichiers Android. Si vous sélectionnez le stockage de l’appareil, le ZIP y est enregistré. Si vous choisissez un emplacement dans le cloud, le fichier peut être envoyé à ce service. Dans le menu de partage Android, choisissez l’application qui recevra le ZIP. Vérifiez la fin de l’enregistrement dans l’application choisie. Pour restaurer, sélectionnez vous-même le fichier de sauvegarde dans le sélecteur de fichiers du système. Gérez ou supprimez les copies externes dans l’application ou le stockage où vous les avez enregistrées. TAIPOPO ne propose ni envoi direct ni reprise automatique."
     }
   },
   "it": {
@@ -385,6 +445,11 @@
     },
     "camera-gps-record": {
       "notice": "Le coordinate di scatto provengono dai servizi di localizzazione Android. Sui dispositivi con Google Play Services possono essere combinati segnali GPS, Wi-Fi, della rete mobile e dei sensori. Le coordinate ricevute dall’app vengono salvate nei record delle foto sul dispositivo. La Precisione della geolocalizzazione Google è separata dall’impostazione di registrazione GPS dell’app. Quando è attiva, Google raccoglie ed elabora periodicamente dati sulla precisione della posizione, come informazioni sui segnali wireless e sui sensori. Disattivare la registrazione GPS nell’app non modifica questa impostazione del dispositivo."
+    },
+    "backup-share": {
+      "title": "ZIP · Backup / Ripristina",
+      "body": "Nella schermata ZIP, tocca «Salva ZIP di backup» per salvare o «Condividi ZIP di backup» per condividere. Leggi l’avviso sullo ZIP e tocca «Continua» per aprire il selettore dei file o il menu di condivisione di Android. Per ripristinare, tocca «Ripristina» e scegli un file ZIP completo.\n\nQuesto ZIP standard è una copia non crittografata dei dati di lavoro, delle impostazioni, delle foto e degli altri dati inclusi nel backup; non contiene i registri di conferma o accettazione delle Condizioni. Può includere le foto originali e i relativi metadati di posizione, ora di scatto e dispositivo, insieme a luoghi di lavoro, indirizzi, registri di lavoro, paghe e note. Controlla la posizione e il destinatario prima di salvare o condividere il file. Se salvi lo ZIP fuori dall’app, una copia rimane in quella posizione.\n\nL’opzione della Galleria che esclude le coordinate di scatto vale per quella condivisione delle copie delle foto. Lo ZIP di backup conserva le foto originali e può includere anche le coordinate di scatto salvate nei record delle foto.",
+      "notice": "Scegli la posizione nel selettore di file di Android. Se scegli la memoria del dispositivo, il file ZIP viene salvato lì. Se scegli una posizione nel cloud, il file può essere inviato a quel servizio. Nel menu Condividi di Android, scegli l’app che riceverà lo ZIP. Verifica nell’app scelta che il salvataggio sia completato. Per ripristinare, seleziona personalmente il file di backup nel selettore di file del sistema. Gestisci o elimina le copie esterne nell’app o nello spazio di archiviazione in cui le hai salvate. TAIPOPO non offre caricamento diretto né ripresa automatica."
     }
   },
   "pt": {
@@ -417,6 +482,11 @@
     },
     "camera-gps-record": {
       "notice": "As coordenadas da captura vêm dos serviços de localização do Android. Em dispositivos com os Serviços do Google Play, podem ser combinados sinais de GPS, Wi-Fi, redes móveis e sensores. As coordenadas recebidas pelo app são salvas nos registros de fotos do dispositivo. A Precisão de local do Google é independente da configuração de registro GPS do app. Quando ativada, o Google coleta e processa periodicamente dados de precisão de localização, como informações de sinais sem fio e sensores. Desativar o registro GPS no app não altera essa configuração do dispositivo."
+    },
+    "backup-share": {
+      "title": "ZIP · Cópia de segurança / Restaurar",
+      "body": "Na tela ZIP, toque em “Salvar ZIP de backup” para salvar ou em “Compartilhar ZIP de backup” para compartilhar. Leia o aviso sobre o ZIP e toque em “Continuar” para abrir o seletor de arquivos ou o menu de compartilhamento do Android. Para restaurar, toque em “Restaurar” e escolha um arquivo ZIP completo.\n\nEste ZIP padrão é uma cópia não criptografada dos dados de trabalho, configurações, fotos e outros dados incluídos no backup; não inclui registros de confirmação ou aceitação dos Termos. Ele pode incluir fotos originais e metadados de localização, hora de captura e dispositivo, além de locais de trabalho, endereços, registros de trabalho, pagamento e notas. Confira o local e o destinatário antes de salvar ou compartilhar o arquivo. Se você salvar o ZIP fora do aplicativo, uma cópia ficará nesse local.\n\nA opção da Galeria de excluir as coordenadas da captura vale para aquele compartilhamento de cópias de fotos. O ZIP de backup preserva as fotos originais e pode incluir as coordenadas da captura salvas nos registros das fotos.",
+      "notice": "Escolha onde salvar no seletor de arquivos do Android. Se escolher o armazenamento do dispositivo, o ZIP será salvo nesse local. Se escolher um local na nuvem, o arquivo poderá ser enviado a esse serviço. No menu de compartilhamento do Android, escolha o aplicativo que receberá o ZIP. Confira a conclusão do salvamento no aplicativo escolhido. Para restaurar, selecione pessoalmente o arquivo de backup no seletor de arquivos do sistema. Gerencie ou exclua as cópias externas no aplicativo ou armazenamento onde as salvou. O TAIPOPO não oferece envio direto nem retomada automática."
     }
   },
   "ko": {
@@ -440,6 +510,11 @@
     },
     "camera-gps-record": {
       "notice": "촬영 좌표는 Android 위치 서비스로 얻습니다. Google Play 서비스가 있는 기기에서는 GPS·Wi-Fi·이동통신망·센서 신호를 함께 사용할 수 있습니다. 앱이 받은 좌표는 기기 내 사진 기록에 저장합니다. Google 위치 정확도는 앱의 GPS 기록 설정과 별개이며, 켜면 Google이 무선 신호·센서 등의 위치 정확도 데이터를 주기적으로 수집·처리합니다. 앱의 GPS 기록을 꺼도 이 기기 설정은 바뀌지 않습니다."
+    },
+    "backup-share": {
+      "title": "ZIP · 백업 / 복원",
+      "body": "ZIP 화면에서 저장하려면 “백업 ZIP 저장”, 공유하려면 “백업 ZIP 공유”를 누르세요. ZIP 안내를 읽고 “계속”을 누르면 Android 파일 선택기 또는 공유창이 열립니다. 복원하려면 “복원”을 누르고 완전한 ZIP 파일 하나를 선택하세요.\n\n이 표준 ZIP은 백업 대상 업무 데이터, 설정, 사진 등의 암호화되지 않은 사본이며, 약관 확인·동의 기록은 포함하지 않습니다. 위치·촬영시각·기기정보 metadata가 포함될 수 있는 사진 원본과 근무지, 주소, 근무기록, 급여, 메모가 포함될 수 있습니다. 파일을 저장하거나 공유하기 전에 저장 위치와 받을 대상을 확인하세요. ZIP을 앱 밖에 저장하면 그 위치에 사본이 남습니다.\n\n갤러리에서 촬영 좌표를 제외하는 선택은 해당 사진 사본 공유에만 적용됩니다. 백업 ZIP에는 원본 사진이 보존되며, 사진 기록에 저장된 촬영 좌표도 포함될 수 있습니다.",
+      "notice": "Android 파일 선택기에서 저장 위치를 선택하세요. 기기 저장소를 선택하면 해당 위치에 ZIP 파일을 저장합니다. 클라우드 위치를 선택하면 파일이 해당 서비스로 전송될 수 있습니다. Android 공유창에서 ZIP 파일을 받을 앱을 선택하세요. 저장 완료는 선택한 앱에서 확인합니다. 복원할 때는 시스템 파일 선택기에서 백업 파일을 직접 선택하세요. 외부 사본은 저장한 앱이나 저장소에서 직접 관리·삭제합니다. 앱 직접 업로드나 자동 재개는 제공하지 않습니다."
     }
   },
   "en": {
@@ -472,6 +547,11 @@
     },
     "camera-gps-record": {
       "notice": "Capture coordinates come from Android location services. On devices with Google Play services, GPS, Wi-Fi, mobile-network and sensor signals may be combined. Coordinates received by the app are saved in photo records on your device. Google Location Accuracy is separate from the app's GPS recording setting. When enabled, Google periodically collects and processes location-accuracy data such as wireless-signal and sensor information. Turning off GPS recording in the app does not change that device setting."
+    },
+    "backup-share": {
+      "title": "ZIP · Backup / Restore",
+      "body": "On the ZIP screen, tap “Save backup ZIP” to save or “Share backup ZIP” to share. Read the ZIP notice and tap “Continue” to open the Android file picker or share sheet. To restore, tap “Restore” and select one complete ZIP file.\n\nThis standard ZIP is an unencrypted copy of the work data, settings, photos and other data included in the backup; it does not include Terms confirmation or acceptance records. It can include original photos and their location, capture-time, and device metadata, along with workplaces, addresses, work records, pay, and notes. Check the storage location and recipient before you save or share the file. If you save the ZIP outside the app, a copy remains at that location.\n\nThe option to exclude capture coordinates in Gallery applies to that photo-copy share. Backup ZIPs preserve original photos and may also include capture coordinates stored in photo records.",
+      "notice": "Choose a location in the Android file picker. If you choose device storage, the app saves the ZIP there. If you choose a cloud location, the file may be sent to that service. In the Android share sheet, choose the app that will receive the ZIP. Check that saving has finished in the selected app. To restore, select the backup file yourself in the system file picker. Manage or delete external copies in the app or storage where you saved them. Direct uploads and automatic resumption by TAIPOPO are not provided."
     }
   }
 }

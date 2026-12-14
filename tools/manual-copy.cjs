@@ -13,7 +13,9 @@ function applyManualCopy(code, chapters) {
   const labels = build21[code];
   const { backup, restore } = labels.buttons;
   const mediaActions = `${backup} / ${restore}`;
-  const zipActions = labels.zipActions.replace(/\{(\w+)\}/gu, (_, key) => labels.buttons[key]);
+  if (!overrides[code]?.['backup-share']?.body) {
+    throw Error(`Missing current ZIP guide copy: ${code}`);
+  }
   const reviewed = {
     ...overrides[code],
     'workplace-gps-address': { ...overrides[code]['workplace-gps-address'], body: current.address },
@@ -21,10 +23,6 @@ function applyManualCopy(code, chapters) {
     'settlement-claim': { body: [current.claims, labels.currentClaimLabel].filter(Boolean).join(' ') },
     'backup-device': { title: `SD · ${mediaActions}` },
     'backup-external': { title: `USB (OTG) · ${mediaActions}` },
-    'backup-share': {
-      title: `ZIP · ${mediaActions}`,
-      body: [zipActions, zip.device, zip.share, current.splitBackup].join('\n\n'),
-    },
     restore: { notice: restoreParagraphs(code, zip).join('\n\n') },
     privacy: { body: current.guideWithdrawal },
   };

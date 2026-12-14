@@ -39,7 +39,7 @@ for (const [code, policy] of Object.entries(data)) {
   for (const value of [text.restoreConfirmationPlay18, copy[code].restore18, policy.zipBackup.restoreBehavior]) {
     assert.ok(value?.trim(), code);
   }
-  assert.ok(policy.body.includes(policy.zipBackup.privacy) && policy.deletion.body.includes(policy.zipBackup.privacy), code);
+  assert.ok(policy.deletion.body.includes(policy.zipBackup.privacy), code);
   assert.ok(text.gpsCache.includes('GPS') && text.legacyDriveBackup.includes('appDataFolder') && text.crashDeletion.includes('FID'), code);
   const resetRoute = policy.deletion.body.split('\n').find((line) => line.split(' > ').length === 3);
   assert.ok(resetRoute, code);
@@ -47,8 +47,7 @@ for (const [code, policy] of Object.entries(data)) {
   const privacy = fs.readFileSync(path.join(root, code, 'privacy/index.html'), 'utf8');
   assert.ok(privacy.includes(renderPolicy(policy).html), `Reviewed policy missing: ${code}`);
   for (const value of [text.scope, text.qrLegacy, text.qrCandidate, text.deletion, copy[code].release,
-    copy[code].address, copy[code].cameraAddress, copy[code].location, ...Object.values(firebase[code]),
-    ...backupParagraphs(code, policy.zipBackup), ...text.crashDeletion.split('\n\n')]) {
+    ...text.crashDeletion.split('\n').filter(Boolean)]) {
     assert.ok(privacy.includes(renderInline(value)), `Published fact missing: ${code}/${value}`);
   }
   const support = fs.readFileSync(path.join(root, code, 'support/index.html'), 'utf8');
@@ -63,7 +62,7 @@ for (const [code, policy] of Object.entries(data)) {
     const html = fs.readFileSync(path.join(root, code, route, 'index.html'), 'utf8');
     if (!route) checkHomeRestore(html, code, `/${code}/`, policy.zipBackup);
     assert.equal((html.match(/rel="canonical"/gu) || []).length, 1, `${code}/${route}: canonical`);
-    // This policy publication does not revise the existing terms or unrelated home pages.
+    // The web review date is distinct from the approved terms and notice versions.
     if (['privacy/', 'deletion/', 'support/'].includes(route)) {
       assert.ok(html.includes(`content="${review.reviewDate}"`), `${code}/${route}: version`);
     } else {
@@ -71,9 +70,13 @@ for (const [code, policy] of Object.entries(data)) {
     }
     if (route === 'terms/') {
       assert.ok(html.includes('content="noindex,follow"'));
-      assert.ok(html.includes(renderInline(copy[code].address)) && html.includes(renderInline(copy[code].location)),
-        `Missing current address instructions: ${code}/${route}`);
-      assert.ok(!html.includes(renderInline(text.gpsChoice)), `Superseded address wording: ${code}/${route}`);
+      assert.ok(html.includes(`data-terms-version="${policy.terms.version}"`) &&
+        (policy.terms.effectiveDate
+          ? html.includes(`data-terms-effective-date="${policy.terms.effectiveDate}"`) &&
+            html.includes(renderInline(policy.terms.effectiveDateLine).replace(policy.terms.effectiveDate,
+              `<bdi dir="ltr" style="white-space:nowrap">${policy.terms.effectiveDate}</bdi>`))
+          : html.includes(renderInline(policy.terms.effectiveDateLine))),
+        `Missing terms version or effective date: ${code}/${route}`);
     }
     else {
       assert.equal((html.match(/hreflang=/gu) || []).length, 17, `${code}/${route}: alternates`);

@@ -45,7 +45,7 @@ const originals = languages.map(({ code, name }) => {
     }).join('');
     return `<section data-chapter-id="${esc(chapter.id)}"><h2>${index + 1}. ${esc(chapter.title)}</h2>${original}<div class="manual-feature-list">${features}</div></section>`;
   }).join('');
-  return `<details class="manual-nojs-locale" lang="${code}" dir="${code === 'ar' ? 'rtl' : 'ltr'}"><summary>${esc(name)}</summary>${sections}</details>`;
+  return `<details class="manual-nojs-locale" lang="${code}" dir="${code === 'ar' ? 'rtl' : 'ltr'}"><summary>${esc(name)}</summary><p class="manual-nojs-intro">${esc(ui[code].intro)}</p>${sections}</details>`;
 }).join('');
 let html = fs.readFileSync(path.join(root, 'tools/manual-template.html'), 'utf8')
   .replaceAll('__MANUAL_VERSION__', version)

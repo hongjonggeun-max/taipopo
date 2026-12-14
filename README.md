@@ -13,7 +13,7 @@ Static, dependency-free introduction, privacy and support site in 16 languages f
 - Run `node tools/check-manual-assets.cjs <app-source>` and `node tools/check-manual.cjs` for manifest, HTML fallback, image and browser checks. `PLAYWRIGHT_MODULE` can point to an external Playwright install. `MANUAL_BASE_URL` selects the site under test. Without JavaScript, visitors can open a language section with all six chapters and original-image links.
 - Support / four-question email templates: `support/index.html`, `site.js`
 - Privacy: `privacy/index.html` and `/{language}/privacy/`. The local review includes the full policy and common website/email/rights notices in 16 languages; production must be checked separately.
-- Terms drafts: `terms/index.html` and `/{language}/terms/`. These remain clearly labeled review copies with an unconfirmed effective date and `noindex,follow`; publication does not establish an effective date.
+- Local Terms: `terms/index.html` and `/{language}/terms/`. These display the approved effective date and retain `noindex,follow` during local review.
 - Theme, spacing, typography and responsive layout: `styles.css`
 - Brand: existing TAIPOPO SVG symbol and wordmark, used without redesign.
 
@@ -52,26 +52,26 @@ The application source repository is separate and must not be copied here. Do no
 
 ## Privacy and release notes
 
-The 2026-12-08 website review uses app source `C:/TAIPOPO/validation/20261207-c-avd-cleanup-note9-zip/settlement-fix-source` for the catalogue and legal imports. Build 21 in-app button labels were checked against its released AAB source. Run `sync-privacy.cjs <app-source>/lib/l10n`, `sync-manual.cjs <app-source>`, `build-legal.cjs`, `build-seo.cjs` and `build17-documents.cjs` in that order. `tools/firebase-web-text.json` holds the reviewed diagnostic disclosures. The 2026-12-08 web review date is separate from the app policy revision and the legal effective dates. The locale-specific Build 17 routes preserve both app and web originals with pinned hashes.
+The legal pages use the approved app Terms of Use and the three parts of its privacy policy in all 16 locales. The local review uses `C:/TAIPOPO/validation/20261211-formal-consent-readiness/app` and Terms version `taipopo-terms-v1`, effective `2026-12-11`. The website review date and the privacy notice version are tracked separately. Build 21 button labels and the locale-specific Build 17 archive retain their versioned sources.
 
 The 2026-11-07 local review uses the actual app working tree as its source. The policy effective date stays 2026-08-23; the body revision and new notice version are 2026-11-07. Neutral photo-record wording replaces evidence claims in the policy. The previous 2026-10-25 website release/account addendum is preserved separately. The new common notice explains GitHub Pages/IP processing, theme removal and refusal, received email versus website storage, conditional privacy rights and technical permissions versus legal grounds. Terms retain all 11 app clauses and the existing unconfirmed effective date, which the app also uses for its deletion guide. No legal compliance, final publication, SDK behavior change or store approval is implied.
 
 Import only public legal text, using the current app checkout explicitly:
 
 ```powershell
-node tools/sync-privacy.cjs C:/TAIPOPO/development/app-current/lib/l10n
-node tools/build-legal.cjs
-node tools/build-seo.cjs
-node tools/check-privacy.cjs C:/TAIPOPO/development/app-current/lib/l10n
-node tools/check-legal.cjs C:/TAIPOPO/development/app-current/lib/l10n
+$legalArb = 'C:/TAIPOPO/validation/20261211-formal-consent-readiness/app/lib/l10n'
+node tools/sync-privacy.cjs $legalArb taipopo-terms-v1 --documents-only --terms-effective-date=2026-12-11
+node tools/build-legal.cjs --documents-only
+node tools/check-privacy.cjs $legalArb
+node tools/check-legal.cjs $legalArb 2026-12-11
 node tools/check-publication.cjs
 ```
 
-If regenerating the general English/localized site, run `build-legal.cjs` followed by `build-seo.cjs` so common legal notices, footer links and crawl metadata remain authoritative. Use the current public Korean policy URL for site navigation and keep the former policy URL available for earlier versions. Imported app bodies and dates remain unchanged; `tools/website-disclosures.json` supplies separately reviewed website-only corrections for authentication scope, version-qualified QR processing, Geocoder and deletion. Do not copy private app source or operator-decision drafts here. Actual recipient entities/countries, transfer grounds, received-mail retention and the terms effective date remain unconfirmed; do not turn them into definite promises. The site has no analytics, remote fonts, login or server form; browser storage contains only the theme choice.
+If regenerating the general English/localized site, run `build-legal.cjs` followed by `build-seo.cjs` so common legal notices, footer links and crawl metadata remain authoritative. Use the current public Korean policy URL for site navigation and keep the former policy URL available for earlier versions. `tools/website-disclosures.json` supplies separately reviewed website-only corrections for authentication scope, version-qualified QR processing, Geocoder and deletion. Do not copy private app source or operator-decision drafts here. Actual recipient entities and countries, transfer grounds and received-mail retention remain unconfirmed. The site has no analytics, remote fonts, login or server form. Browser storage contains only the theme choice.
 
 The 2026-11-11 web review distinguishes versions that used ML Kit from those using on-device ZXing. The policy body describes the camera address-display condition and the potential automatic resumption of an eligible interrupted Drive upload. The deletion guide names the current Data Management route. The policy effective date and the separately versioned website and email notice are preserved.
 
-`build-seo.cjs` preserves routes and design, adds the Korean brand name `TAIPOPO(타이포포)`, WebSite aliases, canonical/hreflang metadata, `robots.txt` and a 65-URL sitemap. Korean aliases have preferred canonical routes. Unconfirmed terms drafts are excluded from the sitemap and marked noindex. A sitemap or indexing request does not guarantee inclusion or ranking. Search Console verification and indexing requests require an authenticated authorized session.
+`build-seo.cjs` preserves routes and design, adds the Korean brand name `TAIPOPO(타이포포)`, WebSite aliases, canonical/hreflang metadata, `robots.txt` and a 65-URL sitemap. Korean aliases have preferred canonical routes. Local Terms pages stay outside the sitemap with `noindex` during local review. A sitemap or indexing request does not guarantee inclusion or ranking. Search Console verification and indexing requests require an authenticated authorized session.
 
 The font is a subset of the app's Noto Sans KR. License: `assets/OFL.txt`. When adding new characters, regenerate the subset using the original font and fonttools, or use the system-font fallback. Domain ownership is confirmed; preserve the existing `CNAME` and DNS configuration.
 
@@ -112,6 +112,6 @@ The certificate covers both `taipopo.app` and `www.taipopo.app`, and Enforce HTT
 
 ## 2026-11-07 privacy review draft
 
-The legal-only generator now prepares `/deletion/` and all 16 locale deletion routes from the same app deletion body and device-choice notice. Support pages include the received-email processing notice. Terms/deletion effective dates remain unconfirmed; the privacy policy effective date remains 2026-08-23. These files are local review candidates; no production deployment has been performed. Run `sync-privacy.cjs` with the actual release worktree ARB path, then `build-legal.cjs`, `check-privacy.cjs` and `check-legal.cjs`. Keep older audit evidence; see the app release processing/jurisdiction review for operator decisions and SDK blockers.
+The legal-only generator also prepares `/deletion/` and all 16 locale deletion routes from the app deletion body and device-choice notice. Support pages include the received-email processing notice. The privacy policy effective date remains 2026-08-23. These files are local review candidates. The release processing and jurisdiction review contains earlier audit evidence and operator decisions.
 
 - Mobile header controls and menu links have 48px touch targets, 16px separation between rows and 20px below navigation. Run tools/check-header.cjs for all-page mobile geometry and upper/middle/lower Guide touch taps in all 16 languages. build-seo.cjs versions the shared header CSS on all generated pages; run it after the content generators.

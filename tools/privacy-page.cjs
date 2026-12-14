@@ -25,7 +25,7 @@ function escapeHtml(value) {
     .replaceAll('"', '&quot;');
 }
 
-function renderInline(value) {
+function renderInline(value, preserveLinkText = false) {
   let html = escapeHtml(value);
   html = html.replaceAll('taipopo.app@gmail.com',
     '<a href="mailto:taipopo.app@gmail.com">taipopo.app@gmail.com</a>');
@@ -43,11 +43,12 @@ function renderInline(value) {
     ['https://firebase.google.com/terms/subprocessors', 'Firebase Subprocessors'],
     ['https://cloud.google.com/terms/subprocessors', 'Google Cloud Subprocessors'],
   ]);
-  html = html.replace(/https:\/\/[^\s<;·]+/gu, url => links.has(url) ? `<a href="${url}">${links.get(url)}</a>` : url);
+  html = html.replace(/https:\/\/[^\s<;·]+/gu,
+    url => links.has(url) ? `<a href="${url}">${preserveLinkText === true ? url : links.get(url)}</a>` : url);
   return html;
 }
 
-function renderLines(lines) {
+function renderLines(lines, preserveLinkText = false) {
   let html = '';
   let listOpen = false;
   for (const line of lines) {
@@ -63,14 +64,14 @@ function renderLines(lines) {
         html += '<ul>';
         listOpen = true;
       }
-      html += `<li>${renderInline(line.slice(2))}</li>`;
+      html += `<li>${renderInline(line.slice(2), preserveLinkText)}</li>`;
       continue;
     }
     if (listOpen) {
       html += '</ul>';
       listOpen = false;
     }
-    html += `<p>${renderInline(line)}</p>`;
+    html += `<p>${renderInline(line, preserveLinkText)}</p>`;
   }
   if (listOpen) html += '</ul>';
   return html;
@@ -87,110 +88,43 @@ function firebaseTiming(locale) {
   return [notice.withdrawal, notice.retention, notice.inactivity, notice.fidDeletion];
 }
 
-function updateFirebasePolicy(section, locale) {
-  const blocks = section.lines.join('\n').trim().split(/\n\n+/u);
-  if (blocks.length !== 9 || !blocks[3].includes('Google Asia Pacific Pte. Ltd.') ||
-      !blocks[5].includes('90') || !blocks[6].includes('https://firebase.google.com/support/privacy')) {
-    throw Error(`Review the upstream Crashlytics policy structure: ${locale}`);
+function documentSections(lines) {
+  const sections = [{ heading: null, lines: [] }];
+  for (const line of lines) {
+    if (/^\d+\.\s/u.test(line)) {
+      sections.push({ heading: line, lines: [] });
+    } else {
+      sections.at(-1).lines.push(line);
+    }
   }
-  const [collection, , localData, contracts, transfer, , , consent] = blocks;
-  const notice = firebase[locale];
-  section.lines = [
-    collection, ...firebaseTiming(locale), localData, contracts.split('\n')[0],
-    notice.contracts, transfer, notice.regions, consent,
-    'https://firebase.google.com/support/privacy/dpo · https://developers.google.com/terms · https://firebase.google.com/terms/crashlytics · https://firebase.google.com/terms/data-processing-terms',
-    'https://firebase.google.com/support/privacy · https://firebase.google.com/docs/projects/manage-installations · https://firebase.google.com/terms/subprocessors · https://cloud.google.com/terms/subprocessors',
-  ].flatMap(block => block.split('\n'));
+  return sections;
 }
 
-function currentAddressPermissionNotice(block, locale) {
-  if (!block.startsWith('16. ')) return block;
-  const sections = block.trim().split(/\n\n+/u);
-  if (sections.length !== 3) throw Error(`Review the upstream permissions notice: ${locale}`);
-  const prior = sections[2];
-  const first = locale === 'th' ? 'คำชี้แจงนี้ใช้กับเวอร์ชันที่บล็อกการค้นหาที่อยู่อัตโนมัติ ' :
-    new Intl.Segmenter(locale, { granularity: 'sentence' }).segment(prior)[Symbol.iterator]().next().value.segment;
-  if (!prior.startsWith(first)) throw Error(`Missing address wording: ${locale}`);
-  sections[2] = webCopy[locale].address + ' ' + prior.slice(first.length).trimStart();
-  return sections.join('\n\n');
+function renderApprovedSections(sections) {
+  return sections.map(({ heading, lines }) =>
+    '<section class="glass">' + (heading ? `<h2>${escapeHtml(heading)}</h2>` : '') +
+    renderLines(lines, true) + '</section>').join('');
 }
 
 function renderPolicy(policy) {
   const review = reviewedDisclosure(policy);
-  let resolvedBody = policy.body.replaceAll(
-    '{effectiveDate}',
-    policy.effectiveDate,
-  );
-  const qrSection = /(\n7\. [^\n]+\n)[\s\S]*?(?=\n\n8\. )/u;
-  if (!qrSection.test(resolvedBody)) throw new Error('Missing versioned QR policy section');
-  resolvedBody = resolvedBody.replace(qrSection, (_, heading) =>
-    `${heading}${review.qrLegacy}\n\n${review.qrCandidate}`);
-  const lines = resolvedBody.split('\n');
-  const title = lines.shift();
-  while (lines[0] === '') lines.shift();
-
-  const metadata = [];
-  while (lines.length && !/^\d+\.\s/u.test(lines[0])) {
-    metadata.push(lines.shift());
-  }
-
-  const sections = [];
-  let current = null;
-  for (const line of lines) {
-    if (/^\d+\.\s/u.test(line)) {
-      if (current) sections.push(current);
-      current = { heading: line, lines: [] };
-    } else if (current) {
-      current.lines.push(line);
-    }
-  }
-  if (current) sections.push(current);
-  updateFirebasePolicy(sections.find(section => section.heading.startsWith('6. ')), policy.locale);
-
   const copy = webCopy[policy.locale];
-  const location = sections.find(section => section.heading.startsWith('2. '));
-  const locationBlocks = location.lines.join('\n').trim().split(/\n\n+/u);
-  if (locationBlocks.length !== 6) throw Error(`Review the upstream location policy structure: ${policy.locale}`);
-  const [device, gps, , , exif, locationServices] = locationBlocks;
-  const serviceLines = locationServices.split('\n');
-  const service = serviceLines[0];
-  const legacyEnd = policy.locale === 'th' ? ' การค้นหาที่อยู่อัตโนมัติยังคงถูกปิดกั้น' :
-    [...new Intl.Segmenter(policy.locale, { granularity: 'sentence' }).segment(service)].at(-1).segment;
-  serviceLines[0] = service.slice(0, -legacyEnd.length).trimEnd();
-  location.lines = [device, gps, copy.address, copy.cameraAddress, exif, ...serviceLines, copy.location].flatMap(line => line.split('\n'));
-
-  for (const [number, paragraphs] of [[5, backupParagraphs(policy.locale, policy.zipBackup)], [6, [review.crashDeletion]]]) {
-    const section = sections.find((entry) => entry.heading.startsWith(`${number}. `));
-    if (!section || paragraphs.some(paragraph => !paragraph?.trim())) {
-      throw new Error(`Missing reviewed privacy details: ${policy.locale}/${number}`);
-    }
-    section.lines.push('', ...paragraphs, '');
-    if (number === 5) section.lines.push(copy.splitBackup);
+  const [title, ...lines] = policy.body.replace('{effectiveDate}', policy.effectiveDate).split('\n');
+  const [metadata, ...sections] = documentSections(lines);
+  const [additionalHeading, ...additionalLines] = policy.additionalNotice.split('\n');
+  const [, ...processing] = documentSections(policy.processingNotice.split('\n'));
+  if (!title || sections.length !== 12 || processing.length !== 5 || !additionalHeading) {
+    throw new Error(`Incomplete approved privacy policy: ${policy.locale}`);
   }
-
-  const revisionIndex = metadata.findIndex((line) => line.includes(policy.revisionDate));
-  if (!title || metadata.length < 3 || sections.length < 8 || revisionIndex < 0) {
-    throw new Error('Privacy policy source is incomplete.');
-  }
-  metadata[revisionIndex] = metadata[revisionIndex].replace(policy.revisionDate, webDisclosures.privacyRevisionDate);
-
   const html = [
-    renderBuild17Access(policy.locale, copy.privacyStatus),
-    `<section class="glass policy-summary">${renderLines([...metadata, zipBackupScope(policy), review.scope])}</section>`,
-    ...sections.map(
-      (section) =>
-        `<section class="glass"><h2>${escapeHtml(section.heading)}</h2>${renderLines(section.lines)}</section>`,
-    ),
-    ...(policy.websiteNotice
-      ? [`<section class="glass"><h2>${escapeHtml(policy.websiteNotice.heading)}</h2>${renderLines([copy.release, ...policy.websiteNotice.paragraphs.slice(2)])}</section>`]
-      : []),
-    ...(policy.processingNotice
-      ? policy.processingNotice.split(/\n\n(?=\d+\. )/u).map((block) => {
-          const [heading, ...body] = currentAddressPermissionNotice(block, policy.locale).split('\n');
-          return `<section class="glass" data-notice-version="${escapeHtml(policy.noticeVersion)}"><h2>${escapeHtml(heading)}</h2>${renderLines(body)}</section>`;
-        })
-      : []),
-    renderWebDisclosure(policy, ['deletion']),
+    renderBuild17Access(policy.locale),
+    `<section class="glass policy-summary" data-notice-version="${escapeHtml(policy.noticeVersion)}">${renderLines(metadata.lines, true)}</section>`,
+    renderApprovedSections(sections),
+    renderApprovedSections([{ heading: additionalHeading, lines: additionalLines }, ...processing]),
+    `<section class="glass" data-web-review="${webDisclosures.reviewDate}"><h2>${escapeHtml(review.heading)} · ${webDisclosures.reviewDate}</h2>${renderLines([
+      copy.release, zipBackupScope(policy), review.legacyDriveBackup, review.scope, review.qrLegacy, review.qrCandidate,
+      review.crashDeletion, review.deletion,
+    ].flatMap(text => text.split('\n')))}</section>`,
   ].join('');
   return { title, html };
 }
@@ -198,29 +132,22 @@ function renderPolicy(policy) {
 function renderTerms(policy) {
   const terms = policy.terms;
   const copy = webCopy[policy.locale];
-  const { quoted, description } = copy.termsAcceptance;
-  if (!terms.body.includes(quoted)) throw new Error(`Review the Terms acceptance wording: ${policy.locale}`);
-  const lines = terms.body.replace(quoted, description)
-    .replace(policy.zipBackup.restoreBehavior, restoreParagraphs(policy.locale, policy.zipBackup).join('\n\n'))
-    .replace(reviewedDisclosure(policy).gpsChoice, `${copy.address}\n\n${copy.location}`)
-    .replaceAll('{effectiveDate}', terms.effectiveDate).split('\n');
-  const title = lines.shift();
-  const sections = [];
-  let current = { heading: null, lines: [] };
-  for (const line of lines) {
-    if (/^\d+\. /u.test(line)) {
-      sections.push(current);
-      current = { heading: line, lines: [] };
-    } else current.lines.push(line);
+  const [title, ...lines] = terms.body.replace('{documentMetadata}', '').split('\n');
+  const sections = documentSections(lines);
+  if (sections.length !== 12) {
+    throw new Error(`Expected all 11 clauses: ${policy.locale}`);
   }
-  sections.push(current);
-  if (sections.filter((s) => s.heading).length !== 11) {
-    throw new Error('Terms source must retain all 11 sections.');
-  }
-  const status = [copy.termsReview];
-  if (copy.play21TermsNotice) status.push(copy.play21TermsNotice);
-  const html = renderBuild17Access(policy.locale, copy.termsStatus) + `<section class="glass policy-summary" data-review-version="${webDisclosures.reviewDate}">${renderLines(status)}</section>` +
-    sections.map((section) => `<section class="glass">${section.heading ? `<h2>${escapeHtml(section.heading)}</h2>` : ''}${renderLines(section.lines)}</section>`).join('');
+  const version = escapeHtml(terms.version);
+  const versionLine = renderInline(terms.versionLine).replace(version, `<bdi dir="ltr" style="white-space:nowrap">${version}</bdi>`);
+  const date = terms.effectiveDate && escapeHtml(terms.effectiveDate);
+  const dateLine = renderInline(terms.effectiveDateLine);
+  const visibleDate = date ? dateLine.replace(date, `<bdi dir="ltr" style="white-space:nowrap">${date}</bdi>`) : dateLine;
+  const status = renderLines([date ? null : copy.termsStatus]) +
+    `<p>${versionLine}</p><p>${visibleDate}</p>` + renderLines([copy.play21TermsNotice]);
+  const dateAttribute = date ? ` data-terms-effective-date="${date}"` : '';
+  const html = renderBuild17Access(policy.locale) +
+    `<section class="glass policy-summary" data-terms-version="${version}"${dateAttribute}>${status}</section>` +
+    renderApprovedSections(sections);
   return { title, html };
 }
 
@@ -232,7 +159,7 @@ function renderDeletion(policy) {
     .filter((line) => !line.includes('{effectiveDate}')).join('\n');
   const lines = body.split('\n');
   const title = lines.shift();
-  const revisionLine = policy.body.split('\n').find((line) => line.includes(policy.revisionDate));
+  const revisionLine = policy.deletion.revisionLine;
   if (!revisionLine) throw new Error('Missing localized revision date');
   lines.unshift(zipBackupScope(policy), revisionLine);
   const sections = [];
@@ -256,7 +183,7 @@ function renderDeletion(policy) {
   }
   if (sections.filter((s) => s.heading).length < 6) throw new Error('Deletion source is incomplete.');
   const html = renderBuild17Access(policy.locale) + sections.map((section) => `<section class="glass">${section.heading ? `<h2>${escapeHtml(section.heading)}</h2>` : ''}${renderLines(section.lines)}</section>`).join('') +
-    `<section class="glass" data-review-version="${escapeHtml(policy.noticeVersion)}">${renderLines(policy.deletion.notice.split('\n'))}</section>` +
+    `<section class="glass" data-review-version="${escapeHtml(policy.deletion.noticeVersion)}">${renderLines(policy.deletion.notice.split('\n'))}</section>` +
     renderWebDisclosure(policy, ['deletion']);
   return { title, html };
 }
@@ -265,7 +192,7 @@ function renderSupportProcessing(policy) {
   const block = policy.processingNotice.split(/\n\n(?=\d+\. )/u).find((part) => part.startsWith('14. '));
   if (!block) throw new Error('Missing received-email notice');
   const [heading, ...lines] = block.split('\n');
-  return `<section class="glass" data-support-processing="${escapeHtml(policy.noticeVersion)}"><h2>${escapeHtml(heading)}</h2>${renderLines(lines)}</section>` +
+  return `<section class="glass" data-support-processing="${escapeHtml(policy.supportNoticeVersion)}"><h2>${escapeHtml(heading)}</h2>${renderLines(lines)}</section>` +
     renderWebDisclosure(policy, ['deletion']);
 }
 

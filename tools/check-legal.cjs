@@ -3,13 +3,16 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const arbDir = path.resolve(process.argv[2] || path.join(root, '../workshield/lib/l10n'));
 const policies = require('./privacy-content.json');
+const expectedDate = process.argv[3] ?? null;
 const { renderTerms, renderDeletion, renderSupportProcessing } = require('./privacy-page.cjs');
 let checked = 0;
 for (const [code, policy] of Object.entries(policies)) {
   const app = JSON.parse(fs.readFileSync(path.join(arbDir, `app_${code}.arb`), 'utf8'));
   if (policy.noticeVersion !== app.privacyPolicyNoticeVersion || policy.processingNotice !== app.privacyPolicyProcessingNotice ||
-      policy.terms.body !== app.termsOfUseBody || policy.terms.effectiveDate !== app.policyEffectiveDate ||
-      policy.terms.reviewNotice !== app.termsOfUseReviewNotice || policy.effectiveDate !== '2026-08-23') {
+      policy.terms.body !== app.termsOfUseBody || policy.terms.effectiveDate !== expectedDate ||
+      policy.terms.versionLine !== app.termsConsentVersion.replace('{version}', policy.terms.version) ||
+      policy.terms.effectiveDateLine !== app.termsConsentEffectiveDate.replace('{effectiveDate}', expectedDate ?? app.policyEffectiveDate) ||
+      policy.effectiveDate !== '2026-08-23') {
     throw new Error(`App/web legal body, date or review version drift: ${code}`);
   }
   if (policy.deletion.body !== app.dataDeleteGuideBody || policy.deletion.notice !== app.dataDeletePrivacyNotice || policy.deletion.effectiveDate !== app.policyEffectiveDate) throw new Error(`App/web deletion mismatch: ${code}`);
@@ -25,7 +28,7 @@ for (const [code, policy] of Object.entries(policies)) {
     const nav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/u)?.[0];
     if (!nav?.includes('href="../privacy/"') || /href="\.\/" aria-current="page"/u.test(nav)) throw new Error(`Wrong top privacy route: ${code}`);
   }
-  if (!terms.includes(renderTerms(policy).html) || terms.includes('{effectiveDate}') ||
+  if (!terms.includes(renderTerms(policy).html) || /\{(?:effectiveDate|documentMetadata)\}/u.test(terms) ||
       !terms.includes(`lang="${code}" dir="${code === 'ar' ? 'rtl' : 'ltr'}"`)) {
     throw new Error(`Incomplete terms draft: ${code}`);
   }
@@ -33,7 +36,7 @@ for (const [code, policy] of Object.entries(policies)) {
     if (!terms.includes(`href="../../${other}/terms/"`)) throw new Error(`Terms language route missing: ${code} -> ${other}`);
   }
   const privacy = fs.readFileSync(path.join(root, code, 'privacy/index.html'), 'utf8');
-  for (const marker of ['GitHub Pages', 'taipopo-site-theme', 'Gmail', policy.zipBackup.privacy, `data-notice-version="${policy.noticeVersion}"`]) {
+  for (const marker of ['GitHub Pages', 'taipopo-site-theme', 'Gmail', `data-notice-version="${policy.noticeVersion}"`]) {
     if (!privacy.includes(marker)) throw new Error(`Missing shared disclosure ${marker}: ${code}`);
   }
   for (const relative of ['index.html', 'support/index.html', 'privacy/index.html', 'terms/index.html', 'deletion/index.html']) {

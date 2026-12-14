@@ -8,8 +8,6 @@ const arbDir = path.resolve(
 const policies = require('./privacy-content.json');
 const { renderInline, renderPolicy } = require('./privacy-page.cjs');
 const webDisclosures = require('./website-disclosures.json');
-const { backupParagraphs } = require('./backup-copy.cjs');
-const firebase = require('./firebase-web-text.json');
 const copy = require('./web-copy.json');
 const codes = [
   'ar',
@@ -43,6 +41,7 @@ for (const code of codes) {
     source.effectiveDate !== arb.privacyPolicyEffectiveDate ||
     source.body !== arb.privacyPolicyBody ||
     source.processingNotice !== arb.privacyPolicyProcessingNotice ||
+    source.additionalNotice !== arb.privacyPolicyAdditionalNotice ||
     source.noticeVersion !== arb.privacyPolicyNoticeVersion
   ) {
     throw new Error(`Website privacy source differs from app ARB: ${code}`);
@@ -82,10 +81,7 @@ for (const code of codes) {
     'ZIP/PDF',
     'taipopo.app@gmail.com',
     '<div class="policy-content">',
-    ...[copy[code].address, copy[code].cameraAddress, copy[code].location,
-      ...Object.values(firebase[code]),
-      ...backupParagraphs(code, source.zipBackup),
-      webDisclosures.locales[code].crashDeletion].map(renderInline),
+    ...[copy[code].release, ...webDisclosures.locales[code].crashDeletion.split('\n')].map(line => renderInline(line)),
   ]) {
     if (!html.includes(required)) {
       throw new Error(`Missing ${JSON.stringify(required)} in ${code} privacy page.`);
@@ -94,7 +90,7 @@ for (const code of codes) {
   if (html.includes('{effectiveDate}')) {
     throw new Error(`Unresolved effective-date placeholder: ${code}`);
   }
-  if ((html.match(/<h2>/g) ?? []).length < 8) {
+  if ((html.match(/<h2>\d+\.\s/gu) ?? []).length !== 17) {
     throw new Error(`Privacy policy sections are incomplete: ${code}`);
   }
   for (const target of codes) {
