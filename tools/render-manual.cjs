@@ -5,6 +5,7 @@ const crypto = require('node:crypto');
 const { applyManualCopy } = require('./manual-copy.cjs');
 const policies = require('./privacy-content.json');
 const webText = require('./manual-web-text.json');
+const play23 = require('./play23-copy.json');
 const { restoreParagraphs } = require('./backup-copy.cjs');
 const digest = value => crypto.createHash('sha256').update(value).digest('hex');
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -17,6 +18,8 @@ for (const { code } of languages) {
   applyManualCopy(code, locales[code].chapters);
   if (!webText[code]?.dataError) throw Error(`Missing manual data error copy: ${code}`);
   ui[code].dataError = webText[code].dataError;
+  const account = play23[code].account;
+  if (!ui[code].intro.startsWith(account)) ui[code].intro = `${account} ${ui[code].intro}`;
   ui[code].safety = restoreParagraphs(code, policies[code].zipBackup).join('\n\n');
 }
 const previewFile = path.join(root, 'guide/previews.json');
@@ -45,7 +48,7 @@ const originals = languages.map(({ code, name }) => {
     }).join('');
     return `<section data-chapter-id="${esc(chapter.id)}"><h2>${index + 1}. ${esc(chapter.title)}</h2>${original}<div class="manual-feature-list">${features}</div></section>`;
   }).join('');
-  return `<details class="manual-nojs-locale" lang="${code}" dir="${code === 'ar' ? 'rtl' : 'ltr'}"><summary>${esc(name)}</summary>${sections}</details>`;
+  return `<details class="manual-nojs-locale" lang="${code}" dir="${code === 'ar' ? 'rtl' : 'ltr'}"><summary>${esc(name)}</summary><p class="manual-nojs-intro">${esc(ui[code].intro)}</p>${sections}</details>`;
 }).join('');
 let html = fs.readFileSync(path.join(root, 'tools/manual-template.html'), 'utf8')
   .replaceAll('__MANUAL_VERSION__', version)
