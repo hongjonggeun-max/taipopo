@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const data = require('./privacy-content.json');
 const review = require('./website-disclosures.json');
@@ -8,7 +9,20 @@ const { escapeHtml, renderInline, renderPolicy, renderDeletion, renderSupportPro
 const { backupParagraphs, restoreParagraphs } = require('./backup-copy.cjs');
 const firebase = require('./firebase-web-text.json');
 const copy = require('./web-copy.json');
+const play23 = require('./play23-copy.json');
+const { renderPlay23Policy } = require('./apply-play23-privacy.cjs');
+const { publishedPage, renderPlay24Privacy } = require('./play24-legal-pages.cjs');
+const approvedPlay22 = '8c3468fe213e65bff14603c2a64fcc3b9fb696dc';
 assert.deepEqual(Object.keys(review.locales).sort(), Object.keys(data).sort());
+assert.deepEqual(Object.keys(play23).sort(), Object.keys(data).sort());
+
+function checkCurrentPrivacy(route, locale) {
+  const html = fs.readFileSync(path.join(root, route), 'utf8').replace(/\r\n/gu, '\n');
+  const approved = execFileSync('git', ['show', `${approvedPlay22}:${route}`], { cwd: root, encoding: 'utf8' });
+  const play23Policy = renderPlay23Policy(approved, play23[locale], route);
+  assert.ok(publishedPage(route) === play23Policy, `Published Play 23 privacy baseline differs: ${route}`);
+  assert.ok(html === renderPlay24Privacy(play23Policy, locale), `Play 24 privacy candidate differs: ${route}`);
+}
 
 function checkHomeRestore(html, code, route, zip) {
   const backup = [...html.matchAll(/<p data-current-backup="([a-z]+)">([\s\S]*?)<\/p>/gu)];
@@ -44,12 +58,13 @@ for (const [code, policy] of Object.entries(data)) {
   const resetRoute = policy.deletion.body.split('\n').find((line) => line.split(' > ').length === 3);
   assert.ok(resetRoute, code);
   assert.ok(!policy.deletion.body.split('\n').some((line) => line.split(' > ').length > 3), code);
-  const privacy = fs.readFileSync(path.join(root, code, 'privacy/index.html'), 'utf8');
-  assert.ok(privacy.includes(renderPolicy(policy).html), `Reviewed policy missing: ${code}`);
+  checkCurrentPrivacy(`${code}/privacy/index.html`, code);
+  const archivedPrivacy = fs.readFileSync(path.join(root, code, 'documents/build-18-21/privacy/index.html'), 'utf8');
+  assert.ok(archivedPrivacy.includes(renderPolicy(policy).html), `Reviewed Play 18–21 policy missing: ${code}`);
   for (const value of [text.scope, text.qrLegacy, text.qrCandidate, text.deletion, copy[code].release,
     copy[code].address, copy[code].cameraAddress, copy[code].location, ...Object.values(firebase[code]),
     ...backupParagraphs(code, policy.zipBackup), ...text.crashDeletion.split('\n\n')]) {
-    assert.ok(privacy.includes(renderInline(value)), `Published fact missing: ${code}/${value}`);
+    assert.ok(archivedPrivacy.includes(renderInline(value)), `Published Play 18–21 fact missing: ${code}/${value}`);
   }
   const support = fs.readFileSync(path.join(root, code, 'support/index.html'), 'utf8');
   assert.ok(support.includes(renderSupportProcessing(policy)), `Mail/deletion notice missing: ${code}`);
@@ -71,9 +86,10 @@ for (const [code, policy] of Object.entries(data)) {
     }
     if (route === 'terms/') {
       assert.ok(html.includes('content="noindex,follow"'));
-      assert.ok(html.includes(renderInline(copy[code].address)) && html.includes(renderInline(copy[code].location)),
+      const reviewedTerms = publishedPage(`${code}/terms/index.html`);
+      assert.ok(reviewedTerms.includes(renderInline(copy[code].address)) && reviewedTerms.includes(renderInline(copy[code].location)),
         `Missing current address instructions: ${code}/${route}`);
-      assert.ok(!html.includes(renderInline(text.gpsChoice)), `Superseded address wording: ${code}/${route}`);
+      assert.ok(!reviewedTerms.includes(renderInline(text.gpsChoice)), `Superseded address wording: ${code}/${route}`);
     }
     else {
       assert.equal((html.match(/hreflang=/gu) || []).length, 17, `${code}/${route}: alternates`);
@@ -82,6 +98,7 @@ for (const [code, policy] of Object.entries(data)) {
     count++;
   }
 }
+checkCurrentPrivacy('privacy/index.html', 'ko');
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 checkHomeRestore(home, 'ko', '/', data.ko.zipBackup);
 assert.ok(home.includes('<title>TAIPOPO(타이포포)'));
@@ -98,4 +115,4 @@ for (const url of urls) {
   assert.ok(html.includes(`rel="canonical" href="${url}"`), `Noncanonical sitemap URL: ${url}`);
 }
 assert.ok(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8').includes('Sitemap: https://taipopo.app/sitemap.xml'));
-console.log(`PASS: ${count} locale pages, matching build-specific restore copy in both locations on 17 home routes, version-qualified processing, deletion/mail notices, canonical/hreflang, Korean brand schema and 65 sitemap URLs.`);
+console.log(`PASS: ${count} locale pages, 17 current and 16 archived privacy policies, matching build-specific restore copy in both locations on 17 home routes, version-qualified processing, deletion/mail notices, canonical/hreflang, Korean brand schema and 65 sitemap URLs.`);

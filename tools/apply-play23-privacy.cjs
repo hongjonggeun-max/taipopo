@@ -14,8 +14,12 @@ function replaceOnce(html, pattern, transform, file) {
   return html.replace(pattern, transform);
 }
 
-function renderPolicy(html, copy, file) {
-  // Keep the published shell, dates, older version links, and all unrelated paragraphs.
+function renderPlay23Policy(html, copy, file) {
+  // Update the reviewed revision date in the summary only. Keep the effective date.
+  html = replaceOnce(html,
+    /(<section class="glass policy-summary" data-notice-version="2026-12-11"><p>[^<]+<\/p><p>[^<]*?)2026-12-(?:11|15)(<\/p>)/gu,
+    (_, label, close) => `${label}2026-12-15${close}`,
+    file);
   html = replaceOnce(html,
     /<section class="glass" data-app-build="(?:22|22 23)"><h2><bdi>[^<]+<\/bdi><\/h2>(<p>[^<]+<\/p>)<p>[^<]+<\/p>/gu,
     (_, age) => `<section class="glass" data-app-build="22 23"><h2><bdi>TAIPOPO 1.0.0 (${escapeHtml(copy.builds)})</bdi></h2>${age}${paragraph(copy.diagnostics)}`,
@@ -32,12 +36,16 @@ function renderPolicy(html, copy, file) {
     file);
 }
 
-const sources = Object.entries(translations).map(([code, copy]) => [`${code}/privacy/index.html`, copy]);
-sources.push(['privacy/index.html', translations.ko]);
-const pages = sources.map(([file, copy]) => {
-  const target = path.join(root, file);
-  const html = fs.readFileSync(target, 'utf8');
-  return [target, renderPolicy(html, copy, file)];
-});
-for (const [target, html] of pages) fs.writeFileSync(target, html);
-console.log(`Updated ${pages.length} current privacy pages.`);
+if (require.main === module) {
+  const sources = Object.entries(translations).map(([code, copy]) => [`${code}/privacy/index.html`, copy]);
+  sources.push(['privacy/index.html', translations.ko]);
+  const pages = sources.map(([file, copy]) => {
+    const target = path.join(root, file);
+    const html = fs.readFileSync(target, 'utf8');
+    return [target, renderPlay23Policy(html, copy, file)];
+  });
+  for (const [target, html] of pages) fs.writeFileSync(target, html);
+  console.log(`Updated ${pages.length} current privacy pages.`);
+}
+
+module.exports = { renderPlay23Policy };

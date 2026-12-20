@@ -59,15 +59,17 @@ The 2026-11-07 local review uses the actual app working tree as its source. The 
 Import only public legal text, using the current app checkout explicitly:
 
 ```powershell
-node tools/sync-privacy.cjs C:/TAIPOPO/development/app-current/lib/l10n
-node tools/build-legal.cjs
-node tools/build-seo.cjs
-node tools/check-privacy.cjs C:/TAIPOPO/development/app-current/lib/l10n
-node tools/check-legal.cjs C:/TAIPOPO/development/app-current/lib/l10n
+node tools/play24-legal-pages.cjs
+node tools/check-legal.cjs C:/TAIPOPO/validation/20261207-c-avd-cleanup-note9-zip/settlement-fix-source/lib/l10n
 node tools/check-publication.cjs
+node tools/check-play24-legal.cjs C:/TAIPOPO/validation/20261220-candidate24-gate-repair/work/source
 ```
 
-If regenerating the general English/localized site, run `build-legal.cjs` followed by `build-seo.cjs` so common legal notices, footer links and crawl metadata remain authoritative. Use the current public Korean policy URL for site navigation and keep the former policy URL available for earlier versions. Imported app bodies and dates remain unchanged; `tools/website-disclosures.json` supplies separately reviewed website-only corrections for authentication scope, version-qualified QR processing, Geocoder and deletion. Do not copy private app source or operator-decision drafts here. Actual recipient entities/countries, transfer grounds, received-mail retention and the terms effective date remain unconfirmed; do not turn them into definite promises. The site has no analytics, remote fonts, login or server form; browser storage contains only the theme choice.
+`check-legal.cjs` checks the terms previously published from the 2026-12-08 website review against that review's ARBs. It also checks the current deletion, support and home routes. The published baseline is preserved in commit `1e2cb9ecd488197ecf12ee398debed0bf4c5a26a`. `check-publication.cjs` checks the Play 22 and 23 privacy baseline, the Play 24 privacy candidate and the Play 18–21 archive.
+
+`check-play24-legal.cjs` compares the official Play 24 app documents with the approved fingerprints and checks all current terms and privacy routes. Add `--public` to check the live bytes against those same requirements. `node tools/play24-legal-pages.cjs` regenerates only those 34 pages from the approved terms, the previously published site pages and the Play 24 website copy. The terms effective date is separate from the privacy effective date and the website privacy revision date.
+
+To reconstruct the earlier legal review pages, use `sync-privacy.cjs`, `build-legal.cjs` and `build-seo.cjs` in a separate historical worktree with the original approved ARBs. Keep the current public Korean policy URL for site navigation and the earlier URLs for archived versions. `tools/website-disclosures.json` supplies reviewed website copy for the historical authentication scope, QR processing, Geocoder and deletion. The site has no analytics, remote fonts, login or server form. Browser storage contains only the theme choice.
 
 The 2026-11-11 web review distinguishes versions that used ML Kit from those using on-device ZXing. The policy body describes the camera address-display condition and the potential automatic resumption of an eligible interrupted Drive upload. The deletion guide names the current Data Management route. The policy effective date and the separately versioned website and email notice are preserved.
 

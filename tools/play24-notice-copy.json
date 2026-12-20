@@ -1,0 +1,114 @@
+{
+  "ar": {
+    "diagnosticsDisabled": "تشخيص الأخطاء في Firebase Crashlytics معطّل في إصدارات TAIPOPO رقم 22 و23 و24.",
+    "diagnosticsConsent": "لا ترسل هذه الإصدارات تقارير أخطاء جديدة حتى إذا وافقت سابقًا. تبقى سجلات الموافقة الحالية محفوظة.",
+    "legacyDiagnostics": "إرشادات للإصدارات السابقة التي كانت تدعم تشخيص الأخطاء",
+    "legacyRelease": "إرشادات لمستخدمي الإصدارات السابقة",
+    "queueStatus": "لم يتأكد ما إذا كان بإمكان Play 24 استئناف إرسال بيانات تشخيص ML Kit المتبقية في قائمة الانتظار."
+  },
+  "de": {
+    "diagnosticsDisabled": "Die Fehlerdiagnose von Firebase Crashlytics ist in den TAIPOPO-Builds 22, 23 und 24 deaktiviert.",
+    "diagnosticsConsent": "Diese Builds senden auch bei früherer Einwilligung keine neuen Fehlerberichte. Bestehende Einwilligungsnachweise bleiben gespeichert.",
+    "legacyDiagnostics": "Hinweise für frühere Versionen mit Fehlerdiagnose",
+    "legacyRelease": "Hinweise für Nutzerinnen und Nutzer früherer Versionen",
+    "queueStatus": "Ob Play 24 die Übertragung noch ausstehender ML-Kit-Diagnosedaten wieder aufnehmen kann, wurde nicht bestätigt."
+  },
+  "en": {
+    "diagnosticsDisabled": "Firebase Crashlytics error diagnostics are disabled in TAIPOPO builds 22, 23, and 24.",
+    "diagnosticsConsent": "These builds do not send new error reports even if you previously consented. Existing consent records are retained.",
+    "legacyDiagnostics": "Information for earlier versions that supported error diagnostics",
+    "legacyRelease": "Information for users of earlier versions",
+    "queueStatus": "Whether Play 24 can resume sending ML Kit diagnostics left in the queue is unconfirmed."
+  },
+  "es": {
+    "diagnosticsDisabled": "El diagnóstico de errores de Firebase Crashlytics está desactivado en las compilaciones 22, 23 y 24 de TAIPOPO.",
+    "diagnosticsConsent": "Estas compilaciones no envían nuevos informes de errores aunque hayas dado tu consentimiento antes. Se conservan los registros de consentimiento existentes.",
+    "legacyDiagnostics": "Información aplicable a versiones anteriores con diagnóstico de errores",
+    "legacyRelease": "Información para usuarios de versiones anteriores",
+    "queueStatus": "No se ha confirmado si Play 24 puede reanudar el envío de los datos de diagnóstico de ML Kit que queden en la cola."
+  },
+  "fr": {
+    "diagnosticsDisabled": "Le diagnostic d’erreurs Firebase Crashlytics est désactivé dans les builds 22, 23 et 24 de TAIPOPO.",
+    "diagnosticsConsent": "Ces builds n’envoient aucun nouveau rapport d’erreur, même si vous aviez donné votre consentement. Les traces de consentement existantes sont conservées.",
+    "legacyDiagnostics": "Informations applicables aux versions antérieures qui proposaient le diagnostic d’erreurs",
+    "legacyRelease": "Informations pour les utilisateurs de versions antérieures",
+    "queueStatus": "La possibilité que Play 24 reprenne l’envoi des données de diagnostic ML Kit encore en file d’attente reste à confirmer."
+  },
+  "hi": {
+    "diagnosticsDisabled": "TAIPOPO के बिल्ड 22, 23 और 24 में Firebase Crashlytics की गड़बड़ी की जाँच बंद है।",
+    "diagnosticsConsent": "पहले सहमति दी हो, तब भी इन बिल्ड से नई गड़बड़ी रिपोर्ट नहीं भेजी जाती हैं। सहमति के मौजूदा रिकॉर्ड सुरक्षित रहते हैं।",
+    "legacyDiagnostics": "गड़बड़ी की जाँच की सुविधा देने वाले पुराने वर्शन के लिए सूचना",
+    "legacyRelease": "पुराने वर्शन के उपयोगकर्ताओं के लिए सूचना",
+    "queueStatus": "इस बात की पुष्टि नहीं हुई है कि Play 24 कतार में बचे ML Kit के जाँच डेटा को फिर से भेज सकता है या नहीं।"
+  },
+  "id": {
+    "diagnosticsDisabled": "Diagnostik error Firebase Crashlytics dinonaktifkan pada build TAIPOPO 22, 23, dan 24.",
+    "diagnosticsConsent": "Build ini tidak mengirim laporan error baru meskipun Anda pernah memberi persetujuan. Catatan persetujuan yang sudah ada tetap disimpan.",
+    "legacyDiagnostics": "Informasi yang berlaku bagi versi sebelumnya yang mendukung diagnostik error",
+    "legacyRelease": "Informasi untuk pengguna versi sebelumnya",
+    "queueStatus": "Belum dipastikan apakah Play 24 dapat melanjutkan pengiriman data diagnostik ML Kit yang masih ada dalam antrean."
+  },
+  "it": {
+    "diagnosticsDisabled": "La diagnostica degli errori di Firebase Crashlytics è disattivata nelle build 22, 23 e 24 di TAIPOPO.",
+    "diagnosticsConsent": "Queste build non inviano nuovi rapporti di errore, anche se in precedenza hai dato il consenso. Le registrazioni del consenso esistenti vengono conservate.",
+    "legacyDiagnostics": "Informazioni applicabili alle versioni precedenti che supportavano la diagnostica degli errori",
+    "legacyRelease": "Informazioni per chi usa versioni precedenti",
+    "queueStatus": "Non è stato confermato se Play 24 possa riprendere l’invio dei dati diagnostici di ML Kit ancora in coda."
+  },
+  "ja": {
+    "diagnosticsDisabled": "TAIPOPOのビルド22・23・24では、Firebase Crashlyticsのエラー診断は無効です。",
+    "diagnosticsConsent": "以前に同意していても、これらのビルドは新たなエラーレポートを送信しません。既存の同意記録は保持されます。",
+    "legacyDiagnostics": "エラー診断に対応していた旧バージョンに適用される案内",
+    "legacyRelease": "旧バージョンをご利用の方への案内",
+    "queueStatus": "Play 24でキューに残ったML Kitの診断データの送信が再開されるかは確認できていません。"
+  },
+  "ko": {
+    "diagnosticsDisabled": "TAIPOPO 빌드 22·23·24에서는 Firebase Crashlytics 오류 진단이 비활성화되어 있습니다.",
+    "diagnosticsConsent": "이전 동의가 있어도 이 빌드는 새 오류 보고서를 전송하지 않으며, 기존 동의 기록은 유지됩니다.",
+    "legacyDiagnostics": "이전 오류 진단 지원 버전에 적용되는 안내",
+    "legacyRelease": "이전 버전 이용자를 위한 안내",
+    "queueStatus": "Play 24에서 대기열에 남은 ML Kit 진단정보의 전송을 재개할 수 있는지는 확인되지 않았습니다."
+  },
+  "pt": {
+    "diagnosticsDisabled": "O diagnóstico de erros do Firebase Crashlytics está desativado nas compilações 22, 23 e 24 do TAIPOPO.",
+    "diagnosticsConsent": "Essas compilações não enviam novos relatórios de erros, mesmo que você tenha dado consentimento antes. Os registros de consentimento existentes são mantidos.",
+    "legacyDiagnostics": "Informações aplicáveis às versões anteriores que ofereciam diagnóstico de erros",
+    "legacyRelease": "Informações para quem usa versões anteriores",
+    "queueStatus": "Ainda não foi confirmado se o Play 24 pode retomar o envio dos dados de diagnóstico do ML Kit que restaram na fila."
+  },
+  "ru": {
+    "diagnosticsDisabled": "Диагностика ошибок Firebase Crashlytics отключена в сборках TAIPOPO 22, 23 и 24.",
+    "diagnosticsConsent": "Эти сборки не отправляют новые отчёты об ошибках даже при ранее данном согласии. Существующие записи о согласии сохраняются.",
+    "legacyDiagnostics": "Информация для прежних версий с поддержкой диагностики ошибок",
+    "legacyRelease": "Информация для пользователей предыдущих версий",
+    "queueStatus": "Возможность возобновления в Play 24 отправки оставшихся в очереди диагностических данных ML Kit пока не подтверждена."
+  },
+  "th": {
+    "diagnosticsDisabled": "การวินิจฉัยข้อผิดพลาดของ Firebase Crashlytics ปิดใช้งานใน TAIPOPO บิลด์ 22, 23 และ 24",
+    "diagnosticsConsent": "บิลด์เหล่านี้จะไม่ส่งรายงานข้อผิดพลาดใหม่แม้คุณจะเคยให้ความยินยอม และจะเก็บบันทึกความยินยอมเดิมไว้",
+    "legacyDiagnostics": "คำชี้แจงสำหรับเวอร์ชันก่อนหน้าที่รองรับการวินิจฉัยข้อผิดพลาด",
+    "legacyRelease": "คำแนะนำสำหรับผู้ใช้เวอร์ชันก่อนหน้า",
+    "queueStatus": "ยังไม่ได้ยืนยันว่า Play 24 สามารถส่งข้อมูลวินิจฉัยของ ML Kit ที่ค้างอยู่ในคิวต่อได้หรือไม่"
+  },
+  "tr": {
+    "diagnosticsDisabled": "TAIPOPO'nun 22, 23 ve 24 numaralı derlemelerinde Firebase Crashlytics hata tanılama devre dışıdır.",
+    "diagnosticsConsent": "Daha önce onay vermiş olsanız bile bu derlemeler yeni hata raporları göndermez. Mevcut onay kayıtlarınız korunur.",
+    "legacyDiagnostics": "Hata tanılamayı destekleyen önceki sürümler için geçerli bilgiler",
+    "legacyRelease": "Önceki sürümleri kullananlar için bilgiler",
+    "queueStatus": "Play 24'ün kuyrukta kalan ML Kit tanılama verilerinin gönderimini yeniden başlatıp başlatamayacağı doğrulanmamıştır."
+  },
+  "vi": {
+    "diagnosticsDisabled": "Tính năng chẩn đoán lỗi Firebase Crashlytics bị tắt trong các bản dựng 22, 23 và 24 của TAIPOPO.",
+    "diagnosticsConsent": "Các bản dựng này không gửi báo cáo lỗi mới dù bạn đã từng đồng ý. Hồ sơ đồng ý hiện có được giữ nguyên.",
+    "legacyDiagnostics": "Thông tin áp dụng cho các phiên bản trước đây có hỗ trợ chẩn đoán lỗi",
+    "legacyRelease": "Thông tin dành cho người dùng các phiên bản trước",
+    "queueStatus": "Chưa xác nhận được Play 24 có thể tiếp tục gửi dữ liệu chẩn đoán ML Kit còn lại trong hàng đợi hay không."
+  },
+  "zh": {
+    "diagnosticsDisabled": "TAIPOPO 构建版本 22、23 和 24 中的 Firebase Crashlytics 错误诊断已停用。",
+    "diagnosticsConsent": "即使您此前已同意，这些构建版本也不会发送新的错误报告。现有同意记录会保留。",
+    "legacyDiagnostics": "适用于曾支持错误诊断的旧版本的说明",
+    "legacyRelease": "旧版本用户须知",
+    "queueStatus": "尚未确认 Play 24 能否恢复发送队列中遗留的 ML Kit 诊断数据。"
+  }
+}
