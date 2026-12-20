@@ -3,6 +3,7 @@ const officialKoreanPolicyUrl =
 const webDisclosures = require('./website-disclosures.json');
 const { backupParagraphs, restoreParagraphs } = require('./backup-copy.cjs');
 const firebase = require('./firebase-web-text.json');
+const deletionWebCopy = require('./deletion-web-copy.json');
 const webCopy = require('./web-copy.json');
 const { renderBuild17Access } = require('./build17-access.cjs');
 
@@ -226,6 +227,8 @@ function renderTerms(policy) {
 
 function renderDeletion(policy) {
   const review = reviewedDisclosure(policy);
+  const copy = deletionWebCopy.locales[policy.locale];
+  if (!copy) throw new Error(`Missing website deletion copy: ${policy.locale}`);
   // Publish the review date without inventing a new legal effective date.
   const body = policy.deletion.body
     .replace(policy.zipBackup.restoreBehavior, restoreParagraphs(policy.locale, policy.zipBackup).join('\n\n')).split('\n')
@@ -234,7 +237,7 @@ function renderDeletion(policy) {
   const title = lines.shift();
   const revisionLine = policy.body.split('\n').find((line) => line.includes(policy.revisionDate));
   if (!revisionLine) throw new Error('Missing localized revision date');
-  lines.unshift(zipBackupScope(policy), revisionLine);
+  lines.unshift(revisionLine.replace(policy.revisionDate, deletionWebCopy.reviewDate));
   const sections = [];
   let current = { heading: null, lines: [] };
   for (const line of lines) {
@@ -244,27 +247,49 @@ function renderDeletion(policy) {
     } else current.lines.push(line);
   }
   sections.push(current);
+  const localRecords = sections.find(section => section.heading?.startsWith('3. '));
+  const externalCopies = sections.find(section => section.heading?.startsWith('6. '));
+  const contact = sections.find(section => section.heading?.startsWith('9. '));
+  if (!localRecords?.lines.some(Boolean) || !externalCopies?.lines.some(Boolean) ||
+      !contact?.lines.some(line => line.includes('taipopo.app@gmail.com'))) {
+    throw new Error(`Missing deletion sections: ${policy.locale}`);
+  }
+  localRecords.lines[localRecords.lines.findIndex(Boolean)] = copy.localRecords;
+  externalCopies.lines[externalCopies.lines.findIndex(Boolean)] = copy.externalCopies;
+  const [, , retention, request] = receivedEmailLines(policy).filter(Boolean);
+  if (!retention || !request?.includes('taipopo.app@gmail.com')) {
+    throw new Error(`Missing inquiry retention or deletion request: ${policy.locale}`);
+  }
+  contact.lines = contact.lines.filter(line => !line.includes('taipopo.app@gmail.com'));
+  contact.lines.push(retention, request);
   for (const [number, paragraphs] of [[5, backupParagraphs(policy.locale, policy.zipBackup)], [7, [review.crashDeletion]]]) {
     const section = sections.find((entry) => entry.heading?.startsWith(`${number}. `));
     if (!section || paragraphs.some(paragraph => !paragraph?.trim())) throw new Error(`Missing reviewed deletion details: ${policy.locale}/${number}`);
     section.lines.push('', ...paragraphs);
     if (number === 7) {
-      section.lines.push(...firebaseTiming(policy.locale),
+      const [withdrawal, ...timing] = firebaseTiming(policy.locale);
+      section.lines.unshift(copy.diagnosticVersions);
+      section.lines.push(`${copy.legacyWithdrawal} ${withdrawal}`, ...timing,
         'https://firebase.google.com/support/privacy · https://firebase.google.com/docs/projects/manage-installations');
     }
     if (number === 5) section.lines.push(webCopy[policy.locale].splitBackup);
   }
   if (sections.filter((s) => s.heading).length < 6) throw new Error('Deletion source is incomplete.');
+  const [noticeTitle, ...notice] = policy.deletion.notice.split('\n');
   const html = renderBuild17Access(policy.locale) + sections.map((section) => `<section class="glass">${section.heading ? `<h2>${escapeHtml(section.heading)}</h2>` : ''}${renderLines(section.lines)}</section>`).join('') +
-    `<section class="glass" data-review-version="${escapeHtml(policy.noticeVersion)}">${renderLines(policy.deletion.notice.split('\n'))}</section>` +
+    `<section class="glass" data-review-version="${escapeHtml(policy.noticeVersion)}">${renderLines([noticeTitle, copy.legacyWithdrawal, ...notice])}</section>` +
     renderWebDisclosure(policy, ['deletion']);
   return { title, html };
 }
 
-function renderSupportProcessing(policy) {
+function receivedEmailLines(policy) {
   const block = policy.processingNotice.split(/\n\n(?=\d+\. )/u).find((part) => part.startsWith('14. '));
   if (!block) throw new Error('Missing received-email notice');
-  const [heading, ...lines] = block.split('\n');
+  return block.split('\n');
+}
+
+function renderSupportProcessing(policy) {
+  const [heading, ...lines] = receivedEmailLines(policy);
   return `<section class="glass" data-support-processing="${escapeHtml(policy.noticeVersion)}"><h2>${escapeHtml(heading)}</h2>${renderLines(lines)}</section>` +
     renderWebDisclosure(policy, ['deletion']);
 }
