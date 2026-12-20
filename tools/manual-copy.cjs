@@ -3,6 +3,8 @@ const policies = require('./privacy-content.json');
 const overrides = require('./manual-copy-overrides.json');
 const build21 = require('./manual-build21-labels.json');
 const play23 = require('./play23-copy.json');
+const play24 = require('./play24-legal-copy.json');
+const play24Notices = require('./play24-notice-copy.json');
 const { restoreParagraphs } = require('./backup-copy.cjs');
 
 // Apply the reviewed web wording after resolving the app catalogue. Both the
@@ -13,6 +15,7 @@ function applyManualCopy(code, chapters) {
   const zip = policies[code].zipBackup;
   const labels = build21[code];
   const release = play23[code];
+  const { cameraGps } = play24.locales[code];
   const { backup, restore } = labels.buttons;
   const mediaActions = `${backup} / ${restore}`;
   const zipActions = labels.zipActions.replace(/\{(\w+)\}/gu, (_, key) => labels.buttons[key]);
@@ -20,19 +23,19 @@ function applyManualCopy(code, chapters) {
     ...overrides[code],
     'workplace-gps-address': { ...overrides[code]['workplace-gps-address'], body: current.address },
     'camera-address': { body: current.cameraAddress },
-    'settlement-claim': { body: [current.claims, labels.currentClaimLabel].filter(Boolean).join(' ') },
+    'settlement-claim': { ...overrides[code]['settlement-claim'], body: current.claims },
     'backup-device': { title: `SD · ${mediaActions}` },
     'backup-external': { title: `USB (OTG) · ${mediaActions}` },
     'backup-share': {
       title: `ZIP · ${mediaActions}`,
       body: [
-        `${release.guideBuild}\n${release.zipActions}`,
+        `${release.guideBuild.replace('23', '24')}\n${release.zipActions}`,
         zip.device, zip.share, release.splitRestore, release.zipContents, release.zipLocation,
         zipActions, current.splitBackup,
       ].join('\n\n'),
     },
     restore: { notice: restoreParagraphs(code, zip).join('\n\n') },
-    privacy: { body: [release.guideDiagnostics, `${release.legacyDiagnostics} ${current.guideWithdrawal}`].join('\n\n') },
+    privacy: { body: [play24Notices[code].diagnosticsDisabled, `${release.legacyDiagnostics} ${current.guideWithdrawal}`].join('\n\n') },
   };
   for (const [id, fields] of Object.entries(reviewed)) {
     const feature = features.get(id);
@@ -42,8 +45,8 @@ function applyManualCopy(code, chapters) {
   const camera = features.get('camera-gps-record');
   if (!camera) throw Error(`Review the manual GPS copy for ${code}`);
   const cameraParagraphs = camera.body.split('\n\n')
-    .filter(paragraph => paragraph !== release.cameraGps && paragraph !== release.photoSharing);
-  cameraParagraphs.splice(2, 0, release.cameraGps);
+    .filter(paragraph => paragraph !== release.cameraGps && paragraph !== cameraGps && paragraph !== release.photoSharing);
+  cameraParagraphs.splice(2, 0, cameraGps);
   camera.body = [...cameraParagraphs, release.photoSharing].join('\n\n');
   return chapters;
 }

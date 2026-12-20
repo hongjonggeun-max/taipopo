@@ -13,7 +13,7 @@
       "body": "有効にすると、退勤を記録する前に写真の撮影が必要になります。"
     },
     "capture-haptic": {
-      "title": "撮影時の振動",
+      "title": "キャプチャハプティック（撮影時の振動）",
       "body": "撮影の成功・失敗を振動で知らせます。"
     },
     "photo-share-setting": {
@@ -24,11 +24,20 @@
     },
     "camera-gps-record": {
       "notice": "撮影座標は Android の位置情報サービスから取得します。Google Play 開発者サービスがある端末では、GPS、Wi-Fi、携帯電話網、センサーの信号が組み合わされる場合があります。アプリが受け取った座標は、端末内の写真記録に保存します。「Google 位置情報の精度」は、アプリの GPS 記録設定とは別の端末設定です。有効にすると、Google は無線信号やセンサー情報などの位置精度データを定期的に収集・処理します。アプリで GPS 記録をオフにしても、この端末設定は変わりません。"
+    },
+    "settlement-claim": {
+      "title": "立替経費の請求"
+    },
+    "trash": {
+      "body": "ゴミ箱に移動した写真は30日間復元できます。完全に削除した写真は復元できません。"
+    },
+    "break": {
+      "body": "入力した休憩時間は滞在時間から差し引かれ、実労働時間と給与の計算に反映されます。"
     }
   },
   "vi": {
     "break": {
-      "body": "Thiết lập giờ nghỉ được áp dụng khi tính thời gian làm việc thực tế và tiền công."
+      "body": "Giờ nghỉ đã nhập được trừ khỏi thời gian có mặt tại nơi làm việc khi tính giờ làm việc thực tế và tiền công."
     },
     "wage": {
       "body": "Tiền công được tự động tính theo đơn giá giờ hoặc ngày; bạn có thể chọn kỳ trả lương theo tuần, tháng hoặc kỳ khác."
@@ -62,6 +71,12 @@
     },
     "camera-gps-record": {
       "notice": "Tọa độ chụp ảnh được lấy từ dịch vụ vị trí của Android. Trên thiết bị có Dịch vụ Google Play, các tín hiệu GPS, Wi-Fi, mạng di động và cảm biến có thể được kết hợp. Tọa độ mà ứng dụng nhận được sẽ được lưu trong bản ghi ảnh trên thiết bị của bạn. Độ chính xác của vị trí trên Google là chế độ cài đặt riêng của thiết bị, tách biệt với cài đặt ghi GPS của ứng dụng. Khi bật, Google định kỳ thu thập và xử lý dữ liệu về độ chính xác của vị trí, như thông tin tín hiệu không dây và cảm biến. Tắt ghi GPS trong ứng dụng không thay đổi chế độ cài đặt này của thiết bị."
+    },
+    "settlement-claim": {
+      "title": "Hoàn trả chi phí"
+    },
+    "trash": {
+      "body": "Ảnh đã chuyển vào thùng rác có thể được khôi phục trong 30 ngày. Ảnh đã xóa vĩnh viễn không thể khôi phục."
     }
   },
   "zh": {
@@ -85,6 +100,15 @@
     },
     "camera-gps-record": {
       "notice": "拍摄坐标来自 Android 位置信息服务。在安装了 Google Play 服务的设备上，可能会结合使用 GPS、Wi-Fi、移动网络和传感器信号。应用收到的坐标保存在设备上的照片记录中。Google 位置信息精确度是独立于应用 GPS 记录选项的设备设置。开启后，Google 会定期收集和处理无线信号、传感器信息等位置精确度数据。在应用中关闭 GPS 记录不会更改这项设备设置。"
+    },
+    "settlement-claim": {
+      "title": "费用报销"
+    },
+    "trash": {
+      "body": "移到“垃圾”的照片可在 30 天内恢复。永久删除的照片无法恢复。"
+    },
+    "break": {
+      "body": "计算实际工作时间和工资时，会从在工作地点停留的时间中扣除输入的休息时间。"
     }
   },
   "hi": {
@@ -92,7 +116,7 @@
       "body": "काम शुरू और समाप्त करने का समय दर्ज करने पर कार्य अवधि की गणना अपने आप होती है और वह भुगतान विवरण तथा रिपोर्ट में दिखाई देती है।"
     },
     "break": {
-      "body": "विराम की सेटिंग का उपयोग वास्तविक कार्य अवधि और वेतन की गणना में किया जाता है।"
+      "body": "दर्ज किया गया ब्रेक का समय कार्यस्थल पर बिताए गए कुल समय से घटाकर वास्तविक कार्य समय और वेतन की गणना की जाती है।"
     },
     "wage": {
       "body": "प्रति घंटा या दैनिक दर के आधार पर वेतन की गणना अपने आप होती है। आप साप्ताहिक, मासिक या अन्य भुगतान चक्र चुन सकते हैं।"
@@ -124,6 +148,12 @@
     "camera-gps-record": {
       "notice": "फ़ोटो के स्थान निर्देशांक Android की स्थान सेवाओं से मिलते हैं। Google Play सेवाओं वाले डिवाइस पर GPS, वाई-फ़ाई, मोबाइल नेटवर्क और सेंसर के सिग्नल एक साथ इस्तेमाल हो सकते हैं। ऐप को मिले निर्देशांक आपके डिवाइस के फ़ोटो रिकॉर्ड में सहेजे जाते हैं। Google की जगह की सटीक जानकारी की सेटिंग, ऐप की GPS रिकॉर्डिंग सेटिंग से अलग है। इसे चालू करने पर Google वायरलेस सिग्नल और सेंसर की जानकारी जैसे स्थान की सटीकता से जुड़े डेटा को समय-समय पर इकट्ठा और प्रोसेस करता है। ऐप में GPS रिकॉर्डिंग बंद करने से डिवाइस की यह सेटिंग नहीं बदलती।",
       "body": "कैमरा → कैमरा विकल्प → जीपीएस स्थान रिकार्ड\n\nनए इंस्टॉल में GPS रिकॉर्डिंग डिफ़ॉल्ट रूप से बंद रहती है। कैमरे में GPS चालू करने का विकल्प चुनने पर स्थान की अनुमति माँगी जाती है। अनुमति न देकर या नोटिस बंद करके भी GPS बंद रखते हुए फ़ोटो ले सकते हैं। इसे कैमरा विकल्पों में कभी भी बदल सकते हैं।\n\nGPS रिकॉर्डिंग चालू करने और स्थान की अनुमति देने पर, मान्य कैप्चर निर्देशांक आपके डिवाइस के फ़ोटो रिकॉर्ड में सहेजे जाते हैं। GPS बंद होने, अनुमति न देने या स्थान न मिलने पर भी आप फ़ोटो ले और सहेज सकते हैं।\n\nमौजूदा निर्देशांक, पते, फ़ोटो और मूल फ़ोटो का EXIF आपके डिवाइस पर सुरक्षित रहता है। इस संस्करण में गैलरी से साझा फ़ोटो, फ़ोटो ZIP और निपटान PDF के साथ अलग से संलग्न फ़ोटो के लिए ऐसी प्रतियाँ जिनसे छिपा हुआ EXIF हटा दिया गया है उपयोग होती हैं। हटाने की पुष्टि न हो सके तो वह फ़ोटो साझा नहीं होती। चित्र में पहले से दिख रहे निर्देशांक या पते बने रहते हैं। मूल फ़ोटो वाली बैकअप ZIP में मूल EXIF और फ़ोटो रिकॉर्ड का GPS डेटा हो सकता है। साझा करने से पहले सामग्री और प्राप्तकर्ता ऐप जाँचें।"
+    },
+    "settlement-claim": {
+      "title": "खर्च की प्रतिपूर्ति"
+    },
+    "trash": {
+      "body": "“कचरा” में भेजी गई फ़ोटो 30 दिनों तक वापस लाई जा सकती हैं। स्थायी रूप से हटाई गई फ़ोटो वापस नहीं लाई जा सकतीं।"
     }
   },
   "id": {
@@ -147,6 +177,21 @@
     },
     "camera-gps-record": {
       "notice": "Koordinat pemotretan diperoleh dari layanan lokasi Android. Pada perangkat dengan layanan Google Play, sinyal GPS, Wi-Fi, jaringan seluler, dan sensor dapat digabungkan. Koordinat yang diterima aplikasi disimpan dalam catatan foto di perangkat Anda. Akurasi Lokasi Google terpisah dari pengaturan perekaman GPS aplikasi. Jika diaktifkan, Google secara berkala mengumpulkan dan memproses data akurasi lokasi, seperti informasi sinyal nirkabel dan sensor. Menonaktifkan perekaman GPS di aplikasi tidak mengubah pengaturan perangkat tersebut."
+    },
+    "settlement-claim": {
+      "title": "Penggantian biaya"
+    },
+    "trash": {
+      "body": "Foto yang dipindahkan ke Sampah dapat dipulihkan selama 30 hari. Foto yang sudah dihapus permanen tidak dapat dipulihkan."
+    },
+    "break": {
+      "body": "Waktu istirahat yang dimasukkan dikurangi dari waktu berada di tempat kerja saat menghitung jam kerja aktual dan upah."
+    },
+    "settlement-save": {
+      "body": "Simpan di “Perhitungan upah” menyimpan perubahan dokumen. Untuk membuat PDF, ketuk Bagikan, lalu simpan atau kirim secara terpisah di aplikasi tujuan."
+    },
+    "settlement-share": {
+      "body": "Berbagi dari “Perhitungan upah” menyertakan PDF dan foto terlampir. Periksa jumlah serta isi berkas sebelum memilih aplikasi tujuan."
     }
   },
   "th": {
@@ -170,6 +215,21 @@
     },
     "camera-gps-record": {
       "notice": "พิกัดขณะถ่ายภาพมาจากบริการตำแหน่งของ Android อุปกรณ์ที่มีบริการ Google Play อาจใช้สัญญาณ GPS, Wi-Fi, เครือข่ายมือถือ และเซ็นเซอร์ร่วมกัน พิกัดที่แอปได้รับจะบันทึกไว้ในระเบียนภาพถ่ายบนอุปกรณ์ของคุณ ความแม่นยำของตำแหน่งของ Google เป็นการตั้งค่าอุปกรณ์ที่แยกจากการบันทึก GPS ของแอป เมื่อเปิดใช้งาน Google จะเก็บรวบรวมและประมวลผลข้อมูลความแม่นยำของตำแหน่งเป็นระยะ เช่น ข้อมูลสัญญาณไร้สายและเซ็นเซอร์ การปิดการบันทึก GPS ในแอปจะไม่เปลี่ยนการตั้งค่าอุปกรณ์นี้"
+    },
+    "settlement-claim": {
+      "title": "เบิกค่าใช้จ่าย"
+    },
+    "trash": {
+      "body": "รูปภาพที่ย้ายไปยังถังขยะจะกู้คืนได้เป็นเวลา 30 วัน รูปภาพที่ลบถาวรแล้วจะกู้คืนไม่ได้"
+    },
+    "break": {
+      "body": "เวลาพักที่ระบุจะถูกหักออกจากเวลาที่อยู่ ณ สถานที่ทำงานเพื่อคำนวณเวลาทำงานจริงและค่าจ้าง"
+    },
+    "settlement-save": {
+      "body": "ปุ่มบันทึกในหน้า “สรุปค่าจ้าง”ใช้บันทึกการเปลี่ยนแปลงเอกสาร หากต้องการสร้าง PDF ให้แตะแชร์ แล้วบันทึกหรือส่งแยกในแอปปลายทาง"
+    },
+    "settlement-share": {
+      "body": "การแชร์จากหน้าสรุปค่าจ้างจะรวม PDF และรูปภาพที่แนบไว้ ตรวจสอบจำนวนไฟล์และเนื้อหาก่อนเลือกแอปปลายทาง"
     }
   },
   "ru": {
@@ -202,6 +262,15 @@
     },
     "camera-gps-record": {
       "notice": "Координаты съёмки поступают от служб геолокации Android. На устройствах с сервисами Google Play могут совместно использоваться сигналы GPS, Wi-Fi, мобильных сетей и датчиков. Полученные приложением координаты сохраняются в записях фотографий на устройстве. «Точность геолокации Google» — отдельная настройка устройства, не связанная с настройкой записи GPS в приложении. Когда она включена, Google периодически собирает и обрабатывает данные о точности местоположения, в том числе сведения о беспроводных сигналах и датчиках. Отключение записи GPS в приложении не изменяет эту настройку устройства."
+    },
+    "settlement-claim": {
+      "title": "Возмещение расходов"
+    },
+    "trash": {
+      "body": "Фотографии, перемещённые в раздел «мусор», можно восстановить в течение 30 дней. Окончательно удалённые фотографии восстановить нельзя."
+    },
+    "break": {
+      "body": "Введённое время перерыва вычитается из времени присутствия на рабочем месте при расчёте фактического рабочего времени и оплаты."
     }
   },
   "tr": {
@@ -225,6 +294,21 @@
     },
     "camera-gps-record": {
       "notice": "Çekim koordinatları Android konum hizmetlerinden alınır. Google Play hizmetleri bulunan cihazlarda GPS, Wi-Fi, mobil ağ ve sensör sinyalleri birleştirilebilir. Uygulamanın aldığı koordinatlar cihazınızdaki fotoğraf kayıtlarına kaydedilir. Google Konum Doğruluğu, uygulamanın GPS kayıt ayarından ayrı bir cihaz ayarıdır. Etkinleştirildiğinde Google, kablosuz sinyal ve sensör bilgileri gibi konum doğruluğu verilerini düzenli olarak toplar ve işler. Uygulamada GPS kaydını kapatmak bu cihaz ayarını değiştirmez."
+    },
+    "settlement-claim": {
+      "title": "Masraf iadesi"
+    },
+    "trash": {
+      "body": "Çöp kutusuna taşınan fotoğraflar 30 gün içinde geri yüklenebilir. Kalıcı olarak silinen fotoğraflar geri yüklenemez."
+    },
+    "break": {
+      "body": "Girilen mola süresi, fiilî çalışma süresi ve ücret hesaplanırken işyerinde geçirilen süreden düşülür."
+    },
+    "settlement-save": {
+      "body": "“Ücret hesabı” ekranındaki Kaydet düğmesi belge değişikliklerini kaydeder. PDF oluşturmak için Paylaş’a dokunun, ardından hedef uygulamada ayrıca kaydedin veya gönderin."
+    },
+    "settlement-share": {
+      "body": "“Ücret hesabı” ekranından paylaşım PDF dosyasını ve ekli fotoğrafları içerir. Hedef uygulamayı seçmeden önce dosya sayısını ve içeriklerini kontrol edin."
     }
   },
   "ar": {
@@ -254,6 +338,15 @@
     },
     "camera-gps-record": {
       "notice": "تأتي إحداثيات التصوير من خدمات الموقع في Android. على الأجهزة التي تتوفر فيها خدمات Google Play، قد تُدمج إشارات GPS وWi-Fi وشبكات الهاتف المحمول والمستشعرات. تُحفظ الإحداثيات التي يتلقاها التطبيق في سجلات الصور على جهازك. إعداد دقة الموقع من Google منفصل عن إعداد تسجيل GPS في التطبيق. عند تفعيله، تجمع Google دوريًا بيانات دقة الموقع وتعالجها، مثل معلومات الإشارات اللاسلكية والمستشعرات. إيقاف تسجيل GPS في التطبيق لا يغيّر إعداد الجهاز هذا."
+    },
+    "settlement-claim": {
+      "title": "استرداد المصروفات"
+    },
+    "trash": {
+      "body": "يمكن استعادة الصور المنقولة إلى سلة المهملات لمدة 30 يومًا. لا يمكن استعادة الصور التي حُذفت نهائيًا."
+    },
+    "break": {
+      "body": "عند إدخال وقت الاستراحة، يُخصم من مدة البقاء في موقع العمل لحساب وقت العمل الفعلي والأجر."
     }
   },
   "de": {
@@ -286,6 +379,15 @@
     },
     "camera-gps-record": {
       "notice": "Aufnahmekoordinaten stammen von den Android-Standortdiensten. Auf Geräten mit Google Play-Diensten können GPS-, WLAN-, Mobilfunk- und Sensorsignale kombiniert werden. Die von der App empfangenen Koordinaten werden in Fotodatensätzen auf Ihrem Gerät gespeichert. Die Google-Standortgenauigkeit ist von der GPS-Aufzeichnung der App getrennt. Ist sie aktiviert, erhebt und verarbeitet Google regelmäßig Daten zur Standortgenauigkeit, etwa Funk- und Sensorinformationen. Das Ausschalten der GPS-Aufzeichnung in der App ändert diese Geräteeinstellung nicht."
+    },
+    "settlement-claim": {
+      "title": "Kostenerstattungen"
+    },
+    "trash": {
+      "body": "In „Müll“ verschobene Fotos können 30 Tage lang wiederhergestellt werden. Endgültig gelöschte Fotos können nicht wiederhergestellt werden."
+    },
+    "break": {
+      "body": "Die eingegebene Pausenzeit wird bei der Berechnung von Arbeitszeit und Lohn von der Anwesenheitszeit abgezogen."
     }
   },
   "es": {
@@ -324,6 +426,15 @@
     },
     "camera-gps-record": {
       "notice": "Las coordenadas de captura proceden de los servicios de ubicación de Android. En dispositivos con Servicios de Google Play, pueden combinarse señales de GPS, Wi-Fi, redes móviles y sensores. Las coordenadas recibidas por la aplicación se guardan en los registros de fotos del dispositivo. La Precisión de la ubicación de Google es independiente del registro GPS de la aplicación. Si está activada, Google recopila y procesa periódicamente datos de precisión de ubicación, como información de señales inalámbricas y sensores. Desactivar el registro GPS en la aplicación no cambia ese ajuste del dispositivo."
+    },
+    "settlement-claim": {
+      "title": "Reembolso de gastos"
+    },
+    "trash": {
+      "body": "Las fotos movidas a «basura» se pueden restaurar durante 30 días. Las fotos eliminadas definitivamente no se pueden restaurar."
+    },
+    "break": {
+      "body": "Las pausas que registres se descuentan del tiempo de permanencia en el lugar de trabajo para calcular el tiempo trabajado y el salario."
     }
   },
   "fr": {
@@ -350,6 +461,15 @@
     },
     "camera-gps-record": {
       "notice": "Les coordonnées de prise de vue proviennent des services de localisation Android. Sur les appareils dotés des services Google Play, les signaux GPS, Wi-Fi, de réseau mobile et des capteurs peuvent être combinés. Les coordonnées reçues par l’application sont enregistrées dans les fiches photo sur votre appareil. La Précision de la localisation Google est indépendante de l’enregistrement GPS de l’application. Lorsqu’elle est activée, Google collecte et traite périodiquement des données de précision de localisation, notamment des informations de signaux sans fil et de capteurs. Désactiver l’enregistrement GPS dans l’application ne modifie pas ce réglage de l’appareil."
+    },
+    "settlement-claim": {
+      "title": "Remboursement de frais"
+    },
+    "trash": {
+      "body": "Les photos déplacées dans la corbeille peuvent être restaurées pendant 30 jours. Les photos supprimées définitivement ne peuvent pas être restaurées."
+    },
+    "break": {
+      "body": "La durée de pause saisie est déduite du temps de présence pour calculer le temps de travail effectif et la rémunération."
     }
   },
   "it": {
@@ -385,6 +505,15 @@
     },
     "camera-gps-record": {
       "notice": "Le coordinate di scatto provengono dai servizi di localizzazione Android. Sui dispositivi con Google Play Services possono essere combinati segnali GPS, Wi-Fi, della rete mobile e dei sensori. Le coordinate ricevute dall’app vengono salvate nei record delle foto sul dispositivo. La Precisione della geolocalizzazione Google è separata dall’impostazione di registrazione GPS dell’app. Quando è attiva, Google raccoglie ed elabora periodicamente dati sulla precisione della posizione, come informazioni sui segnali wireless e sui sensori. Disattivare la registrazione GPS nell’app non modifica questa impostazione del dispositivo."
+    },
+    "settlement-claim": {
+      "title": "Rimborsi spese"
+    },
+    "trash": {
+      "body": "Le foto spostate nel cestino possono essere ripristinate per 30 giorni. Le foto eliminate definitivamente non possono essere ripristinate."
+    },
+    "break": {
+      "body": "La durata delle pause inserita viene sottratta dal tempo di presenza per calcolare l’orario di lavoro effettivo e la retribuzione."
     }
   },
   "pt": {
@@ -417,6 +546,18 @@
     },
     "camera-gps-record": {
       "notice": "As coordenadas da captura vêm dos serviços de localização do Android. Em dispositivos com os Serviços do Google Play, podem ser combinados sinais de GPS, Wi-Fi, redes móveis e sensores. As coordenadas recebidas pelo app são salvas nos registros de fotos do dispositivo. A Precisão de local do Google é independente da configuração de registro GPS do app. Quando ativada, o Google coleta e processa periodicamente dados de precisão de localização, como informações de sinais sem fio e sensores. Desativar o registro GPS no app não altera essa configuração do dispositivo."
+    },
+    "settlement-claim": {
+      "title": "Reembolso de despesas"
+    },
+    "trash": {
+      "body": "As fotos movidas para “Lixo” podem ser restauradas por 30 dias. As fotos excluídas permanentemente não podem ser restauradas."
+    },
+    "break": {
+      "body": "O tempo de intervalo registrado é descontado do tempo de permanência no local de trabalho para calcular as horas trabalhadas e o pagamento."
+    },
+    "backup": {
+      "body": "Em Configurações, abra SD, USB (OTG) ou ZIP. Por padrão, a cópia inclui todos os anos e os dados compartilhados. É possível escolher um ano para uma nova cópia. Registros vinculados podem incluir outros anos. A restauração sempre importa todo o conjunto selecionado."
     }
   },
   "ko": {
@@ -427,10 +568,10 @@
       "body": "휴게시간을 입력하면 체류시간에서 차감되어 실제 근무시간과 급여 계산에 반영됩니다."
     },
     "check-in-photo": {
-      "body": "이 옵션을 켜면 출근할 때 카메라를 엽니다."
+      "body": "이 옵션을 켜면 출근 기록을 저장하기 전에 사진을 찍어야 합니다."
     },
     "check-out-photo": {
-      "body": "이 옵션을 켜면 퇴근할 때 카메라를 엽니다."
+      "body": "이 옵션을 켜면 퇴근 기록을 저장하기 전에 사진을 찍어야 합니다."
     },
     "photo-share": {
       "body": "편집 내용을 반영한 사진 사본을 다른 앱으로 공유합니다."
@@ -447,10 +588,10 @@
       "body": "Enter break time to subtract it from time on site when calculating working time and pay."
     },
     "check-in-photo": {
-      "body": "Turn this on to open the camera when you clock in."
+      "body": "Turn this on to require a photo before saving a clock-in record."
     },
     "check-out-photo": {
-      "body": "Turn this on to open the camera when you clock out."
+      "body": "Turn this on to require a photo before saving a clock-out record."
     },
     "photo-share": {
       "body": "Share a copy of the photo, with your edits, to another app."
@@ -472,6 +613,9 @@
     },
     "camera-gps-record": {
       "notice": "Capture coordinates come from Android location services. On devices with Google Play services, GPS, Wi-Fi, mobile-network and sensor signals may be combined. Coordinates received by the app are saved in photo records on your device. Google Location Accuracy is separate from the app's GPS recording setting. When enabled, Google periodically collects and processes location-accuracy data such as wireless-signal and sensor information. Turning off GPS recording in the app does not change that device setting."
+    },
+    "settlement-claim": {
+      "title": "Expense reimbursements"
     }
   }
 }

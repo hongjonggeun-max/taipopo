@@ -5,7 +5,7 @@ const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const data = require('./privacy-content.json');
 const review = require('./website-disclosures.json');
-const { escapeHtml, renderInline, renderPolicy, renderDeletion, renderSupportProcessing } = require('./privacy-page.cjs');
+const { escapeHtml, renderInline, renderPolicy, renderDeletion, renderSupportProcessing, currentDeletionTiming, localizeCurrentDeletionWording } = require('./privacy-page.cjs');
 const { backupParagraphs, restoreParagraphs } = require('./backup-copy.cjs');
 const firebase = require('./firebase-web-text.json');
 const copy = require('./web-copy.json');
@@ -71,8 +71,8 @@ for (const [code, policy] of Object.entries(data)) {
   assert.equal((support.match(/data-web-review=/gu) || []).length, 1, `Repeated support notice: ${code}`);
   const deletion = fs.readFileSync(path.join(root, code, 'deletion/index.html'), 'utf8');
   assert.ok(deletion.includes(renderDeletion(policy).html));
-  for (const field of ['withdrawal', 'retention', 'inactivity', 'fidDeletion']) {
-    assert.ok(deletion.includes(renderInline(firebase[code][field])), `Deletion fact missing: ${code}/${field}`);
+  for (const paragraph of [firebase[code].withdrawal, ...currentDeletionTiming(code)]) {
+    assert.ok(deletion.includes(localizeCurrentDeletionWording(renderInline(paragraph), code)), `Deletion fact missing: ${code}/${paragraph}`);
   }
   for (const route of ['', 'support/', 'privacy/', 'deletion/', 'terms/']) {
     const html = fs.readFileSync(path.join(root, code, route, 'index.html'), 'utf8');

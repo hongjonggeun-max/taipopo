@@ -1,0 +1,217 @@
+{
+  "ar": {
+    "deletionHeading": "الموافقة على التشخيص وحذف البيانات في الإصدارات السابقة · 2026-11-23",
+    "crashRetention": "تحتفظ Crashlytics بتتبّعات المكدّس عند التعطّل، والبيانات المستخرجة من ملفات التفريغ المصغّرة، والمعرّفات المرتبطة بها لمدة 90 يومًا. ثم تبدأ إزالتها من الأنظمة العاملة والنسخ الاحتياطية.",
+    "fidRetention": "تبدأ Firebase بحذف معرّف التثبيت (FID) من الخادم بعد 270 يومًا من عدم نشاط التثبيت. عند حذف المعرّف، تزيل خدمات Firebase التي تستخدمه للتعرّف على التثبيت البيانات المرتبطة به من الأنظمة العاملة والنسخ الاحتياطية خلال 180 يومًا من الحذف.",
+    "subprocessor": "تدرج Google شركة Firebase, Inc. (الولايات المتحدة) بصفتها شركة تابعة تتولى المعالجة من الباطن في البنية التحتية لخدمة Crashlytics ودعمها التشغيلي.",
+    "withdrawalEnd": "لا يحذف التطبيق معرّف تثبيت Firebase (FID) عند سحب الموافقة. وحذف هذا المعرّف بشكل منفصل لا يضمن الحذف الفردي لتقارير Crashlytics السابقة التي أُرسلت بالفعل. ولا يتحكم هذا الخيار في تشخيص ML Kit.",
+    "revisionSummary": "يوضّح هذا التحديث مدد الاحتفاظ ببيانات Crashlytics وشروط حذف معرّف تثبيت Firebase، ويبيّن دور معالج البيانات من الباطن في النقل الدولي. لم يُحسم ما إذا كان الإصدار 24 قد يعيد إرسال بيانات تشخيص ML Kit التي كانت تنتظر الإرسال من إصدارات سابقة.",
+    "previousPolicyLabel": "سياسة الخصوصية المنشورة سابقًا"
+  },
+  "de": {
+    "deletionHeading": "Einwilligung in die Diagnose und Löschung bei früheren Versionen · 2026-11-23",
+    "crashRetention": "Crashlytics bewahrt Stacktraces von Abstürzen, aus Minidumps extrahierte Daten und zugehörige Kennungen 90 Tage lang auf. Danach beginnt die Löschung aus Produktiv- und Sicherungssystemen.",
+    "fidRetention": "Nach 270 Tagen Inaktivität der Installation leitet Firebase serverseitig die Löschung der Installations-ID (FID) ein. Wird die ID gelöscht, entfernen die Firebase-Dienste, die Installationen mit dieser ID identifizieren, die damit verknüpften Daten innerhalb von 180 Tagen nach der Löschung aus Produktiv- und Sicherungssystemen.",
+    "subprocessor": "Google nennt Firebase, Inc. (USA) als konzernangehörigen Unterauftragsverarbeiter für die Infrastruktur und den betrieblichen Support von Crashlytics.",
+    "withdrawalEnd": "Beim Widerruf löscht die App die Firebase-Installations-ID (FID) nicht. Auch eine separate Löschung dieser ID garantiert nicht, dass bereits übermittelte Crashlytics-Berichte einzeln gelöscht werden. Diese Einstellung steuert die ML-Kit-Diagnose nicht.",
+    "revisionSummary": "Diese Überarbeitung präzisiert die Aufbewahrungsfrist für Crashlytics-Daten, die Voraussetzungen für die Löschung der Firebase-Installations-ID und die Rolle des Unterauftragsverarbeiters bei der internationalen Datenübermittlung. Ob Build 24 ausstehende ML-Kit-Diagnosedaten aus früheren Versionen erneut übermitteln kann, ist ungeklärt.",
+    "previousPolicyLabel": "Zuvor veröffentlichte Datenschutzerklärung"
+  },
+  "en": {
+    "deletionHeading": "Diagnostic consent and deletion in earlier versions · 2026-11-23",
+    "crashRetention": "Crashlytics keeps crash stack traces, data extracted from minidumps and related identifiers for 90 days. It then starts removing that information from live and backup systems.",
+    "fidRetention": "Firebase starts server-side deletion of an installation ID (FID) after 270 days of installation inactivity. When an ID is deleted, Firebase services that use it to identify installations remove the data linked to that ID from live and backup systems within 180 days of the deletion.",
+    "subprocessor": "Google lists its affiliate Firebase, Inc. (United States) as a subprocessor involved in providing Crashlytics infrastructure and operational support.",
+    "withdrawalEnd": "The app does not delete the Firebase installation ID (FID) when you withdraw consent. Separately deleting the ID does not guarantee individual deletion of past Crashlytics reports that have already been sent. This choice does not control ML Kit diagnostics.",
+    "revisionSummary": "This revision clarifies the retention period for Crashlytics data, when Firebase installation IDs are deleted, and the subprocessor’s role in international transfers. It also explains that it is unclear whether build 24 can resend ML Kit diagnostics queued by earlier versions.",
+    "previousPolicyLabel": "Previously published privacy policy"
+  },
+  "es": {
+    "deletionHeading": "Consentimiento de diagnóstico y eliminación en versiones anteriores · 2026-11-23",
+    "crashRetention": "Crashlytics conserva durante 90 días las trazas de pila de los fallos, los datos extraídos de los minivolcados y los identificadores asociados. Después inicia su eliminación de los sistemas en funcionamiento y de copia de seguridad.",
+    "fidRetention": "Tras 270 días de inactividad de la instalación, Firebase inicia en sus servidores la eliminación del identificador de instalación (FID). Si se elimina ese identificador, los servicios de Firebase que lo usan para identificar instalaciones retiran los datos vinculados de los sistemas activos y de copia de seguridad en los 180 días siguientes a su eliminación.",
+    "subprocessor": "Google incluye a su filial Firebase, Inc. (Estados Unidos) como subencargada del tratamiento para la infraestructura y el soporte operativo de Crashlytics.",
+    "withdrawalEnd": "La aplicación no elimina el identificador de instalación de Firebase (FID) cuando retiras el consentimiento. Eliminar el identificador por separado no garantiza la eliminación individual de informes de Crashlytics ya enviados. Esta opción no controla los diagnósticos de ML Kit.",
+    "deletionWording": [
+      [
+        "Ajustes → Opciones de privacidad",
+        "Configuración → Opciones de privacidad"
+      ]
+    ],
+    "revisionSummary": "Esta revisión aclara el plazo de conservación de los datos de Crashlytics, las condiciones de eliminación del ID de instalación de Firebase y la función del subencargado en las transferencias internacionales. Sigue sin confirmarse si la compilación 24 puede reenviar diagnósticos de ML Kit en cola de versiones anteriores.",
+    "previousPolicyLabel": "Política de privacidad publicada anteriormente"
+  },
+  "fr": {
+    "deletionHeading": "Consentement au diagnostic et suppression dans les versions antérieures · 2026-11-23",
+    "crashRetention": "Crashlytics conserve pendant 90 jours les traces de pile des plantages, les données extraites des minividages de mémoire et les identifiants associés. Le service lance ensuite leur suppression dans les systèmes actifs et de sauvegarde.",
+    "fidRetention": "Après 270 jours d’inactivité de l’installation, Firebase lance côté serveur la suppression de son identifiant (FID). Après la suppression d’un FID, les services Firebase qui l’utilisent pour identifier les installations retirent des systèmes actifs et de sauvegarde les données associées dans un délai de 180 jours.",
+    "subprocessor": "Google indique que sa société affiliée Firebase, Inc. (États-Unis) est un sous-traitant ultérieur qui participe à l’infrastructure et au support opérationnel de Crashlytics.",
+    "withdrawalEnd": "L’application ne supprime pas l’identifiant d’installation Firebase (FID) lorsque vous retirez votre consentement. Supprimer cet identifiant séparément ne garantit pas la suppression individuelle des anciens rapports Crashlytics déjà envoyés. Ce choix ne contrôle pas les diagnostics de ML Kit.",
+    "revisionSummary": "Cette révision précise la durée de conservation des données de Crashlytics, les conditions de suppression de l’identifiant d’installation Firebase et le rôle du sous-traitant ultérieur dans les transferts internationaux. La possibilité que la version 24 renvoie des données de diagnostic ML Kit restées en attente depuis des versions antérieures reste à confirmer.",
+    "previousPolicyLabel": "Politique de confidentialité publiée précédemment"
+  },
+  "hi": {
+    "deletionHeading": "पुराने वर्शन में निदान की सहमति और डेटा हटाने की जानकारी · 2026-11-23",
+    "crashRetention": "Crashlytics, क्रैश के स्टैक ट्रेस, मिनीडंप से निकाला गया डेटा और उनसे जुड़े पहचानकर्ता 90 दिन तक रखता है। इसके बाद इन्हें चालू और बैकअप सिस्टम से हटाने की प्रक्रिया शुरू होती है।",
+    "fidRetention": "इंस्टॉलेशन के 270 दिन तक निष्क्रिय रहने पर Firebase सर्वर पर उसका इंस्टॉलेशन आईडी (FID) मिटाने की प्रक्रिया शुरू करता है। आईडी मिटाए जाने के बाद, इंस्टॉलेशन की पहचान के लिए उस आईडी का इस्तेमाल करने वाली Firebase सेवाएँ उससे जुड़ा डेटा 180 दिन के अंदर चालू और बैकअप सिस्टम से हटाती हैं।",
+    "subprocessor": "Google अपनी संबद्ध कंपनी Firebase, Inc. (संयुक्त राज्य अमेरिका) को Crashlytics के इन्फ़्रास्ट्रक्चर और संचालन संबंधी सहायता की उप-प्रोसेसर के रूप में सूचीबद्ध करता है।",
+    "withdrawalEnd": "सहमति वापस लेने पर ऐप Firebase इंस्टॉलेशन आईडी (FID) नहीं हटाता। इस आईडी को अलग से हटाने पर भी पहले भेजी गई Crashlytics रिपोर्ट को अलग-अलग हटाने की गारंटी नहीं है। यह विकल्प ML Kit के निदान को नियंत्रित नहीं करता।",
+    "deletionWording": [
+      [
+        "Reset All Data",
+        "सभी डेटा रीसेट करें"
+      ],
+      [
+        "6. ऐप के बाहर files",
+        "6. ऐप के बाहर की फ़ाइलें"
+      ],
+      [
+        "7. Firebase Crashlytics diagnostic information",
+        "7. Firebase Crashlytics की निदान जानकारी"
+      ],
+      [
+        "8. deletion से पहले backup",
+        "8. हटाने से पहले बैकअप"
+      ],
+      [
+        "9. deletion procedure और contact",
+        "9. हटाने की प्रक्रिया और संपर्क"
+      ]
+    ],
+    "revisionSummary": "इस संशोधन में Crashlytics डेटा की प्रतिधारण अवधि, Firebase इंस्टॉलेशन आईडी हटाने की शर्तें और अंतरराष्ट्रीय डेटा हस्तांतरण में उप-प्रसंस्करणकर्ता की भूमिका स्पष्ट की गई हैं। यह पुष्टि अभी नहीं हुई है कि बिल्ड 24 पिछले वर्शन की कतार में मौजूद ML Kit निदान डेटा को दोबारा भेज सकता है या नहीं।",
+    "previousPolicyLabel": "पहले प्रकाशित निजता नीति"
+  },
+  "id": {
+    "deletionHeading": "Persetujuan diagnostik dan penghapusan pada versi terdahulu · 2026-11-23",
+    "crashRetention": "Crashlytics menyimpan stack trace saat aplikasi mengalami crash, data yang diekstrak dari minidump, dan pengenal terkait selama 90 hari. Setelah itu, penghapusan dari sistem aktif dan sistem cadangan dimulai.",
+    "fidRetention": "Setelah penginstalan tidak aktif selama 270 hari, Firebase memulai penghapusan ID penginstalan (FID) di server. Setelah ID dihapus, layanan Firebase yang menggunakannya untuk mengenali penginstalan menghapus data yang terkait dengan ID tersebut dari sistem aktif dan cadangan dalam waktu 180 hari.",
+    "subprocessor": "Google mencantumkan afiliasinya Firebase, Inc. (Amerika Serikat) sebagai subpemroses yang mendukung infrastruktur dan operasional Crashlytics.",
+    "withdrawalEnd": "Aplikasi tidak menghapus ID penginstalan Firebase (FID) ketika persetujuan ditarik. Menghapus ID tersebut secara terpisah tidak menjamin penghapusan laporan Crashlytics lama yang sudah dikirim satu per satu. Pilihan ini tidak mengendalikan diagnostik ML Kit.",
+    "revisionSummary": "Revisi ini memperjelas masa penyimpanan data Crashlytics, ketentuan penghapusan ID instalasi Firebase, serta peran subprosesor dalam transfer data internasional. Belum dapat dipastikan apakah build 24 dapat mengirim ulang data diagnostik ML Kit yang masih berada dalam antrean dari versi sebelumnya.",
+    "previousPolicyLabel": "Kebijakan Privasi yang diterbitkan sebelumnya"
+  },
+  "it": {
+    "deletionHeading": "Consenso alla diagnostica ed eliminazione nelle versioni precedenti · 2026-11-23",
+    "crashRetention": "Crashlytics conserva per 90 giorni le tracce dello stack dei crash, i dati estratti dai minidump e gli identificatori associati. Poi avvia l’eliminazione dai sistemi in esercizio e di backup.",
+    "fidRetention": "Dopo 270 giorni di inattività dell’installazione, Firebase avvia lato server l’eliminazione dell’ID di installazione (FID). Se l’ID viene eliminato, i servizi Firebase che lo usano per identificare le installazioni rimuovono i dati a esso associati dai sistemi in esercizio e di backup entro 180 giorni dall’eliminazione.",
+    "subprocessor": "Google indica la società affiliata Firebase, Inc. (Stati Uniti) come sub-responsabile coinvolto nell’infrastruttura e nel supporto operativo di Crashlytics.",
+    "withdrawalEnd": "Quando revochi il consenso, l’app non elimina l’ID di installazione Firebase (FID). L’eliminazione separata dell’ID non garantisce l’eliminazione dei singoli rapporti Crashlytics già inviati. Questa scelta non controlla la diagnostica di ML Kit.",
+    "resetWording": [
+      "Il ripristino di tutti i dati",
+      "La reimpostazione di tutti i dati"
+    ],
+    "deletionWording": [
+      [
+        "Reset All Data",
+        "Reimposta tutti i dati"
+      ],
+      [
+        "dopo il ripristino dei dati dell’app",
+        "dopo la reimpostazione dei dati dell’app"
+      ]
+    ],
+    "revisionSummary": "Questa revisione chiarisce il periodo di conservazione dei dati di Crashlytics, le condizioni di cancellazione dell’ID di installazione Firebase e il ruolo del sub-responsabile nei trasferimenti internazionali. Resta da accertare se la build 24 possa inviare nuovamente i dati diagnostici di ML Kit accodati da versioni precedenti.",
+    "previousPolicyLabel": "Informativa sulla privacy pubblicata in precedenza"
+  },
+  "ja": {
+    "deletionHeading": "旧バージョンの診断への同意とデータの削除 · 2026-11-23",
+    "crashRetention": "Crashlytics は、クラッシュ時のスタック トレース、ミニダンプから抽出したデータ、関連する識別子を 90 日間保持します。その後、稼働中のシステムとバックアップからの削除を開始します。",
+    "fidRetention": "インストールが 270 日間非アクティブな状態になると、Firebase はサーバー側でインストール ID（FID）の削除を開始します。ID が削除された場合、その ID でインストールを識別する Firebase サービスでは、関連データが削除後 180 日以内に稼働中のシステムとバックアップから削除されます。",
+    "subprocessor": "Google は、Crashlytics のインフラと運用サポートに関わるグループ内の再委託先として Firebase, Inc.（米国）を公表しています。",
+    "withdrawalEnd": "同意を撤回しても、アプリは Firebase インストール ID（FID）を削除しません。ID を別途削除しても、送信済みの過去の Crashlytics レポートが個別に削除される保証はありません。この設定は ML Kit の診断を制御しません。",
+    "snapshotWording": [
+      "関連 記録の状態を保存したデータ",
+      "関連する記録の状態を保存したデータ"
+    ],
+    "revisionSummary": "今回の改定では、Crashlytics データの保持期間、Firebase インストール ID の削除条件、およびデータの国外移転における再委託先の役割を明確にしました。以前のバージョンで送信待ちになった ML Kit の診断データをビルド 24 が再送信できるかどうかは未確認です。",
+    "previousPolicyLabel": "改定前に公開されたプライバシーポリシー"
+  },
+  "ko": {
+    "deletionHeading": "이전 버전의 진단 동의 및 삭제 안내 · 2026-11-23",
+    "crashRetention": "Crashlytics는 충돌 당시의 호출 스택 기록, 미니덤프에서 추출한 데이터 및 관련 식별자를 90일간 보관한 뒤 운영·백업 시스템에서 삭제하는 절차를 시작합니다.",
+    "fidRetention": "Firebase는 설치가 270일간 비활성 상태이면 서버에서 설치 ID(FID) 삭제를 시작합니다. 설치 ID가 삭제되면, FID로 설치를 식별하는 Firebase 서비스는 해당 ID에 연결된 데이터를 삭제 후 180일 이내에 운영·백업 시스템에서 제거합니다.",
+    "subprocessor": "Google은 Crashlytics의 인프라와 운영 지원에 관여하는 계열 재수탁자로 Firebase, Inc. (미국)를 공개하고 있습니다.",
+    "revisionSummary": "이번 개정에서는 Crashlytics 데이터의 보관기간, Firebase 설치 ID의 삭제 조건, 국외 이전 시 재수탁자의 역할을 명확히 했습니다. 빌드 24에서 이전 버전의 ML Kit 진단 대기열을 재전송할 수 있는지는 미확정입니다.",
+    "previousPolicyLabel": "직전에 공개된 개인정보처리방침"
+  },
+  "pt": {
+    "deletionHeading": "Consentimento para diagnóstico e exclusão nas versões anteriores · 2026-11-23",
+    "crashRetention": "O Crashlytics mantém rastreamentos de pilha de falhas, dados extraídos de minidespejos e identificadores associados por 90 dias. Depois disso, começa a remoção dos sistemas em operação e de backup.",
+    "fidRetention": "Após 270 dias de inatividade da instalação, o Firebase inicia no servidor a exclusão do ID de instalação (FID). Se o ID for excluído, os serviços do Firebase que o utilizam para identificar instalações removem os dados vinculados a ele dos sistemas em operação e de backup em até 180 dias após a exclusão.",
+    "subprocessor": "O Google lista sua afiliada Firebase, Inc. (Estados Unidos) como suboperadora envolvida na infraestrutura e no suporte operacional do Crashlytics.",
+    "withdrawalEnd": "O app não exclui o ID de instalação do Firebase (FID) quando você retira o consentimento. A exclusão separada do ID não garante a exclusão individual de relatórios antigos do Crashlytics já enviados. Essa escolha não controla o diagnóstico do ML Kit.",
+    "revisionSummary": "Esta revisão esclarece o prazo de retenção dos dados do Crashlytics, as condições de exclusão do ID de instalação do Firebase e o papel do suboperador nas transferências internacionais. Ainda não foi confirmado se a compilação 24 pode reenviar dados de diagnóstico do ML Kit que ficaram na fila de versões anteriores.",
+    "previousPolicyLabel": "Política de Privacidade publicada anteriormente"
+  },
+  "ru": {
+    "deletionHeading": "Согласие на диагностику и удаление данных в предыдущих версиях · 2026-11-23",
+    "crashRetention": "Crashlytics хранит трассировки стека при сбоях, данные, извлечённые из минидампов, и связанные идентификаторы в течение 90 дней. После этого начинается их удаление из рабочих систем и резервных копий.",
+    "fidRetention": "После 270 дней неактивности установки Firebase запускает на сервере удаление её идентификатора (FID). После удаления FID сервисы Firebase, использующие этот идентификатор для распознавания установок, удаляют связанные с ним данные из рабочих систем и резервных копий в течение 180 дней.",
+    "subprocessor": "Google указывает свою аффилированную компанию Firebase, Inc. (США) как субобработчика, участвующего в обеспечении инфраструктуры и операционной поддержке Crashlytics.",
+    "withdrawalEnd": "При отзыве согласия приложение не удаляет идентификатор установки Firebase (FID). Отдельное удаление этого идентификатора не гарантирует удаление отдельных ранее отправленных отчётов Crashlytics. Этот выбор не управляет диагностикой ML Kit.",
+    "deletionWording": [
+      [
+        "Reset All Data",
+        "Сбросить все данные"
+      ],
+      [
+        "8. Backup перед удалением",
+        "8. Резервное копирование перед удалением"
+      ]
+    ],
+    "revisionSummary": "В этой редакции уточнены срок хранения данных Crashlytics, условия удаления идентификатора установки Firebase и роль субобработчика при трансграничной передаче данных. Возможность повторной отправки в сборке 24 диагностических данных ML Kit, оставшихся в очереди с предыдущих версий, пока не подтверждена.",
+    "previousPolicyLabel": "Ранее опубликованная политика конфиденциальности"
+  },
+  "th": {
+    "deletionHeading": "ความยินยอมให้วินิจฉัยและการลบข้อมูลในเวอร์ชันก่อนหน้า · 2026-11-23",
+    "crashRetention": "Crashlytics เก็บสแต็กเทรซเมื่อแอปขัดข้อง ข้อมูลที่ดึงจากมินิดัมป์ และตัวระบุที่เกี่ยวข้องไว้ 90 วัน จากนั้นจึงเริ่มลบข้อมูลจากระบบที่ใช้งานจริงและระบบสำรอง",
+    "fidRetention": "เมื่อการติดตั้งไม่มีการใช้งานเป็นเวลา 270 วัน Firebase จะเริ่มลบรหัสการติดตั้ง (FID) ที่เซิร์ฟเวอร์ เมื่อรหัสถูกลบ บริการ Firebase ที่ใช้รหัสนี้ระบุการติดตั้งจะนำข้อมูลที่เชื่อมโยงกับรหัสออกจากระบบที่ใช้งานจริงและระบบสำรองภายใน 180 วันหลังการลบ",
+    "subprocessor": "Google ระบุว่า Firebase, Inc. (สหรัฐอเมริกา) ซึ่งเป็นบริษัทในเครือ เป็นผู้ประมวลผลข้อมูลรายย่อยที่เกี่ยวข้องกับโครงสร้างพื้นฐานและการสนับสนุนการดำเนินงานของ Crashlytics",
+    "withdrawalEnd": "เมื่อถอนความยินยอม แอปจะไม่ลบรหัสการติดตั้ง Firebase (FID) การลบรหัสแยกต่างหากไม่ได้รับประกันว่าจะลบรายงาน Crashlytics ที่ส่งไปแล้วเป็นรายฉบับได้ ตัวเลือกนี้ไม่ควบคุมการวินิจฉัยของ ML Kit",
+    "snapshotWording": [
+      "และ สำเนาสถานะของบันทึก ที่เกี่ยวข้อง",
+      "และสำเนาสถานะของบันทึกที่เกี่ยวข้อง"
+    ],
+    "revisionSummary": "การแก้ไขครั้งนี้ระบุระยะเวลาเก็บข้อมูล Crashlytics เงื่อนไขการลบรหัสการติดตั้ง Firebase และบทบาทของผู้ประมวลผลข้อมูลช่วงในการโอนข้อมูลระหว่างประเทศให้ชัดเจนขึ้น ยังไม่ยืนยันว่าบิลด์ 24 สามารถส่งข้อมูลวินิจฉัยของ ML Kit ที่ค้างอยู่ในคิวจากเวอร์ชันก่อนหน้าอีกครั้งได้หรือไม่",
+    "previousPolicyLabel": "นโยบายความเป็นส่วนตัวที่เผยแพร่ก่อนการแก้ไข"
+  },
+  "tr": {
+    "deletionHeading": "Önceki sürümlerde tanılama onayı ve silme · 2026-11-23",
+    "crashRetention": "Crashlytics, kilitlenme anındaki yığın izlerini, mini dökümlerden çıkarılan verileri ve ilgili tanımlayıcıları 90 gün saklar. Ardından bunları canlı ve yedek sistemlerden kaldırmaya başlar.",
+    "fidRetention": "Kurulum 270 gün boyunca etkin olmadığında Firebase, kurulum kimliğini (FID) sunucu tarafında silmeye başlar. Kimlik silindiğinde, kurulumları tanımak için bu kimliği kullanan Firebase hizmetleri, ilişkili verileri silme işleminden sonraki 180 gün içinde canlı ve yedek sistemlerden kaldırır.",
+    "subprocessor": "Google, bağlı şirketi Firebase, Inc.’i (Amerika Birleşik Devletleri) Crashlytics altyapısında ve operasyonel desteğinde görev alan bir alt veri işleyen olarak listeler.",
+    "withdrawalEnd": "Onay geri çekildiğinde uygulama Firebase kurulum kimliğini (FID) silmez. Kimliğin ayrıca silinmesi, daha önce gönderilmiş Crashlytics raporlarının tek tek silineceğini garanti etmez. Bu tercih ML Kit tanılamasını kontrol etmez.",
+    "deletionWording": [
+      [
+        "Reset All Data",
+        "Tüm Verileri Sıfırla"
+      ]
+    ],
+    "revisionSummary": "Bu güncelleme Crashlytics verilerinin saklama süresini, Firebase kurulum kimliğinin hangi koşullarda silindiğini ve uluslararası veri aktarımlarında alt veri işleyenin rolünü açıklığa kavuşturur. Önceki sürümlerde kuyruğa alınan ML Kit tanılama verilerinin derleme 24’te yeniden gönderilip gönderilemeyeceği henüz doğrulanmamıştır.",
+    "previousPolicyLabel": "Daha önce yayımlanan gizlilik politikası"
+  },
+  "vi": {
+    "deletionHeading": "Đồng ý cho phép chẩn đoán và xóa dữ liệu ở các phiên bản trước · 2026-11-23",
+    "crashRetention": "Crashlytics lưu dấu vết ngăn xếp khi ứng dụng gặp sự cố, dữ liệu trích xuất từ bản kết xuất bộ nhớ thu gọn và các mã định danh liên quan trong 90 ngày. Sau đó, dịch vụ bắt đầu xóa chúng khỏi hệ thống đang vận hành và hệ thống sao lưu.",
+    "fidRetention": "Sau 270 ngày cài đặt ở trạng thái không hoạt động, Firebase bắt đầu xóa mã định danh cài đặt (FID) trên máy chủ. Khi mã bị xóa, các dịch vụ Firebase dùng mã đó để nhận diện lượt cài đặt sẽ xóa dữ liệu liên kết khỏi hệ thống đang vận hành và hệ thống sao lưu trong vòng 180 ngày kể từ khi xóa mã.",
+    "subprocessor": "Google công bố công ty liên kết Firebase, Inc. (Hoa Kỳ) là bên xử lý phụ tham gia cung cấp hạ tầng và hỗ trợ vận hành Crashlytics.",
+    "withdrawalEnd": "Khi bạn rút lại sự đồng ý, ứng dụng không xóa mã định danh cài đặt Firebase (FID). Việc xóa riêng mã này không bảo đảm có thể xóa từng báo cáo Crashlytics đã gửi. Lựa chọn này không kiểm soát hoạt động chẩn đoán của ML Kit.",
+    "deletionWording": [
+      [
+        "Reset All Data",
+        "Đặt lại tất cả dữ liệu"
+      ]
+    ],
+    "revisionSummary": "Bản sửa đổi này làm rõ thời hạn lưu dữ liệu Crashlytics, điều kiện xóa mã cài đặt Firebase và vai trò của bên xử lý phụ trong việc chuyển dữ liệu ra nước ngoài. Chưa xác nhận được liệu bản dựng 24 có thể gửi lại dữ liệu chẩn đoán ML Kit còn trong hàng đợi từ các phiên bản trước hay không.",
+    "previousPolicyLabel": "Chính sách quyền riêng tư đã công bố trước đây"
+  },
+  "zh": {
+    "deletionHeading": "旧版本的诊断同意与数据删除说明 · 2026-11-23",
+    "crashRetention": "Crashlytics 会将崩溃堆栈跟踪、从小型转储中提取的数据及相关标识符保留 90 天。此后会开始从运行系统和备份系统中移除这些信息。",
+    "fidRetention": "安装实例不活跃满 270 天后，Firebase 会在服务器端启动对其安装标识符（FID）的删除。标识符被删除后，使用该标识符识别安装实例的 Firebase 服务会在删除后的 180 天内，从运行系统和备份系统中移除与之关联的数据。",
+    "subprocessor": "Google 将其关联公司 Firebase, Inc.（美国）列为参与提供 Crashlytics 基础设施和运营支持的次级处理方。",
+    "withdrawalEnd": "撤回同意时，应用不会删除 Firebase 安装标识符（FID）。单独删除该标识符并不保证能逐条删除已发送的历史 Crashlytics 报告。此选项不控制 ML Kit 的诊断。",
+    "revisionSummary": "本次修订明确了 Crashlytics 数据的保留期限、Firebase 安装 ID 的删除条件，以及分包处理方在数据跨境传输中的职责。构建版本 24 是否能够重新发送旧版本中仍在排队的 ML Kit 诊断数据，尚未确定。",
+    "previousPolicyLabel": "此前发布的隐私政策"
+  }
+}

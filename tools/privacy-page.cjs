@@ -4,6 +4,7 @@ const webDisclosures = require('./website-disclosures.json');
 const { backupParagraphs, restoreParagraphs } = require('./backup-copy.cjs');
 const firebase = require('./firebase-web-text.json');
 const deletionWebCopy = require('./deletion-web-copy.json');
+const languageCopy = require('./play24-language-copy.json');
 const webCopy = require('./web-copy.json');
 const { renderBuild17Access } = require('./build17-access.cjs');
 
@@ -86,6 +87,32 @@ function zipBackupScope(policy) {
 function firebaseTiming(locale) {
   const notice = firebase[locale];
   return [notice.withdrawal, notice.retention, notice.inactivity, notice.fidDeletion];
+}
+
+function currentDeletionTiming(locale) {
+  const previous = firebase[locale];
+  const current = languageCopy[locale];
+  const inactivityEnd = locale === 'th'
+    ? current.fidRetention.indexOf(' เมื่อรหัสถูกลบ')
+    : [...new Intl.Segmenter(locale, { granularity: 'sentence' }).segment(current.fidRetention)][1]?.index ?? -1;
+  const apiNoteStart = locale === 'th'
+    ? previous.fidDeletion.indexOf('การถอนการติดตั้ง TAIPOPO')
+    : [...new Intl.Segmenter(locale, { granularity: 'sentence' }).segment(previous.fidDeletion)].at(-2)?.index ?? -1;
+  if (inactivityEnd < 1 || apiNoteStart < 1 || !previous.fidDeletion.slice(apiNoteStart).includes('TAIPOPO')) {
+    throw new Error(`Unexpected FID deletion wording: ${locale}`);
+  }
+  return [
+    current.crashRetention,
+    current.fidRetention.slice(0, inactivityEnd).trimEnd(),
+    `${current.fidRetention.slice(inactivityEnd).trimStart()} ${previous.fidDeletion.slice(apiNoteStart)}`,
+  ];
+}
+
+function localizeCurrentDeletionWording(html, locale) {
+  for (const [before, after] of languageCopy[locale].deletionWording ?? []) {
+    html = html.replaceAll(escapeHtml(before), () => escapeHtml(after));
+  }
+  return html;
 }
 
 function updateFirebasePolicy(section, locale) {
@@ -267,19 +294,19 @@ function renderDeletion(policy) {
     if (!section || paragraphs.some(paragraph => !paragraph?.trim())) throw new Error(`Missing reviewed deletion details: ${policy.locale}/${number}`);
     section.lines.push('', ...paragraphs);
     if (number === 7) {
-      const [withdrawal, ...timing] = firebaseTiming(policy.locale);
+      const { withdrawal } = firebase[policy.locale];
       section.lines.unshift(copy.diagnosticVersions);
-      section.lines.push(`${copy.legacyWithdrawal} ${withdrawal}`, ...timing,
+      section.lines.push(`${copy.legacyWithdrawal} ${withdrawal}`, ...currentDeletionTiming(policy.locale),
         'https://firebase.google.com/support/privacy · https://firebase.google.com/docs/projects/manage-installations');
     }
     if (number === 5) section.lines.push(webCopy[policy.locale].splitBackup);
   }
   if (sections.filter((s) => s.heading).length < 6) throw new Error('Deletion source is incomplete.');
-  const [noticeTitle, ...notice] = policy.deletion.notice.split('\n');
+  const [, ...notice] = policy.deletion.notice.split('\n');
   const html = renderBuild17Access(policy.locale) + sections.map((section) => `<section class="glass">${section.heading ? `<h2>${escapeHtml(section.heading)}</h2>` : ''}${renderLines(section.lines)}</section>`).join('') +
-    `<section class="glass" data-review-version="${escapeHtml(policy.noticeVersion)}">${renderLines([noticeTitle, copy.legacyWithdrawal, ...notice])}</section>` +
+    `<section class="glass" data-review-version="${escapeHtml(policy.noticeVersion)}">${renderLines([languageCopy[policy.locale].deletionHeading, copy.legacyWithdrawal, ...notice])}</section>` +
     renderWebDisclosure(policy, ['deletion']);
-  return { title, html };
+  return { title, html: localizeCurrentDeletionWording(html, policy.locale) };
 }
 
 function receivedEmailLines(policy) {
@@ -294,4 +321,4 @@ function renderSupportProcessing(policy) {
     renderWebDisclosure(policy, ['deletion']);
 }
 
-module.exports = { escapeHtml, renderInline, officialKoreanPolicyUrl, renderPolicy, renderTerms, renderDeletion, renderSupportProcessing };
+module.exports = { escapeHtml, renderInline, officialKoreanPolicyUrl, renderPolicy, renderTerms, renderDeletion, renderSupportProcessing, currentDeletionTiming, localizeCurrentDeletionWording };

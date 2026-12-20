@@ -1015,7 +1015,7 @@
             {
               "id": "camera-gps-record",
               "title": "GPS 위치 기록",
-              "body": "카메라 → 카메라 옵션 → GPS 위치 기록\n\n신규 설치 시 GPS 기록은 기본 OFF입니다. 카메라에서 GPS 켜기를 선택할 때 위치 권한을 요청하며, 거부하거나 안내를 닫아도 OFF 상태로 촬영을 계속할 수 있습니다. 카메라 옵션에서 언제든 변경할 수 있습니다.\n\n빌드 23에서 GPS 기록을 켜고 위치 권한을 허용하면 카메라가 전경에 있는 동안 앱이 위치를 요청합니다. GPS 기록을 끄거나 카메라 화면을 닫거나 앱이 백그라운드로 전환되면 앱의 위치 요청을 중단합니다.\n\nGPS 기록을 켜고 위치 권한을 허용하면 유효한 촬영 좌표를 기기 내부 사진 기록에 저장합니다. GPS를 끄거나 권한을 거부하거나 위치를 얻지 못해도 사진을 찍고 저장할 수 있습니다.\n\n기존 좌표·주소·사진과 원본 사진의 EXIF는 기기에 보존됩니다. 이 버전의 갤러리 사진 공유, 사진 ZIP, 정산 PDF와 별도로 첨부하는 사진은 숨은 EXIF를 제거한 사본을 사용합니다. 제거 여부를 확인할 수 없는 사진은 공유하지 않습니다. 사진에 이미 보이는 좌표·주소는 남습니다. 원본을 포함한 백업 ZIP에는 원본 EXIF와 사진 기록의 GPS 정보가 포함될 수 있습니다. 공유 전 내용과 수신 앱을 확인하세요.\n\n일반 사진 공유에서는 촬영 좌표가 기본적으로 제외됩니다. 이 선택은 공유용 사진 사본에 적용되며, 복원용 백업 ZIP에는 원본 사진과 저장된 촬영 좌표가 포함될 수 있습니다.",
+              "body": "카메라 → 카메라 옵션 → GPS 위치 기록\n\n신규 설치 시 GPS 기록은 기본 OFF입니다. 카메라에서 GPS 켜기를 선택할 때 위치 권한을 요청하며, 거부하거나 안내를 닫아도 OFF 상태로 촬영을 계속할 수 있습니다. 카메라 옵션에서 언제든 변경할 수 있습니다.\n\n빌드 23과 24에서 GPS 기록을 켜고 위치 권한을 허용하면 카메라가 전경에 있는 동안 앱이 위치를 요청합니다. GPS 기록을 끄거나 카메라 화면을 닫거나 앱이 백그라운드로 전환되면 앱의 위치 요청을 중단합니다.\n\nGPS 기록을 켜고 위치 권한을 허용하면 유효한 촬영 좌표를 기기 내부 사진 기록에 저장합니다. GPS를 끄거나 권한을 거부하거나 위치를 얻지 못해도 사진을 찍고 저장할 수 있습니다.\n\n기존 좌표·주소·사진과 원본 사진의 EXIF는 기기에 보존됩니다. 이 버전의 갤러리 사진 공유, 사진 ZIP, 정산 PDF와 별도로 첨부하는 사진은 숨은 EXIF를 제거한 사본을 사용합니다. 제거 여부를 확인할 수 없는 사진은 공유하지 않습니다. 사진에 이미 보이는 좌표·주소는 남습니다. 원본을 포함한 백업 ZIP에는 원본 EXIF와 사진 기록의 GPS 정보가 포함될 수 있습니다. 공유 전 내용과 수신 앱을 확인하세요.\n\n일반 사진 공유에서는 촬영 좌표가 기본적으로 제외됩니다. 이 선택은 공유용 사진 사본에 적용되며, 복원용 백업 ZIP에는 원본 사진과 저장된 촬영 좌표가 포함될 수 있습니다.",
               "notice": "촬영 좌표는 Android 위치 서비스로 얻습니다. Google Play 서비스가 있는 기기에서는 GPS·Wi-Fi·이동통신망·센서 신호를 함께 사용할 수 있습니다. 앱이 받은 좌표는 기기 내 사진 기록에 저장합니다. Google 위치 정확도는 앱의 GPS 기록 설정과 별개이며, 켜면 Google이 무선 신호·센서 등의 위치 정확도 데이터를 주기적으로 수집·처리합니다. 앱의 GPS 기록을 꺼도 이 기기 설정은 바뀌지 않습니다.",
               "icon": {
                 "name": "location_on_rounded",
@@ -1359,14 +1359,14 @@
             {
               "id": "check-in-photo",
               "title": "출근 사진",
-              "body": "이 옵션을 켜면 출근할 때 카메라를 엽니다.",
+              "body": "이 옵션을 켜면 출근 기록을 저장하기 전에 사진을 찍어야 합니다.",
               "notice": null,
               "icon": null
             },
             {
               "id": "check-out-photo",
               "title": "퇴근 사진",
-              "body": "이 옵션을 켜면 퇴근할 때 카메라를 엽니다.",
+              "body": "이 옵션을 켜면 퇴근 기록을 저장하기 전에 사진을 찍어야 합니다.",
               "notice": null,
               "icon": null
             },
@@ -1499,7 +1499,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · 백업 / 복원",
-              "body": "빌드 23\nZIP 화면에서 저장하려면 “백업 ZIP 저장”, 공유하려면 “백업 ZIP 공유”를 누르세요. ZIP 안내를 읽고 “계속”을 누르면 Android 파일 선택기 또는 공유창이 열립니다. 복원하려면 “복원”을 누르고 완전한 ZIP 파일 하나를 선택하세요.\n\nAndroid 파일 선택기에서 저장 위치를 선택하세요. 기기 저장소를 선택하면 해당 위치에 ZIP 파일을 저장합니다. 클라우드 위치를 선택하면 파일이 해당 서비스로 전송될 수 있습니다.\n\nAndroid 공유창에서 ZIP 파일을 받을 앱을 선택하세요. 저장 완료는 선택한 앱에서 확인합니다.\n\n기기 내부 저장소의 분할 백업은 ‘백업 ZIP’ 화면에서 ‘완전한 백업 폴더를 선택해 주세요’를 누르고 모든 구성 파일과 하위 폴더가 들어 있는 백업 폴더를 선택하세요.\n\n이 표준 ZIP은 백업 대상 업무 데이터, 설정, 사진 등의 암호화되지 않은 사본이며, 약관 확인·동의 기록은 포함하지 않습니다. 위치·촬영 시각·기기 정보 등의 메타데이터가 포함될 수 있는 사진 원본과 근무지, 주소, 근무기록, 급여, 메모가 포함될 수 있습니다. 파일을 저장하거나 공유하기 전에 저장 위치와 받을 대상을 확인하세요. ZIP을 앱 밖에 저장하면 그 위치에 사본이 남습니다.\n\n갤러리에서 촬영 좌표를 제외하는 선택은 해당 사진 사본 공유에만 적용됩니다. 백업 ZIP에는 원본 사진이 보존되며, 사진 기록에 저장된 촬영 좌표도 포함될 수 있습니다.\n\n빌드 21 ZIP 화면에서 저장은 “백업”, 공유는 “외부 백업 만들기”, 불러오기는 “복원”을 누르세요.\n\n빌드 21의 ZIP 복원에서는 완전한 ZIP 파일 하나를 선택하세요. SD·USB의 분할 백업은 같은 백업 묶음의 파일을 모두 함께 보관하세요.",
+              "body": "빌드 24\nZIP 화면에서 저장하려면 “백업 ZIP 저장”, 공유하려면 “백업 ZIP 공유”를 누르세요. ZIP 안내를 읽고 “계속”을 누르면 Android 파일 선택기 또는 공유창이 열립니다. 복원하려면 “복원”을 누르고 완전한 ZIP 파일 하나를 선택하세요.\n\nAndroid 파일 선택기에서 저장 위치를 선택하세요. 기기 저장소를 선택하면 해당 위치에 ZIP 파일을 저장합니다. 클라우드 위치를 선택하면 파일이 해당 서비스로 전송될 수 있습니다.\n\nAndroid 공유창에서 ZIP 파일을 받을 앱을 선택하세요. 저장 완료는 선택한 앱에서 확인합니다.\n\n기기 내부 저장소의 분할 백업은 ‘백업 ZIP’ 화면에서 ‘완전한 백업 폴더를 선택해 주세요’를 누르고 모든 구성 파일과 하위 폴더가 들어 있는 백업 폴더를 선택하세요.\n\n이 표준 ZIP은 백업 대상 업무 데이터, 설정, 사진 등의 암호화되지 않은 사본이며, 약관 확인·동의 기록은 포함하지 않습니다. 위치·촬영 시각·기기 정보 등의 메타데이터가 포함될 수 있는 사진 원본과 근무지, 주소, 근무기록, 급여, 메모가 포함될 수 있습니다. 파일을 저장하거나 공유하기 전에 저장 위치와 받을 대상을 확인하세요. ZIP을 앱 밖에 저장하면 그 위치에 사본이 남습니다.\n\n갤러리에서 촬영 좌표를 제외하는 선택은 해당 사진 사본 공유에만 적용됩니다. 백업 ZIP에는 원본 사진이 보존되며, 사진 기록에 저장된 촬영 좌표도 포함될 수 있습니다.\n\n빌드 21 ZIP 화면에서 저장은 “백업”, 공유는 “외부 백업 만들기”, 불러오기는 “복원”을 누르세요.\n\n빌드 21의 ZIP 복원에서는 완전한 ZIP 파일 하나를 선택하세요. SD·USB의 분할 백업은 같은 백업 묶음의 파일을 모두 함께 보관하세요.",
               "notice": "Android 파일 선택기에서 저장 위치를 선택하세요. 기기 저장소를 선택하면 해당 위치에 ZIP 파일을 저장합니다. 클라우드 위치를 선택하면 파일이 해당 서비스로 전송될 수 있습니다. Android 공유창에서 ZIP 파일을 받을 앱을 선택하세요. 저장 완료는 선택한 앱에서 확인합니다. 복원할 때는 시스템 파일 선택기에서 백업 파일을 직접 선택하세요. 외부 사본은 저장한 앱이나 저장소에서 직접 관리·삭제합니다. 앱 직접 업로드나 자동 재개는 제공하지 않습니다.",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -1646,7 +1646,7 @@
             {
               "id": "privacy",
               "title": "개인정보처리방침",
-              "body": "빌드 22와 23에서는 Firebase Crashlytics 오류 진단을 사용할 수 없습니다.\n\n오류 진단을 제공하는 이전 버전에만 적용됩니다. 설정 → 개인정보 선택에서 오류 진단을 끄면 새 오류 보고서 업로드가 중단됩니다. 이미 보낸 보고서와 설치 ID는 즉시 삭제되지 않습니다.",
+              "body": "TAIPOPO 빌드 22·23·24에서는 Firebase Crashlytics 오류 진단이 비활성화되어 있습니다.\n\n오류 진단을 제공하는 이전 버전에만 적용됩니다. 설정 → 개인정보 선택에서 오류 진단을 끄면 새 오류 보고서 업로드가 중단됩니다. 이미 보낸 보고서와 설치 ID는 즉시 삭제되지 않습니다.",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -2449,8 +2449,8 @@
             },
             {
               "id": "settlement-claim",
-              "title": "Claim",
-              "body": "Use Separate claims in Settlement to track amounts owed separately from wages and allowances. You can add materials or travel you paid for, or a separately agreed charge for extra work. Track when you request payment and when you receive it. In Build 21 the card is labelled “Expense reimbursements”.",
+              "title": "Expense reimbursements",
+              "body": "In Settlement, open “Expense reimbursements” to track amounts owed separately from wages and allowances. You can add materials or travel you paid for, or a separately agreed charge for extra work. Track when you request payment and when you receive it.",
               "notice": null,
               "icon": {
                 "name": "request_quote_rounded",
@@ -2655,7 +2655,7 @@
             {
               "id": "camera-gps-record",
               "title": "GPS Location Record",
-              "body": "Camera → Camera options → GPS Location Record\n\nGPS recording is OFF by default on a new installation. Location permission is requested when you choose to turn GPS on in the camera. You can refuse or dismiss the notice and continue taking photos with GPS off. You can change this anytime in camera options.\n\nIn build 23, if you turn on GPS recording and grant location permission, the app requests location while the camera is in the foreground. It stops requesting location when you turn off GPS recording, close the camera, or the app moves to the background.\n\nWhen you enable GPS recording and allow location permission, valid capture coordinates are saved in photo records on your device. You can still take and save photos with GPS off, permission denied or location unavailable.\n\nExisting coordinates, addresses, photos and original photo EXIF remain on your device. In this version, gallery photo sharing, photo ZIPs and photos attached separately to settlement PDFs use copies with hidden EXIF removed. A photo is not shared if removal cannot be verified. Coordinates or addresses already visible in the image remain. Backup ZIPs that include originals may contain original EXIF and GPS data from photo records. Review the content and receiving app before sharing.\n\nCapture coordinates are excluded by default when sharing ordinary photos. This setting applies to the shared photo copies. Restore ZIPs can include original photos and stored capture coordinates.",
+              "body": "Camera → Camera options → GPS Location Record\n\nGPS recording is OFF by default on a new installation. Location permission is requested when you choose to turn GPS on in the camera. You can refuse or dismiss the notice and continue taking photos with GPS off. You can change this anytime in camera options.\n\nIn builds 23 and 24, if you turn on GPS recording and grant location permission, the app requests location while the camera is in the foreground. It stops requesting location when you turn off GPS recording, close the camera, or the app moves to the background.\n\nWhen you enable GPS recording and allow location permission, valid capture coordinates are saved in photo records on your device. You can still take and save photos with GPS off, permission denied or location unavailable.\n\nExisting coordinates, addresses, photos and original photo EXIF remain on your device. In this version, gallery photo sharing, photo ZIPs and photos attached separately to settlement PDFs use copies with hidden EXIF removed. A photo is not shared if removal cannot be verified. Coordinates or addresses already visible in the image remain. Backup ZIPs that include originals may contain original EXIF and GPS data from photo records. Review the content and receiving app before sharing.\n\nCapture coordinates are excluded by default when sharing ordinary photos. This setting applies to the shared photo copies. Restore ZIPs can include original photos and stored capture coordinates.",
               "notice": "Capture coordinates come from Android location services. On devices with Google Play services, GPS, Wi-Fi, mobile-network and sensor signals may be combined. Coordinates received by the app are saved in photo records on your device. Google Location Accuracy is separate from the app's GPS recording setting. When enabled, Google periodically collects and processes location-accuracy data such as wireless-signal and sensor information. Turning off GPS recording in the app does not change that device setting.",
               "icon": {
                 "name": "location_on_rounded",
@@ -2999,14 +2999,14 @@
             {
               "id": "check-in-photo",
               "title": "Clock-in Photo",
-              "body": "Turn this on to open the camera when you clock in.",
+              "body": "Turn this on to require a photo before saving a clock-in record.",
               "notice": null,
               "icon": null
             },
             {
               "id": "check-out-photo",
               "title": "Clock-out Photo",
-              "body": "Turn this on to open the camera when you clock out.",
+              "body": "Turn this on to require a photo before saving a clock-out record.",
               "notice": null,
               "icon": null
             },
@@ -3139,7 +3139,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · Backup / Restore",
-              "body": "Build 23\nOn the ZIP screen, tap “Save backup ZIP” to save or “Share backup ZIP” to share. Read the ZIP notice and tap “Continue” to open the Android file picker or share sheet. To restore, tap “Restore” and select one complete ZIP file.\n\nChoose a location in the Android file picker. If you choose device storage, the app saves the ZIP there. If you choose a cloud location, the file may be sent to that service.\n\nIn the Android share sheet, choose the app that will receive the ZIP. Check that saving has finished in the selected app.\n\nFor a split backup in internal storage, choose “Select a complete backup folder” on the ZIP backup screen, then select the folder containing every backup file and subfolder.\n\nThis standard ZIP is an unencrypted copy of the work data, settings, photos and other data included in the backup; it does not include Terms confirmation or acceptance records. It can include original photos and their location, capture-time, and device metadata, along with workplaces, addresses, work records, pay, and notes. Check the storage location and recipient before you save or share the file. If you save the ZIP outside the app, a copy remains at that location.\n\nThe option to exclude capture coordinates in Gallery applies to that photo-copy share. Backup ZIPs preserve original photos and may also include capture coordinates stored in photo records.\n\nOn the Build 21 ZIP screen, tap “Backup” to save a ZIP, “Create external backup” to open Android’s share sheet, or “Restore” to select a backup.\n\nIn Build 21, ZIP restore accepts one complete ZIP file. For a split backup on SD or USB, keep every file from the same backup set together.",
+              "body": "Build 24\nOn the ZIP screen, tap “Save backup ZIP” to save or “Share backup ZIP” to share. Read the ZIP notice and tap “Continue” to open the Android file picker or share sheet. To restore, tap “Restore” and select one complete ZIP file.\n\nChoose a location in the Android file picker. If you choose device storage, the app saves the ZIP there. If you choose a cloud location, the file may be sent to that service.\n\nIn the Android share sheet, choose the app that will receive the ZIP. Check that saving has finished in the selected app.\n\nFor a split backup in internal storage, choose “Select a complete backup folder” on the ZIP backup screen, then select the folder containing every backup file and subfolder.\n\nThis standard ZIP is an unencrypted copy of the work data, settings, photos and other data included in the backup; it does not include Terms confirmation or acceptance records. It can include original photos and their location, capture-time, and device metadata, along with workplaces, addresses, work records, pay, and notes. Check the storage location and recipient before you save or share the file. If you save the ZIP outside the app, a copy remains at that location.\n\nThe option to exclude capture coordinates in Gallery applies to that photo-copy share. Backup ZIPs preserve original photos and may also include capture coordinates stored in photo records.\n\nOn the Build 21 ZIP screen, tap “Backup” to save a ZIP, “Create external backup” to open Android’s share sheet, or “Restore” to select a backup.\n\nIn Build 21, ZIP restore accepts one complete ZIP file. For a split backup on SD or USB, keep every file from the same backup set together.",
               "notice": "Choose a location in the Android file picker. If you choose device storage, the app saves the ZIP there. If you choose a cloud location, the file may be sent to that service. In the Android share sheet, choose the app that will receive the ZIP. Check that saving has finished in the selected app. To restore, select the backup file yourself in the system file picker. Manage or delete external copies in the app or storage where you saved them. Direct uploads and automatic resumption by TAIPOPO are not provided.",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -3286,7 +3286,7 @@
             {
               "id": "privacy",
               "title": "Privacy policy",
-              "body": "Firebase Crashlytics crash reporting is unavailable in builds 22 and 23.\n\nThe following applies only to earlier versions that offer crash reporting. In Settings → Privacy choices, turn off crash diagnostics to stop new crash report uploads. Reports already sent and the installation ID are not deleted immediately.",
+              "body": "Firebase Crashlytics error diagnostics are disabled in TAIPOPO builds 22, 23, and 24.\n\nThe following applies only to earlier versions that offer crash reporting. In Settings → Privacy choices, turn off crash diagnostics to stop new crash report uploads. Reports already sent and the installation ID are not deleted immediately.",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -3591,7 +3591,7 @@
             {
               "id": "break",
               "title": "休息时间",
-              "body": "设置休息时间后，会反映在实际工时和工资计算中。",
+              "body": "计算实际工作时间和工资时，会从在工作地点停留的时间中扣除输入的休息时间。",
               "notice": null,
               "icon": null
             },
@@ -4089,8 +4089,8 @@
             },
             {
               "id": "settlement-claim",
-              "title": "请款",
-              "body": "在结算的“单独请款”中记录工资和津贴之外应收的款项，例如垫付的材料费、交通费或另行约定的额外工作费用。可以跟踪付款请求和收款状态。 版本 21 中，该卡片显示为“费用报销”。",
+              "title": "费用报销",
+              "body": "在“结算”的“费用报销”中记录工资和津贴之外应收的款项，例如垫付的材料费、交通费或另行约定的额外工作费用。可以跟踪付款请求和收款状态。",
               "notice": null,
               "icon": {
                 "name": "request_quote_rounded",
@@ -4295,7 +4295,7 @@
             {
               "id": "camera-gps-record",
               "title": "GPS定位记录",
-              "body": "相机 → 相机选项 → GPS定位记录\n\n新安装时，GPS 记录默认关闭。只有在相机中选择开启 GPS 时才会请求位置权限。拒绝或关闭说明后，仍可在 GPS 关闭的状态下继续拍摄，并可随时在相机选项中更改。\n\n在构建版本 23 中，如果你开启 GPS 记录并授予位置权限，应用会在相机处于前台时请求位置信息。关闭 GPS 记录、关闭相机或应用切换到后台时，应用会停止请求位置信息。\n\n开启 GPS 记录并允许位置权限后，有效的拍摄坐标会保存在设备内的照片记录中。即使 GPS 关闭、权限被拒绝或无法获取位置，也可以拍摄并保存照片。\n\n现有坐标、地址、照片和原始照片的EXIF保留在设备上。此版本的图库照片分享、照片ZIP以及与结算PDF分开附加的照片，均使用已移除隐藏EXIF的副本。无法确认移除结果的照片不会被分享。图像中已经可见的坐标或地址仍会保留。包含原图的备份ZIP可能含有原始EXIF和照片记录中的GPS信息。分享前请检查内容和接收应用。\n\n普通照片分享默认不包含拍摄坐标。此设置适用于分享的照片副本。用于恢复的 ZIP 文件可能包含原始照片及已保存的拍摄坐标。",
+              "body": "相机 → 相机选项 → GPS定位记录\n\n新安装时，GPS 记录默认关闭。只有在相机中选择开启 GPS 时才会请求位置权限。拒绝或关闭说明后，仍可在 GPS 关闭的状态下继续拍摄，并可随时在相机选项中更改。\n\n在构建版本 23 和 24 中，如果你开启 GPS 记录并授予位置权限，应用会在相机处于前台时请求位置信息。关闭 GPS 记录、关闭相机或应用切换到后台时，应用会停止请求位置信息。\n\n开启 GPS 记录并允许位置权限后，有效的拍摄坐标会保存在设备内的照片记录中。即使 GPS 关闭、权限被拒绝或无法获取位置，也可以拍摄并保存照片。\n\n现有坐标、地址、照片和原始照片的EXIF保留在设备上。此版本的图库照片分享、照片ZIP以及与结算PDF分开附加的照片，均使用已移除隐藏EXIF的副本。无法确认移除结果的照片不会被分享。图像中已经可见的坐标或地址仍会保留。包含原图的备份ZIP可能含有原始EXIF和照片记录中的GPS信息。分享前请检查内容和接收应用。\n\n普通照片分享默认不包含拍摄坐标。此设置适用于分享的照片副本。用于恢复的 ZIP 文件可能包含原始照片及已保存的拍摄坐标。",
               "notice": "拍摄坐标来自 Android 位置信息服务。在安装了 Google Play 服务的设备上，可能会结合使用 GPS、Wi-Fi、移动网络和传感器信号。应用收到的坐标保存在设备上的照片记录中。Google 位置信息精确度是独立于应用 GPS 记录选项的设备设置。开启后，Google 会定期收集和处理无线信号、传感器信息等位置精确度数据。在应用中关闭 GPS 记录不会更改这项设备设置。",
               "icon": {
                 "name": "location_on_rounded",
@@ -4779,7 +4779,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · 备份 / 恢复",
-              "body": "构建版本 23\n在 ZIP 页面，点击“保存备份 ZIP”保存，或点击“分享备份 ZIP”分享。阅读 ZIP 提示后，点击“继续”打开 Android 文件选择器或分享面板。要恢复，请点击“恢复”，然后选择一个完整的 ZIP 文件。\n\n在 Android 文件选择器中选择保存位置。如果选择设备存储，ZIP 文件将保存在该位置。如果选择云端位置，文件可能会发送到相应服务。\n\n在 Android 分享面板中选择接收 ZIP 文件的应用。请在所选应用中确认保存完成。\n\n对于内部存储中的分卷备份，请在 ZIP 备份页面使用选择完整备份文件夹的选项，然后选择包含所有备份文件和子文件夹的文件夹。\n\n此标准 ZIP 是备份范围内的工作数据、设置、照片等数据的未加密副本，不包含条款确认或接受记录。它可能包含原始照片及其位置、拍摄时间和设备元数据，以及工作地点、地址、工作记录、工资和备注。保存或分享前，请确认保存位置和接收方。如果将 ZIP 保存在应用外，副本会留在该位置。\n\n在图库中选择排除拍摄坐标，只适用于此次分享的照片副本。备份 ZIP 会保留原始照片，也可能包含照片记录中保存的拍摄坐标。\n\n在版本 21 的 ZIP 界面中，点击“备份”保存、“创建外部备份”分享，或点击“恢复”选择备份。\n\n版本 21 的 ZIP 恢复只选一个完整的 ZIP 文件。请将 SD 卡或 USB 中同一组分卷备份的所有文件放在一起。",
+              "body": "构建版本 24\n在 ZIP 页面，点击“保存备份 ZIP”保存，或点击“分享备份 ZIP”分享。阅读 ZIP 提示后，点击“继续”打开 Android 文件选择器或分享面板。要恢复，请点击“恢复”，然后选择一个完整的 ZIP 文件。\n\n在 Android 文件选择器中选择保存位置。如果选择设备存储，ZIP 文件将保存在该位置。如果选择云端位置，文件可能会发送到相应服务。\n\n在 Android 分享面板中选择接收 ZIP 文件的应用。请在所选应用中确认保存完成。\n\n对于内部存储中的分卷备份，请在 ZIP 备份页面使用选择完整备份文件夹的选项，然后选择包含所有备份文件和子文件夹的文件夹。\n\n此标准 ZIP 是备份范围内的工作数据、设置、照片等数据的未加密副本，不包含条款确认或接受记录。它可能包含原始照片及其位置、拍摄时间和设备元数据，以及工作地点、地址、工作记录、工资和备注。保存或分享前，请确认保存位置和接收方。如果将 ZIP 保存在应用外，副本会留在该位置。\n\n在图库中选择排除拍摄坐标，只适用于此次分享的照片副本。备份 ZIP 会保留原始照片，也可能包含照片记录中保存的拍摄坐标。\n\n在版本 21 的 ZIP 界面中，点击“备份”保存、“创建外部备份”分享，或点击“恢复”选择备份。\n\n版本 21 的 ZIP 恢复只选一个完整的 ZIP 文件。请将 SD 卡或 USB 中同一组分卷备份的所有文件放在一起。",
               "notice": "在 Android 文件选择器中选择保存位置。如果选择设备存储，ZIP 文件将保存在该位置。如果选择云端位置，文件可能会发送到相应服务。在 Android 分享面板中选择接收 ZIP 文件的应用。请在所选应用中确认保存完成。恢复时，请在系统文件选择器中自行选择备份文件。外部副本需在保存它的应用或存储位置直接管理或删除。TAIPOPO不提供直接上传或自动续传。",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -4835,7 +4835,7 @@
             {
               "id": "trash",
               "title": "垃圾",
-              "body": "您可以在 30 天内从“垃圾箱”中恢复它们。",
+              "body": "移到“垃圾”的照片可在 30 天内恢复。永久删除的照片无法恢复。",
               "notice": null,
               "icon": {
                 "name": "folder_delete_outlined",
@@ -4926,7 +4926,7 @@
             {
               "id": "privacy",
               "title": "隐私政策",
-              "body": "构建版本 22 和 23 无法使用 Firebase Crashlytics 崩溃诊断。\n\n以下说明仅适用于提供崩溃诊断的旧版本。 在设置的“隐私选择”中关闭故障诊断，即可停止上传新的崩溃报告。已发送的报告和安装 ID 不会立即删除。",
+              "body": "TAIPOPO 构建版本 22、23 和 24 中的 Firebase Crashlytics 错误诊断已停用。\n\n以下说明仅适用于提供崩溃诊断的旧版本。 在设置的“隐私选择”中关闭故障诊断，即可停止上传新的崩溃报告。已发送的报告和安装 ID 不会立即删除。",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -5231,7 +5231,7 @@
             {
               "id": "break",
               "title": "休憩時間",
-              "body": "休憩時間の設定は、実労働時間と給与の計算に反映されます。",
+              "body": "入力した休憩時間は滞在時間から差し引かれ、実労働時間と給与の計算に反映されます。",
               "notice": null,
               "icon": null
             },
@@ -5729,8 +5729,8 @@
             },
             {
               "id": "settlement-claim",
-              "title": "請求",
-              "body": "精算の「別途請求」で、賃金や手当とは別に受け取る金額を管理できます。立て替えた材料費や交通費、別途合意した追加作業費などを登録し、支払いを依頼したか、受け取ったかを記録できます。 ビルド21ではカード名が「立替経費の請求」と表示されます。",
+              "title": "立替経費の請求",
+              "body": "「精算」の「立替経費の請求」で、賃金や手当とは別に受け取る金額を管理できます。立て替えた材料費や交通費、別途合意した追加作業費などを登録し、支払いを依頼したか、受け取ったかを記録できます。",
               "notice": null,
               "icon": {
                 "name": "request_quote_rounded",
@@ -5935,7 +5935,7 @@
             {
               "id": "camera-gps-record",
               "title": "GPS位置記録",
-              "body": "カメラ → カメラのオプション → GPS位置記録\n\n新規インストール時のGPS記録は初期設定でオフです。カメラでGPSをオンにすることを選んだ場合に位置情報の権限を求めます。拒否したり案内を閉じたりしても、GPSをオフにしたまま撮影を続けられます。カメラのオプションでいつでも変更できます。\n\nビルド23では、GPS記録をオンにして位置情報の利用を許可すると、カメラがフォアグラウンドにある間、アプリが位置情報を要求します。GPS記録をオフにするか、カメラを閉じるか、アプリがバックグラウンドに移行すると、位置情報の要求を停止します。\n\nGPS記録をオンにして位置情報へのアクセスを許可すると、有効な撮影座標を端末内の写真記録に保存します。GPSがオフ、権限が拒否された場合や位置を取得できない場合も、写真を撮影・保存できます。\n\n既存の座標・住所・写真と元の写真のEXIFは端末に保持されます。このバージョンでは、ギャラリーの写真共有、写真ZIP、精算PDFとは別に添付する写真に、隠れたEXIFを削除したコピーを使います。削除を確認できない写真は共有しません。画像にすでに表示されている座標・住所は残ります。元の写真を含むバックアップZIPには、元のEXIFと写真記録のGPS情報が含まれる場合があります。共有前に内容と受信アプリを確認してください。\n\n通常の写真共有では、撮影座標は初期設定で除外されます。この設定は共有する写真のコピーに適用されます。復元用ZIPには元の写真と保存済みの撮影座標が含まれる場合があります。",
+              "body": "カメラ → カメラのオプション → GPS位置記録\n\n新規インストール時のGPS記録は初期設定でオフです。カメラでGPSをオンにすることを選んだ場合に位置情報の権限を求めます。拒否したり案内を閉じたりしても、GPSをオフにしたまま撮影を続けられます。カメラのオプションでいつでも変更できます。\n\nビルド23・24では、GPS記録をオンにして位置情報の利用を許可すると、カメラがフォアグラウンドにある間、アプリが位置情報を要求します。GPS記録をオフにするか、カメラを閉じるか、アプリがバックグラウンドに移行すると、位置情報の要求を停止します。\n\nGPS記録をオンにして位置情報へのアクセスを許可すると、有効な撮影座標を端末内の写真記録に保存します。GPSがオフ、権限が拒否された場合や位置を取得できない場合も、写真を撮影・保存できます。\n\n既存の座標・住所・写真と元の写真のEXIFは端末に保持されます。このバージョンでは、ギャラリーの写真共有、写真ZIP、精算PDFとは別に添付する写真に、隠れたEXIFを削除したコピーを使います。削除を確認できない写真は共有しません。画像にすでに表示されている座標・住所は残ります。元の写真を含むバックアップZIPには、元のEXIFと写真記録のGPS情報が含まれる場合があります。共有前に内容と受信アプリを確認してください。\n\n通常の写真共有では、撮影座標は初期設定で除外されます。この設定は共有する写真のコピーに適用されます。復元用ZIPには元の写真と保存済みの撮影座標が含まれる場合があります。",
               "notice": "撮影座標は Android の位置情報サービスから取得します。Google Play 開発者サービスがある端末では、GPS、Wi-Fi、携帯電話網、センサーの信号が組み合わされる場合があります。アプリが受け取った座標は、端末内の写真記録に保存します。「Google 位置情報の精度」は、アプリの GPS 記録設定とは別の端末設定です。有効にすると、Google は無線信号やセンサー情報などの位置精度データを定期的に収集・処理します。アプリで GPS 記録をオフにしても、この端末設定は変わりません。",
               "icon": {
                 "name": "location_on_rounded",
@@ -6313,7 +6313,7 @@
             },
             {
               "id": "capture-haptic",
-              "title": "撮影時の振動",
+              "title": "キャプチャハプティック（撮影時の振動）",
               "body": "撮影の成功・失敗を振動で知らせます。",
               "notice": null,
               "icon": null
@@ -6419,7 +6419,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · バックアップ / 復元",
-              "body": "ビルド23\nZIP 画面で、保存するには「バックアップZIPを保存」、共有するには「バックアップZIPを共有」をタップします。ZIP の注意事項を読み、「続ける」をタップすると、Android のファイル選択画面または共有メニューが開きます。復元するには「復元」をタップし、完全な ZIP ファイルを 1 つ選びます。\n\nAndroidのファイル選択画面で保存先を選びます。端末内の保存先を選ぶと、その場所にZIPが保存されます。クラウド上の保存先を選ぶと、そのサービスにファイルが送られる場合があります。\n\nAndroidの共有画面でZIPを受け取るアプリを選びます。保存完了は選んだアプリで確認してください。\n\n内部ストレージの分割バックアップを復元するには、ZIPバックアップ画面で完全なバックアップフォルダを選択する項目を使い、すべてのファイルとサブフォルダを含むフォルダを選んでください。\n\nこの標準ZIPは、バックアップ対象の業務データ、設定、写真などの暗号化されていないコピーであり、規約の確認・同意記録は含みません。元の写真とその位置情報、撮影時刻、端末メタデータのほか、勤務先、住所、勤務記録、給与、メモが含まれる場合があります。保存または共有する前に、保存先と共有相手を確認してください。アプリの外にZIPを保存すると、その場所にコピーが残ります。\n\nギャラリーで撮影座標を除外する設定は、その写真コピーの共有に適用されます。バックアップ ZIP には写真の原本が保存され、写真記録に保存した撮影座標も含まれる場合があります。\n\nビルド21の ZIP 画面で、保存は「バックアップ」、共有は「外部バックアップを作成」、読み込みは「復元」をタップします。\n\nビルド21の ZIP 復元では、完全な ZIP ファイルを1つ選びます。SD・USB にある分割バックアップは、同じセットのファイルをすべて一緒に保管してください。",
+              "body": "ビルド24\nZIP 画面で、保存するには「バックアップZIPを保存」、共有するには「バックアップZIPを共有」をタップします。ZIP の注意事項を読み、「続ける」をタップすると、Android のファイル選択画面または共有メニューが開きます。復元するには「復元」をタップし、完全な ZIP ファイルを 1 つ選びます。\n\nAndroidのファイル選択画面で保存先を選びます。端末内の保存先を選ぶと、その場所にZIPが保存されます。クラウド上の保存先を選ぶと、そのサービスにファイルが送られる場合があります。\n\nAndroidの共有画面でZIPを受け取るアプリを選びます。保存完了は選んだアプリで確認してください。\n\n内部ストレージの分割バックアップを復元するには、ZIPバックアップ画面で完全なバックアップフォルダを選択する項目を使い、すべてのファイルとサブフォルダを含むフォルダを選んでください。\n\nこの標準ZIPは、バックアップ対象の業務データ、設定、写真などの暗号化されていないコピーであり、規約の確認・同意記録は含みません。元の写真とその位置情報、撮影時刻、端末メタデータのほか、勤務先、住所、勤務記録、給与、メモが含まれる場合があります。保存または共有する前に、保存先と共有相手を確認してください。アプリの外にZIPを保存すると、その場所にコピーが残ります。\n\nギャラリーで撮影座標を除外する設定は、その写真コピーの共有に適用されます。バックアップ ZIP には写真の原本が保存され、写真記録に保存した撮影座標も含まれる場合があります。\n\nビルド21の ZIP 画面で、保存は「バックアップ」、共有は「外部バックアップを作成」、読み込みは「復元」をタップします。\n\nビルド21の ZIP 復元では、完全な ZIP ファイルを1つ選びます。SD・USB にある分割バックアップは、同じセットのファイルをすべて一緒に保管してください。",
               "notice": "Androidのファイル選択画面で保存先を選びます。端末内の保存先を選ぶと、その場所にZIPが保存されます。クラウド上の保存先を選ぶと、そのサービスにファイルが送られる場合があります。Androidの共有画面でZIPを受け取るアプリを選びます。保存完了は選んだアプリで確認してください。復元時はシステムのファイル選択画面でバックアップファイルを自分で選びます。外部コピーは保存したアプリや保存先で直接管理・削除してください。TAIPOPOによる直接アップロードや自動再開は提供していません。",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -6475,7 +6475,7 @@
             {
               "id": "trash",
               "title": "ゴミ箱",
-              "body": "30 日間はゴミ箱から復元できます。",
+              "body": "ゴミ箱に移動した写真は30日間復元できます。完全に削除した写真は復元できません。",
               "notice": null,
               "icon": {
                 "name": "folder_delete_outlined",
@@ -6566,7 +6566,7 @@
             {
               "id": "privacy",
               "title": "プライバシーポリシー",
-              "body": "ビルド22と23では、Firebase Crashlyticsによるクラッシュ診断を利用できません。\n\n以下は、クラッシュ診断を提供する以前のバージョンにのみ適用されます。 設定の「プライバシーの選択」でエラー診断をオフにすると、新しい障害レポートの送信が止まります。送信済みのレポートとインストール ID は直ちには削除されません。",
+              "body": "TAIPOPOのビルド22・23・24では、Firebase Crashlyticsのエラー診断は無効です。\n\n以下は、クラッシュ診断を提供する以前のバージョンにのみ適用されます。 設定の「プライバシーの選択」でエラー診断をオフにすると、新しい障害レポートの送信が止まります。送信済みのレポートとインストール ID は直ちには削除されません。",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -6871,7 +6871,7 @@
             {
               "id": "break",
               "title": "ब्रेक",
-              "body": "विराम की सेटिंग का उपयोग वास्तविक कार्य अवधि और वेतन की गणना में किया जाता है।",
+              "body": "दर्ज किया गया ब्रेक का समय कार्यस्थल पर बिताए गए कुल समय से घटाकर वास्तविक कार्य समय और वेतन की गणना की जाती है।",
               "notice": null,
               "icon": null
             },
@@ -7369,8 +7369,8 @@
             },
             {
               "id": "settlement-claim",
-              "title": "भुगतान अनुरोध",
-              "body": "निपटान में अलग भुगतान दावे से वेतन और भत्तों के अलावा मिलने वाली रकम दर्ज करें। इसमें पहले दिए गए सामग्री या यात्रा खर्च या अलग से तय किए गए अतिरिक्त काम का पैसा शामिल हो सकता है। भुगतान माँगने और मिलने की स्थिति दर्ज करें। बिल्ड 21 में कार्ड का नाम “खर्च की प्रतिपूर्ति” है।",
+              "title": "खर्च की प्रतिपूर्ति",
+              "body": "“हिसाब-किताब” में “खर्च की प्रतिपूर्ति” से वेतन और भत्तों के अलावा मिलने वाली रकम दर्ज करें। इसमें पहले दिए गए सामग्री या यात्रा खर्च या अलग से तय किए गए अतिरिक्त काम का पैसा शामिल हो सकता है। भुगतान माँगने और मिलने की स्थिति दर्ज करें।",
               "notice": null,
               "icon": {
                 "name": "request_quote_rounded",
@@ -7575,7 +7575,7 @@
             {
               "id": "camera-gps-record",
               "title": "जीपीएस स्थान रिकार्ड",
-              "body": "कैमरा → कैमरा विकल्प → जीपीएस स्थान रिकार्ड\n\nनए इंस्टॉल में GPS रिकॉर्डिंग डिफ़ॉल्ट रूप से बंद रहती है। कैमरे में GPS चालू करने का विकल्प चुनने पर स्थान की अनुमति माँगी जाती है। अनुमति न देकर या नोटिस बंद करके भी GPS बंद रखते हुए फ़ोटो ले सकते हैं। इसे कैमरा विकल्पों में कभी भी बदल सकते हैं।\n\nबिल्ड 23 में, अगर आप GPS रिकॉर्डिंग चालू करते हैं और स्थान की अनुमति देते हैं, तो कैमरा सामने खुला रहने के दौरान ऐप स्थान का अनुरोध करता है। GPS रिकॉर्डिंग बंद करने, कैमरा बंद करने या ऐप के बैकग्राउंड में जाने पर स्थान के अनुरोध बंद हो जाते हैं।\n\nGPS रिकॉर्डिंग चालू करने और स्थान की अनुमति देने पर, मान्य कैप्चर निर्देशांक आपके डिवाइस के फ़ोटो रिकॉर्ड में सहेजे जाते हैं। GPS बंद होने, अनुमति न देने या स्थान न मिलने पर भी आप फ़ोटो ले और सहेज सकते हैं।\n\nमौजूदा निर्देशांक, पते, फ़ोटो और मूल फ़ोटो का EXIF आपके डिवाइस पर सुरक्षित रहता है। इस संस्करण में गैलरी से साझा फ़ोटो, फ़ोटो ZIP और निपटान PDF के साथ अलग से संलग्न फ़ोटो के लिए ऐसी प्रतियाँ जिनसे छिपा हुआ EXIF हटा दिया गया है उपयोग होती हैं। हटाने की पुष्टि न हो सके तो वह फ़ोटो साझा नहीं होती। चित्र में पहले से दिख रहे निर्देशांक या पते बने रहते हैं। मूल फ़ोटो वाली बैकअप ZIP में मूल EXIF और फ़ोटो रिकॉर्ड का GPS डेटा हो सकता है। साझा करने से पहले सामग्री और प्राप्तकर्ता ऐप जाँचें।\n\nसामान्य तरीके से फ़ोटो शेयर करने पर, फ़ोटो लेते समय दर्ज किए गए निर्देशांक डिफ़ॉल्ट रूप से शामिल नहीं होते। यह सेटिंग शेयर की जाने वाली फ़ोटो की कॉपी पर लागू होती है। बहाली वाले ZIP में मूल फ़ोटो और सहेजे गए निर्देशांक हो सकते हैं।",
+              "body": "कैमरा → कैमरा विकल्प → जीपीएस स्थान रिकार्ड\n\nनए इंस्टॉल में GPS रिकॉर्डिंग डिफ़ॉल्ट रूप से बंद रहती है। कैमरे में GPS चालू करने का विकल्प चुनने पर स्थान की अनुमति माँगी जाती है। अनुमति न देकर या नोटिस बंद करके भी GPS बंद रखते हुए फ़ोटो ले सकते हैं। इसे कैमरा विकल्पों में कभी भी बदल सकते हैं।\n\nबिल्ड 23 और 24 में, अगर आप GPS रिकॉर्डिंग चालू करते हैं और स्थान की अनुमति देते हैं, तो कैमरा सामने खुला रहने के दौरान ऐप स्थान का अनुरोध करता है। GPS रिकॉर्डिंग बंद करने, कैमरा बंद करने या ऐप के बैकग्राउंड में जाने पर स्थान के अनुरोध बंद हो जाते हैं।\n\nGPS रिकॉर्डिंग चालू करने और स्थान की अनुमति देने पर, मान्य कैप्चर निर्देशांक आपके डिवाइस के फ़ोटो रिकॉर्ड में सहेजे जाते हैं। GPS बंद होने, अनुमति न देने या स्थान न मिलने पर भी आप फ़ोटो ले और सहेज सकते हैं।\n\nमौजूदा निर्देशांक, पते, फ़ोटो और मूल फ़ोटो का EXIF आपके डिवाइस पर सुरक्षित रहता है। इस संस्करण में गैलरी से साझा फ़ोटो, फ़ोटो ZIP और निपटान PDF के साथ अलग से संलग्न फ़ोटो के लिए ऐसी प्रतियाँ जिनसे छिपा हुआ EXIF हटा दिया गया है उपयोग होती हैं। हटाने की पुष्टि न हो सके तो वह फ़ोटो साझा नहीं होती। चित्र में पहले से दिख रहे निर्देशांक या पते बने रहते हैं। मूल फ़ोटो वाली बैकअप ZIP में मूल EXIF और फ़ोटो रिकॉर्ड का GPS डेटा हो सकता है। साझा करने से पहले सामग्री और प्राप्तकर्ता ऐप जाँचें।\n\nसामान्य तरीके से फ़ोटो शेयर करने पर, फ़ोटो लेते समय दर्ज किए गए निर्देशांक डिफ़ॉल्ट रूप से शामिल नहीं होते। यह सेटिंग शेयर की जाने वाली फ़ोटो की कॉपी पर लागू होती है। बहाली वाले ZIP में मूल फ़ोटो और सहेजे गए निर्देशांक हो सकते हैं।",
               "notice": "फ़ोटो के स्थान निर्देशांक Android की स्थान सेवाओं से मिलते हैं। Google Play सेवाओं वाले डिवाइस पर GPS, वाई-फ़ाई, मोबाइल नेटवर्क और सेंसर के सिग्नल एक साथ इस्तेमाल हो सकते हैं। ऐप को मिले निर्देशांक आपके डिवाइस के फ़ोटो रिकॉर्ड में सहेजे जाते हैं। Google की जगह की सटीक जानकारी की सेटिंग, ऐप की GPS रिकॉर्डिंग सेटिंग से अलग है। इसे चालू करने पर Google वायरलेस सिग्नल और सेंसर की जानकारी जैसे स्थान की सटीकता से जुड़े डेटा को समय-समय पर इकट्ठा और प्रोसेस करता है। ऐप में GPS रिकॉर्डिंग बंद करने से डिवाइस की यह सेटिंग नहीं बदलती।",
               "icon": {
                 "name": "location_on_rounded",
@@ -8059,7 +8059,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · बैकअप / पुनर्स्थापित करें",
-              "body": "बिल्ड 23\nZIP स्क्रीन पर सहेजने के लिए “बैकअप ZIP सहेजें” पर या साझा करने के लिए “बैकअप ZIP साझा करें” पर टैप करें। ZIP सूचना पढ़ें और Android फ़ाइल चयनकर्ता या शेयर मेनू खोलने के लिए “जारी रखें” पर टैप करें। पुनर्स्थापित करने के लिए “पुनर्स्थापित करें” पर टैप करें और एक पूरी ZIP फ़ाइल चुनें।\n\nAndroid के फ़ाइल चयनकर्ता में सहेजने की जगह चुनें। डिवाइस का स्टोरेज चुनने पर ZIP वहीं सहेजी जाती है। क्लाउड में कोई जगह चुनने पर फ़ाइल उस सेवा को भेजी जा सकती है।\n\nAndroid के शेयर मेनू में वह ऐप चुनें जिसे ZIP भेजनी है। चुने हुए ऐप में सहेजना पूरा होने की जाँच करें।\n\nइंटरनल स्टोरेज में रखे विभाजित बैकअप के लिए, ZIP बैकअप स्क्रीन पर पूरा बैकअप फ़ोल्डर चुनने का विकल्प इस्तेमाल करें। वह फ़ोल्डर चुनें जिसमें बैकअप की सभी फ़ाइलें और सबफ़ोल्डर हैं।\n\nयह मानक ZIP बैकअप में शामिल कार्य डेटा, सेटिंग, फ़ोटो और अन्य डेटा की बिना एन्क्रिप्ट की गई प्रति है; इसमें शर्तों की पुष्टि या स्वीकृति के अभिलेख शामिल नहीं होते। इसमें मूल फ़ोटो और उनके स्थान, कैप्चर समय और डिवाइस मेटाडेटा के साथ कार्यस्थल, पते, कार्य रिकॉर्ड, वेतन और नोट शामिल हो सकते हैं। फ़ाइल सहेजने या साझा करने से पहले जगह और प्राप्तकर्ता की जाँच करें। अगर आप ZIP को ऐप के बाहर सहेजते हैं, तो उसकी एक प्रति उस जगह रहती है।\n\nगैलरी में फ़ोटो लेते समय के निर्देशांक हटाने का विकल्प केवल उस फ़ोटो कॉपी को साझा करने पर लागू होता है। बैकअप ZIP में मूल फ़ोटो सुरक्षित रहती हैं और फ़ोटो रिकॉर्ड में सहेजे गए निर्देशांक भी शामिल हो सकते हैं।\n\nबिल्ड 21 की ZIP स्क्रीन पर सहेजने के लिए “बैकअप”, साझा करने के लिए “बाहरी बैकअप बनाएँ”, या बैकअप चुनने के लिए “पुनर्स्थापित करें” पर टैप करें।\n\nबिल्ड 21 में ZIP बहाल करने के लिए एक पूरी ZIP फ़ाइल चुनें। SD या USB पर कई हिस्सों वाले बैकअप के एक ही सेट की सभी फ़ाइलें साथ रखें।",
+              "body": "बिल्ड 24\nZIP स्क्रीन पर सहेजने के लिए “बैकअप ZIP सहेजें” पर या साझा करने के लिए “बैकअप ZIP साझा करें” पर टैप करें। ZIP सूचना पढ़ें और Android फ़ाइल चयनकर्ता या शेयर मेनू खोलने के लिए “जारी रखें” पर टैप करें। पुनर्स्थापित करने के लिए “पुनर्स्थापित करें” पर टैप करें और एक पूरी ZIP फ़ाइल चुनें।\n\nAndroid के फ़ाइल चयनकर्ता में सहेजने की जगह चुनें। डिवाइस का स्टोरेज चुनने पर ZIP वहीं सहेजी जाती है। क्लाउड में कोई जगह चुनने पर फ़ाइल उस सेवा को भेजी जा सकती है।\n\nAndroid के शेयर मेनू में वह ऐप चुनें जिसे ZIP भेजनी है। चुने हुए ऐप में सहेजना पूरा होने की जाँच करें।\n\nइंटरनल स्टोरेज में रखे विभाजित बैकअप के लिए, ZIP बैकअप स्क्रीन पर पूरा बैकअप फ़ोल्डर चुनने का विकल्प इस्तेमाल करें। वह फ़ोल्डर चुनें जिसमें बैकअप की सभी फ़ाइलें और सबफ़ोल्डर हैं।\n\nयह मानक ZIP बैकअप में शामिल कार्य डेटा, सेटिंग, फ़ोटो और अन्य डेटा की बिना एन्क्रिप्ट की गई प्रति है; इसमें शर्तों की पुष्टि या स्वीकृति के अभिलेख शामिल नहीं होते। इसमें मूल फ़ोटो और उनके स्थान, कैप्चर समय और डिवाइस मेटाडेटा के साथ कार्यस्थल, पते, कार्य रिकॉर्ड, वेतन और नोट शामिल हो सकते हैं। फ़ाइल सहेजने या साझा करने से पहले जगह और प्राप्तकर्ता की जाँच करें। अगर आप ZIP को ऐप के बाहर सहेजते हैं, तो उसकी एक प्रति उस जगह रहती है।\n\nगैलरी में फ़ोटो लेते समय के निर्देशांक हटाने का विकल्प केवल उस फ़ोटो कॉपी को साझा करने पर लागू होता है। बैकअप ZIP में मूल फ़ोटो सुरक्षित रहती हैं और फ़ोटो रिकॉर्ड में सहेजे गए निर्देशांक भी शामिल हो सकते हैं।\n\nबिल्ड 21 की ZIP स्क्रीन पर सहेजने के लिए “बैकअप”, साझा करने के लिए “बाहरी बैकअप बनाएँ”, या बैकअप चुनने के लिए “पुनर्स्थापित करें” पर टैप करें।\n\nबिल्ड 21 में ZIP बहाल करने के लिए एक पूरी ZIP फ़ाइल चुनें। SD या USB पर कई हिस्सों वाले बैकअप के एक ही सेट की सभी फ़ाइलें साथ रखें।",
               "notice": "Android के फ़ाइल चयनकर्ता में सहेजने की जगह चुनें। डिवाइस का स्टोरेज चुनने पर ZIP वहीं सहेजी जाती है। क्लाउड में कोई जगह चुनने पर फ़ाइल उस सेवा को भेजी जा सकती है। Android के शेयर मेनू में वह ऐप चुनें जिसे ZIP भेजनी है। चुने हुए ऐप में सहेजना पूरा होने की जाँच करें। पुनर्स्थापना के लिए सिस्टम फ़ाइल चयनकर्ता में बैकअप फ़ाइल स्वयं चुनें। बाहरी प्रतियाँ उसी ऐप या स्टोरेज में प्रबंधित या हटाएँ जहाँ आपने उन्हें सहेजा था। TAIPOPO सीधे अपलोड या अपने आप फिर शुरू करने की सुविधा नहीं देता।",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -8115,7 +8115,7 @@
             {
               "id": "trash",
               "title": "कचरा",
-              "body": "आप उन्हें 30 दिनों के लिए कूड़ेदान से पुनर्स्थापित कर सकते हैं।",
+              "body": "“कचरा” में भेजी गई फ़ोटो 30 दिनों तक वापस लाई जा सकती हैं। स्थायी रूप से हटाई गई फ़ोटो वापस नहीं लाई जा सकतीं।",
               "notice": null,
               "icon": {
                 "name": "folder_delete_outlined",
@@ -8206,7 +8206,7 @@
             {
               "id": "privacy",
               "title": "गोपनीयता नीति",
-              "body": "बिल्ड 22 और 23 में Firebase Crashlytics की क्रैश रिपोर्टिंग उपलब्ध नहीं है।\n\nनीचे दिए गए निर्देश केवल उन पुराने वर्शन पर लागू होते हैं जिनमें क्रैश रिपोर्टिंग उपलब्ध है। नई क्रैश रिपोर्ट भेजना रोकने के लिए सेटिंग → गोपनीयता विकल्प में क्रैश की जानकारी भेजना बंद करें। पहले भेजी गई रिपोर्ट और इंस्टॉलेशन आईडी तुरंत नहीं मिटतीं।",
+              "body": "TAIPOPO के बिल्ड 22, 23 और 24 में Firebase Crashlytics की गड़बड़ी की जाँच बंद है।\n\nनीचे दिए गए निर्देश केवल उन पुराने वर्शन पर लागू होते हैं जिनमें क्रैश रिपोर्टिंग उपलब्ध है। नई क्रैश रिपोर्ट भेजना रोकने के लिए सेटिंग → गोपनीयता विकल्प में क्रैश की जानकारी भेजना बंद करें। पहले भेजी गई रिपोर्ट और इंस्टॉलेशन आईडी तुरंत नहीं मिटतीं।",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -8511,7 +8511,7 @@
             {
               "id": "break",
               "title": "Intervalo",
-              "body": "As pausas são consideradas no cálculo das horas efetivas e da remuneração.",
+              "body": "O tempo de intervalo registrado é descontado do tempo de permanência no local de trabalho para calcular as horas trabalhadas e o pagamento.",
               "notice": null,
               "icon": null
             },
@@ -9009,8 +9009,8 @@
             },
             {
               "id": "settlement-claim",
-              "title": "Cobrança",
-              "body": "Em Acerto, use Cobranças separadas para registrar valores devidos além do salário e dos adicionais, como materiais ou viagens que você pagou ou um serviço extra combinado à parte. Registre quando solicitou o pagamento e quando o recebeu. Na versão 21, o cartão tem o nome “Reembolso de despesas”.",
+              "title": "Reembolso de despesas",
+              "body": "Em “Liquidação”, abra “Reembolso de despesas” para registrar valores devidos além do salário e dos adicionais, como materiais ou viagens que você pagou ou um serviço extra combinado à parte. Registre quando solicitou o pagamento e quando o recebeu.",
               "notice": null,
               "icon": {
                 "name": "request_quote_rounded",
@@ -9215,7 +9215,7 @@
             {
               "id": "camera-gps-record",
               "title": "Registro de localização GPS",
-              "body": "Câmera → Opções da câmera → Registro de localização GPS\n\nEm uma nova instalação, o registro GPS fica desligado por padrão. A permissão de localização é solicitada quando você escolhe ativar o GPS na câmera. Você pode recusar ou fechar o aviso e continuar fotografando com o GPS desligado. A escolha pode ser alterada nas opções da câmera.\n\nNa build 23, se você ativar o registro de GPS e conceder permissão de localização, o aplicativo solicita a localização enquanto a câmera está em primeiro plano. A solicitação é interrompida quando você desativa o registro de GPS, fecha a câmera ou o aplicativo vai para segundo plano.\n\nAo ativar o registro GPS e permitir o acesso à localização, as coordenadas válidas da captura são salvas nos registros de fotos do dispositivo. Você pode tirar e salvar fotos com o GPS desligado, a permissão negada ou a localização indisponível.\n\nAs coordenadas, endereços, fotos e EXIF das fotos originais permanecem no dispositivo. Nesta versão, fotos compartilhadas da galeria, ZIPs de fotos e fotos anexadas separadamente aos PDFs de acerto usam cópias sem EXIF oculto. A foto não é compartilhada se a remoção não puder ser verificada. Coordenadas ou endereços já visíveis na imagem permanecem. ZIPs de backup com originais podem conter EXIF original e dados GPS dos registros de fotos. Confira o conteúdo e o aplicativo destinatário antes de compartilhar.\n\nAs coordenadas de captura são excluídas por padrão ao compartilhar fotos normalmente. Essa configuração vale para as cópias das fotos compartilhadas. Os arquivos ZIP de restauração podem incluir as fotos originais e as coordenadas de captura salvas.",
+              "body": "Câmera → Opções da câmera → Registro de localização GPS\n\nEm uma nova instalação, o registro GPS fica desligado por padrão. A permissão de localização é solicitada quando você escolhe ativar o GPS na câmera. Você pode recusar ou fechar o aviso e continuar fotografando com o GPS desligado. A escolha pode ser alterada nas opções da câmera.\n\nNas builds 23 e 24, se você ativar o registro de GPS e conceder permissão de localização, o aplicativo solicita a localização enquanto a câmera está em primeiro plano. A solicitação é interrompida quando você desativa o registro de GPS, fecha a câmera ou o aplicativo vai para segundo plano.\n\nAo ativar o registro GPS e permitir o acesso à localização, as coordenadas válidas da captura são salvas nos registros de fotos do dispositivo. Você pode tirar e salvar fotos com o GPS desligado, a permissão negada ou a localização indisponível.\n\nAs coordenadas, endereços, fotos e EXIF das fotos originais permanecem no dispositivo. Nesta versão, fotos compartilhadas da galeria, ZIPs de fotos e fotos anexadas separadamente aos PDFs de acerto usam cópias sem EXIF oculto. A foto não é compartilhada se a remoção não puder ser verificada. Coordenadas ou endereços já visíveis na imagem permanecem. ZIPs de backup com originais podem conter EXIF original e dados GPS dos registros de fotos. Confira o conteúdo e o aplicativo destinatário antes de compartilhar.\n\nAs coordenadas de captura são excluídas por padrão ao compartilhar fotos normalmente. Essa configuração vale para as cópias das fotos compartilhadas. Os arquivos ZIP de restauração podem incluir as fotos originais e as coordenadas de captura salvas.",
               "notice": "As coordenadas da captura vêm dos serviços de localização do Android. Em dispositivos com os Serviços do Google Play, podem ser combinados sinais de GPS, Wi-Fi, redes móveis e sensores. As coordenadas recebidas pelo app são salvas nos registros de fotos do dispositivo. A Precisão de local do Google é independente da configuração de registro GPS do app. Quando ativada, o Google coleta e processa periodicamente dados de precisão de localização, como informações de sinais sem fio e sensores. Desativar o registro GPS no app não altera essa configuração do dispositivo.",
               "icon": {
                 "name": "location_on_rounded",
@@ -9657,7 +9657,7 @@
             {
               "id": "backup",
               "title": "Cópia de segurança",
-              "body": "Nas Definições, abra SD, USB (OTG) ou ZIP. Por padrão, a cópia inclui todos os anos e os dados compartilhados. É possível escolher um ano para uma nova cópia. Registros vinculados podem incluir outros anos. A restauração sempre importa todo o conjunto selecionado.",
+              "body": "Em Configurações, abra SD, USB (OTG) ou ZIP. Por padrão, a cópia inclui todos os anos e os dados compartilhados. É possível escolher um ano para uma nova cópia. Registros vinculados podem incluir outros anos. A restauração sempre importa todo o conjunto selecionado.",
               "notice": null,
               "icon": {
                 "name": "save_outlined",
@@ -9699,7 +9699,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · Cópia de segurança / Restaurar",
-              "body": "Build 23\nNa tela ZIP, toque em “Salvar ZIP de backup” para salvar ou em “Compartilhar ZIP de backup” para compartilhar. Leia o aviso sobre o ZIP e toque em “Continuar” para abrir o seletor de arquivos ou o menu de compartilhamento do Android. Para restaurar, toque em “Restaurar” e escolha um arquivo ZIP completo.\n\nEscolha onde salvar no seletor de arquivos do Android. Se escolher o armazenamento do dispositivo, o ZIP será salvo nesse local. Se escolher um local na nuvem, o arquivo poderá ser enviado a esse serviço.\n\nNo menu de compartilhamento do Android, escolha o aplicativo que receberá o ZIP. Confira a conclusão do salvamento no aplicativo escolhido.\n\nPara um backup dividido no armazenamento interno, use a opção de selecionar uma pasta de backup completa na tela de backup ZIP. Selecione a pasta que contém todos os arquivos e subpastas.\n\nEste ZIP padrão é uma cópia não criptografada dos dados de trabalho, configurações, fotos e outros dados incluídos no backup; não inclui registros de confirmação ou aceitação dos Termos. Ele pode incluir fotos originais e metadados de localização, hora de captura e dispositivo, além de locais de trabalho, endereços, registros de trabalho, pagamento e notas. Confira o local e o destinatário antes de salvar ou compartilhar o arquivo. Se você salvar o ZIP fora do aplicativo, uma cópia ficará nesse local.\n\nA opção da Galeria de excluir as coordenadas da captura vale para aquele compartilhamento de cópias de fotos. O ZIP de backup preserva as fotos originais e pode incluir as coordenadas da captura salvas nos registros das fotos.\n\nNa tela ZIP da versão 21, toque em “Cópia de segurança” para salvar, “Criar backup externo” para compartilhar ou “Restaurar” para selecionar um backup.\n\nNa versão 21, a restauração por ZIP aceita um único arquivo ZIP completo. Em um backup dividido no SD ou USB, guarde juntos todos os arquivos do mesmo conjunto.",
+              "body": "Build 24\nNa tela ZIP, toque em “Salvar ZIP de backup” para salvar ou em “Compartilhar ZIP de backup” para compartilhar. Leia o aviso sobre o ZIP e toque em “Continuar” para abrir o seletor de arquivos ou o menu de compartilhamento do Android. Para restaurar, toque em “Restaurar” e escolha um arquivo ZIP completo.\n\nEscolha onde salvar no seletor de arquivos do Android. Se escolher o armazenamento do dispositivo, o ZIP será salvo nesse local. Se escolher um local na nuvem, o arquivo poderá ser enviado a esse serviço.\n\nNo menu de compartilhamento do Android, escolha o aplicativo que receberá o ZIP. Confira a conclusão do salvamento no aplicativo escolhido.\n\nPara um backup dividido no armazenamento interno, use a opção de selecionar uma pasta de backup completa na tela de backup ZIP. Selecione a pasta que contém todos os arquivos e subpastas.\n\nEste ZIP padrão é uma cópia não criptografada dos dados de trabalho, configurações, fotos e outros dados incluídos no backup; não inclui registros de confirmação ou aceitação dos Termos. Ele pode incluir fotos originais e metadados de localização, hora de captura e dispositivo, além de locais de trabalho, endereços, registros de trabalho, pagamento e notas. Confira o local e o destinatário antes de salvar ou compartilhar o arquivo. Se você salvar o ZIP fora do aplicativo, uma cópia ficará nesse local.\n\nA opção da Galeria de excluir as coordenadas da captura vale para aquele compartilhamento de cópias de fotos. O ZIP de backup preserva as fotos originais e pode incluir as coordenadas da captura salvas nos registros das fotos.\n\nNa tela ZIP da versão 21, toque em “Cópia de segurança” para salvar, “Criar backup externo” para compartilhar ou “Restaurar” para selecionar um backup.\n\nNa versão 21, a restauração por ZIP aceita um único arquivo ZIP completo. Em um backup dividido no SD ou USB, guarde juntos todos os arquivos do mesmo conjunto.",
               "notice": "Escolha onde salvar no seletor de arquivos do Android. Se escolher o armazenamento do dispositivo, o ZIP será salvo nesse local. Se escolher um local na nuvem, o arquivo poderá ser enviado a esse serviço. No menu de compartilhamento do Android, escolha o aplicativo que receberá o ZIP. Confira a conclusão do salvamento no aplicativo escolhido. Para restaurar, selecione pessoalmente o arquivo de backup no seletor de arquivos do sistema. Gerencie ou exclua as cópias externas no aplicativo ou armazenamento onde as salvou. O TAIPOPO não oferece envio direto nem retomada automática.",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -9755,7 +9755,7 @@
             {
               "id": "trash",
               "title": "Lixo",
-              "body": "Você pode restaurá-los da Lixeira por 30 dias.",
+              "body": "As fotos movidas para “Lixo” podem ser restauradas por 30 dias. As fotos excluídas permanentemente não podem ser restauradas.",
               "notice": null,
               "icon": {
                 "name": "folder_delete_outlined",
@@ -9846,7 +9846,7 @@
             {
               "id": "privacy",
               "title": "Política de privacidade",
-              "body": "Os relatórios de falhas do Firebase Crashlytics não estão disponíveis nas builds 22 e 23.\n\nAs instruções abaixo se aplicam apenas a versões anteriores que oferecem relatórios de falhas. Em Configurações → Opções de privacidade, desligue o diagnóstico de falhas para interromper novos envios. Os relatórios já enviados e o ID de instalação não são excluídos imediatamente.",
+              "body": "O diagnóstico de erros do Firebase Crashlytics está desativado nas compilações 22, 23 e 24 do TAIPOPO.\n\nAs instruções abaixo se aplicam apenas a versões anteriores que oferecem relatórios de falhas. Em Configurações → Opções de privacidade, desligue o diagnóstico de falhas para interromper novos envios. Os relatórios já enviados e o ID de instalação não são excluídos imediatamente.",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -10151,7 +10151,7 @@
             {
               "id": "break",
               "title": "Descanso",
-              "body": "Los descansos se tienen en cuenta al calcular las horas efectivas y el salario.",
+              "body": "Las pausas que registres se descuentan del tiempo de permanencia en el lugar de trabajo para calcular el tiempo trabajado y el salario.",
               "notice": null,
               "icon": null
             },
@@ -10649,8 +10649,8 @@
             },
             {
               "id": "settlement-claim",
-              "title": "Solicitud",
-              "body": "En Liquidación, usa «Cobros separados» para registrar importes pendientes al margen del salario y los complementos, como materiales o viajes que adelantaste o trabajos extra acordados aparte. Registra cuándo solicitas el pago y cuándo lo recibes. En la compilación 21, la tarjeta se llama «Reembolso de gastos».",
+              "title": "Reembolso de gastos",
+              "body": "En «Liquidación», usa «Reembolso de gastos» para registrar importes pendientes al margen del salario y los complementos, como materiales o viajes que adelantaste o trabajos extra acordados aparte. Registra cuándo solicitas el pago y cuándo lo recibes.",
               "notice": null,
               "icon": {
                 "name": "request_quote_rounded",
@@ -10855,7 +10855,7 @@
             {
               "id": "camera-gps-record",
               "title": "Registro de ubicación GPS",
-              "body": "cámara → Opciones de cámara → Registro de ubicación GPS\n\nEl registro GPS está desactivado por defecto en una instalación nueva. El permiso de ubicación se solicita cuando elige activar el GPS en la cámara. Puede rechazarlo o cerrar el aviso y seguir tomando fotos con el GPS desactivado. Puede cambiarlo cuando quiera en las opciones de la cámara.\n\nEn la compilación 23, si activas el registro GPS y concedes el permiso de ubicación, la aplicación solicita la ubicación mientras la cámara está en primer plano. Deja de solicitarla cuando desactivas el registro GPS, cierras la cámara o la aplicación pasa a segundo plano.\n\nSi activa el registro GPS y concede el permiso de ubicación, las coordenadas válidas de captura se guardan en los registros de fotos del dispositivo. Puede tomar y guardar fotos con el GPS desactivado, el permiso denegado o la ubicación no disponible.\n\nLas coordenadas, direcciones, fotos y EXIF de las fotos originales permanecen en el dispositivo. En esta versión, las fotos compartidas desde la galería, los ZIP de fotos y las fotos adjuntas por separado a PDF de liquidaciones usan copias sin EXIF oculto. Si no se puede verificar la eliminación, la foto no se comparte. Las coordenadas o direcciones ya visibles en la imagen permanecen. Los ZIP de copia de seguridad con originales pueden contener EXIF original y datos GPS de los registros fotográficos. Revise el contenido y la aplicación receptora antes de compartir.\n\nLas coordenadas de captura se excluyen de forma predeterminada al compartir fotos normalmente. Este ajuste se aplica a las copias de las fotos compartidas. Los archivos ZIP de restauración pueden incluir las fotos originales y las coordenadas de captura guardadas.",
+              "body": "cámara → Opciones de cámara → Registro de ubicación GPS\n\nEl registro GPS está desactivado por defecto en una instalación nueva. El permiso de ubicación se solicita cuando elige activar el GPS en la cámara. Puede rechazarlo o cerrar el aviso y seguir tomando fotos con el GPS desactivado. Puede cambiarlo cuando quiera en las opciones de la cámara.\n\nEn las compilaciones 23 y 24, si activas el registro GPS y concedes el permiso de ubicación, la aplicación solicita la ubicación mientras la cámara está en primer plano. Deja de solicitarla cuando desactivas el registro GPS, cierras la cámara o la aplicación pasa a segundo plano.\n\nSi activa el registro GPS y concede el permiso de ubicación, las coordenadas válidas de captura se guardan en los registros de fotos del dispositivo. Puede tomar y guardar fotos con el GPS desactivado, el permiso denegado o la ubicación no disponible.\n\nLas coordenadas, direcciones, fotos y EXIF de las fotos originales permanecen en el dispositivo. En esta versión, las fotos compartidas desde la galería, los ZIP de fotos y las fotos adjuntas por separado a PDF de liquidaciones usan copias sin EXIF oculto. Si no se puede verificar la eliminación, la foto no se comparte. Las coordenadas o direcciones ya visibles en la imagen permanecen. Los ZIP de copia de seguridad con originales pueden contener EXIF original y datos GPS de los registros fotográficos. Revise el contenido y la aplicación receptora antes de compartir.\n\nLas coordenadas de captura se excluyen de forma predeterminada al compartir fotos normalmente. Este ajuste se aplica a las copias de las fotos compartidas. Los archivos ZIP de restauración pueden incluir las fotos originales y las coordenadas de captura guardadas.",
               "notice": "Las coordenadas de captura proceden de los servicios de ubicación de Android. En dispositivos con Servicios de Google Play, pueden combinarse señales de GPS, Wi-Fi, redes móviles y sensores. Las coordenadas recibidas por la aplicación se guardan en los registros de fotos del dispositivo. La Precisión de la ubicación de Google es independiente del registro GPS de la aplicación. Si está activada, Google recopila y procesa periódicamente datos de precisión de ubicación, como información de señales inalámbricas y sensores. Desactivar el registro GPS en la aplicación no cambia ese ajuste del dispositivo.",
               "icon": {
                 "name": "location_on_rounded",
@@ -11339,7 +11339,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · Copia de seguridad / Restaurar",
-              "body": "Compilación 23\nEn la pantalla ZIP, pulsa «Guardar ZIP de respaldo» para guardar o «Compartir ZIP de respaldo» para compartir. Lee el aviso sobre el ZIP y pulsa «Continuar» para abrir el selector de archivos o el menú de compartir de Android. Para restaurar, pulsa «Restaurar» y elige un archivo ZIP completo.\n\nElija dónde guardar el archivo en el selector de archivos de Android. Si elige el almacenamiento del dispositivo, el ZIP se guarda allí. Si elige una ubicación en la nube, el archivo puede enviarse a ese servicio.\n\nEn el menú Compartir de Android, elija la aplicación que recibirá el ZIP. Compruebe que se ha guardado por completo en la aplicación elegida.\n\nPara una copia de respaldo dividida en el almacenamiento interno, elige la opción para seleccionar una carpeta de respaldo completa en la pantalla de copia ZIP. Selecciona la carpeta que contiene todos los archivos y subcarpetas.\n\nEste ZIP estándar es una copia sin cifrar de los datos de trabajo, ajustes, fotos y demás datos incluidos en la copia de seguridad; no incluye registros de confirmación o aceptación de las Condiciones. Puede incluir fotos originales y sus metadatos de ubicación, hora de captura y dispositivo, junto con lugares de trabajo, direcciones, registros de trabajo, pagos y notas. Comprueba la ubicación y el destinatario antes de guardar o compartir el archivo. Si guardas el ZIP fuera de la aplicación, queda una copia en esa ubicación.\n\nLa opción de excluir las coordenadas de captura en la galería se aplica a las copias de fotos que compartes en esa ocasión. El ZIP de copia de seguridad conserva las fotos originales y también puede incluir las coordenadas de captura guardadas en sus registros.\n\nEn la pantalla ZIP de la compilación 21, pulsa “Copia de seguridad” para guardar, “Crear copia de seguridad externa” para compartir o “Restaurar” para seleccionar una copia.\n\nEn la compilación 21, la restauración ZIP admite un solo archivo ZIP completo. Si tienes una copia dividida en SD o USB, guarda juntos todos los archivos de ese conjunto.",
+              "body": "Compilación 24\nEn la pantalla ZIP, pulsa «Guardar ZIP de respaldo» para guardar o «Compartir ZIP de respaldo» para compartir. Lee el aviso sobre el ZIP y pulsa «Continuar» para abrir el selector de archivos o el menú de compartir de Android. Para restaurar, pulsa «Restaurar» y elige un archivo ZIP completo.\n\nElija dónde guardar el archivo en el selector de archivos de Android. Si elige el almacenamiento del dispositivo, el ZIP se guarda allí. Si elige una ubicación en la nube, el archivo puede enviarse a ese servicio.\n\nEn el menú Compartir de Android, elija la aplicación que recibirá el ZIP. Compruebe que se ha guardado por completo en la aplicación elegida.\n\nPara una copia de respaldo dividida en el almacenamiento interno, elige la opción para seleccionar una carpeta de respaldo completa en la pantalla de copia ZIP. Selecciona la carpeta que contiene todos los archivos y subcarpetas.\n\nEste ZIP estándar es una copia sin cifrar de los datos de trabajo, ajustes, fotos y demás datos incluidos en la copia de seguridad; no incluye registros de confirmación o aceptación de las Condiciones. Puede incluir fotos originales y sus metadatos de ubicación, hora de captura y dispositivo, junto con lugares de trabajo, direcciones, registros de trabajo, pagos y notas. Comprueba la ubicación y el destinatario antes de guardar o compartir el archivo. Si guardas el ZIP fuera de la aplicación, queda una copia en esa ubicación.\n\nLa opción de excluir las coordenadas de captura en la galería se aplica a las copias de fotos que compartes en esa ocasión. El ZIP de copia de seguridad conserva las fotos originales y también puede incluir las coordenadas de captura guardadas en sus registros.\n\nEn la pantalla ZIP de la compilación 21, pulsa “Copia de seguridad” para guardar, “Crear copia de seguridad externa” para compartir o “Restaurar” para seleccionar una copia.\n\nEn la compilación 21, la restauración ZIP admite un solo archivo ZIP completo. Si tienes una copia dividida en SD o USB, guarda juntos todos los archivos de ese conjunto.",
               "notice": "Elija dónde guardar el archivo en el selector de archivos de Android. Si elige el almacenamiento del dispositivo, el ZIP se guarda allí. Si elige una ubicación en la nube, el archivo puede enviarse a ese servicio. En el menú Compartir de Android, elija la aplicación que recibirá el ZIP. Compruebe que se ha guardado por completo en la aplicación elegida. Para restaurar, seleccione usted mismo el archivo de respaldo en el selector de archivos del sistema. Gestione o elimine las copias externas en la aplicación o el almacenamiento donde las guardó. TAIPOPO no ofrece carga directa ni reanudación automática.",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -11395,7 +11395,7 @@
             {
               "id": "trash",
               "title": "basura",
-              "body": "Puedes restaurarlos desde la Papelera durante 30 días.",
+              "body": "Las fotos movidas a «basura» se pueden restaurar durante 30 días. Las fotos eliminadas definitivamente no se pueden restaurar.",
               "notice": null,
               "icon": {
                 "name": "folder_delete_outlined",
@@ -11486,7 +11486,7 @@
             {
               "id": "privacy",
               "title": "Política de privacidad",
-              "body": "Los informes de fallos de Firebase Crashlytics no están disponibles en las compilaciones 22 y 23.\n\nLo siguiente solo se aplica a versiones anteriores que ofrecen informes de fallos. Desactiva el diagnóstico de fallos en Ajustes → Opciones de privacidad para dejar de enviar informes nuevos. Los informes ya enviados y el ID de instalación no se eliminan de inmediato.",
+              "body": "El diagnóstico de errores de Firebase Crashlytics está desactivado en las compilaciones 22, 23 y 24 de TAIPOPO.\n\nLo siguiente solo se aplica a versiones anteriores que ofrecen informes de fallos. Desactiva el diagnóstico de fallos en Ajustes → Opciones de privacidad para dejar de enviar informes nuevos. Los informes ya enviados y el ID de instalación no se eliminan de inmediato.",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -11791,7 +11791,7 @@
             {
               "id": "break",
               "title": "Pause",
-              "body": "Les pauses sont prises en compte dans le calcul du temps de travail effectif et du salaire.",
+              "body": "La durée de pause saisie est déduite du temps de présence pour calculer le temps de travail effectif et la rémunération.",
               "notice": null,
               "icon": null
             },
@@ -12289,8 +12289,8 @@
             },
             {
               "id": "settlement-claim",
-              "title": "Demande",
-              "body": "Dans Décompte, utilisez « Demandes de paiement distinctes » pour suivre les sommes dues en plus du salaire et des indemnités, par exemple les frais de matériel ou de déplacement avancés ou le prix de travaux supplémentaires convenu à part. Indiquez quand vous demandez le paiement et quand vous le recevez. Dans la version 21, la vignette s’intitule « Remboursement de frais ».",
+              "title": "Remboursement de frais",
+              "body": "Dans « Règlement », ouvrez « Remboursement de frais » pour suivre les sommes dues en plus du salaire et des indemnités, par exemple les frais de matériel ou de déplacement avancés ou le prix de travaux supplémentaires convenu à part. Indiquez quand vous demandez le paiement et quand vous le recevez.",
               "notice": null,
               "icon": {
                 "name": "request_quote_rounded",
@@ -12495,7 +12495,7 @@
             {
               "id": "camera-gps-record",
               "title": "Enregistrement de localisation GPS",
-              "body": "Appareil photo → Options de l’appareil photo → Enregistrement de localisation GPS\n\nL’enregistrement GPS est désactivé par défaut lors d’une nouvelle installation. L’autorisation de localisation est demandée lorsque vous choisissez d’activer le GPS dans l’appareil photo. Vous pouvez refuser ou fermer l’avis et continuer à photographier sans GPS. Ce choix reste modifiable dans les options de l’appareil photo.\n\nDans la version 23, si vous activez l’enregistrement GPS et accordez l’autorisation de localisation, l’application demande votre position tant que l’appareil photo est au premier plan. Elle cesse de la demander lorsque vous désactivez l’enregistrement GPS, fermez l’appareil photo ou que l’application passe en arrière-plan.\n\nSi vous activez l’enregistrement GPS et autorisez la localisation, les coordonnées de prise de vue valides sont enregistrées dans les fiches photo de votre appareil. Vous pouvez prendre et enregistrer des photos même avec le GPS désactivé, l’autorisation refusée ou la localisation indisponible.\n\nLes coordonnées, adresses, photos et données EXIF des originaux restent sur votre appareil. Dans cette version, le partage de photos de la galerie, les ZIP de photos et les photos jointes séparément aux PDF de décompte utilisent des copies sans EXIF caché. Une photo n’est pas partagée si la suppression ne peut pas être vérifiée. Les coordonnées ou adresses déjà visibles dans l’image restent présentes. Les ZIP de sauvegarde contenant des originaux peuvent inclure leurs EXIF et les données GPS des fiches photo. Vérifiez le contenu et l’application destinataire avant le partage.\n\nLes coordonnées de prise de vue sont exclues par défaut lors d’un partage ordinaire de photos. Ce réglage s’applique aux copies partagées. Les fichiers ZIP de restauration peuvent contenir les photos d’origine et les coordonnées de prise de vue enregistrées.",
+              "body": "Appareil photo → Options de l’appareil photo → Enregistrement de localisation GPS\n\nL’enregistrement GPS est désactivé par défaut lors d’une nouvelle installation. L’autorisation de localisation est demandée lorsque vous choisissez d’activer le GPS dans l’appareil photo. Vous pouvez refuser ou fermer l’avis et continuer à photographier sans GPS. Ce choix reste modifiable dans les options de l’appareil photo.\n\nDans les versions 23 et 24, si vous activez l’enregistrement GPS et accordez l’autorisation de localisation, l’application demande votre position tant que l’appareil photo est au premier plan. Elle cesse de la demander lorsque vous désactivez l’enregistrement GPS, fermez l’appareil photo ou que l’application passe en arrière-plan.\n\nSi vous activez l’enregistrement GPS et autorisez la localisation, les coordonnées de prise de vue valides sont enregistrées dans les fiches photo de votre appareil. Vous pouvez prendre et enregistrer des photos même avec le GPS désactivé, l’autorisation refusée ou la localisation indisponible.\n\nLes coordonnées, adresses, photos et données EXIF des originaux restent sur votre appareil. Dans cette version, le partage de photos de la galerie, les ZIP de photos et les photos jointes séparément aux PDF de décompte utilisent des copies sans EXIF caché. Une photo n’est pas partagée si la suppression ne peut pas être vérifiée. Les coordonnées ou adresses déjà visibles dans l’image restent présentes. Les ZIP de sauvegarde contenant des originaux peuvent inclure leurs EXIF et les données GPS des fiches photo. Vérifiez le contenu et l’application destinataire avant le partage.\n\nLes coordonnées de prise de vue sont exclues par défaut lors d’un partage ordinaire de photos. Ce réglage s’applique aux copies partagées. Les fichiers ZIP de restauration peuvent contenir les photos d’origine et les coordonnées de prise de vue enregistrées.",
               "notice": "Les coordonnées de prise de vue proviennent des services de localisation Android. Sur les appareils dotés des services Google Play, les signaux GPS, Wi-Fi, de réseau mobile et des capteurs peuvent être combinés. Les coordonnées reçues par l’application sont enregistrées dans les fiches photo sur votre appareil. La Précision de la localisation Google est indépendante de l’enregistrement GPS de l’application. Lorsqu’elle est activée, Google collecte et traite périodiquement des données de précision de localisation, notamment des informations de signaux sans fil et de capteurs. Désactiver l’enregistrement GPS dans l’application ne modifie pas ce réglage de l’appareil.",
               "icon": {
                 "name": "location_on_rounded",
@@ -12979,7 +12979,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · Sauvegarde / Restaurer",
-              "body": "Version 23\nSur l’écran ZIP, touchez « Enregistrer le ZIP de sauvegarde » pour enregistrer ou « Partager le ZIP de sauvegarde » pour partager. Lisez l’avis sur le ZIP, puis touchez « Continuer » pour ouvrir le sélecteur de fichiers ou le menu de partage Android. Pour restaurer, touchez « Restaurer » et sélectionnez un fichier ZIP complet.\n\nChoisissez un emplacement dans le sélecteur de fichiers Android. Si vous sélectionnez le stockage de l’appareil, le ZIP y est enregistré. Si vous choisissez un emplacement dans le cloud, le fichier peut être envoyé à ce service.\n\nDans le menu de partage Android, choisissez l’application qui recevra le ZIP. Vérifiez la fin de l’enregistrement dans l’application choisie.\n\nPour une sauvegarde fractionnée dans le stockage interne, choisissez l’option de sélection d’un dossier de sauvegarde complet dans l’écran de sauvegarde ZIP. Sélectionnez le dossier qui contient tous les fichiers et sous-dossiers.\n\nCe ZIP standard est une copie non chiffrée des données de travail, réglages, photos et autres données incluses dans la sauvegarde ; il ne contient pas les traces de confirmation ou d'acceptation des Conditions. Il peut inclure les photos originales et leurs métadonnées de lieu, d’heure de prise de vue et d’appareil, ainsi que les lieux de travail, adresses, relevés de travail, salaires et notes. Vérifiez l’emplacement et le destinataire avant d’enregistrer ou de partager le fichier. Si vous enregistrez le ZIP hors de l’application, une copie reste à cet emplacement.\n\nDans la galerie, l’option d’exclusion des coordonnées de prise de vue s’applique à ce partage de copies de photos. Le ZIP de sauvegarde conserve les photos originales et peut aussi inclure les coordonnées de prise de vue enregistrées dans les fiches des photos.\n\nSur l’écran ZIP de la version 21, touchez “Sauvegarde” pour enregistrer, “Créer une sauvegarde externe” pour partager ou “Restaurer” pour sélectionner une sauvegarde.\n\nDans la version 21, la restauration ZIP utilise un seul fichier ZIP complet. Conservez ensemble tous les fichiers du même jeu si la sauvegarde sur SD ou USB est fractionnée.",
+              "body": "Version 24\nSur l’écran ZIP, touchez « Enregistrer le ZIP de sauvegarde » pour enregistrer ou « Partager le ZIP de sauvegarde » pour partager. Lisez l’avis sur le ZIP, puis touchez « Continuer » pour ouvrir le sélecteur de fichiers ou le menu de partage Android. Pour restaurer, touchez « Restaurer » et sélectionnez un fichier ZIP complet.\n\nChoisissez un emplacement dans le sélecteur de fichiers Android. Si vous sélectionnez le stockage de l’appareil, le ZIP y est enregistré. Si vous choisissez un emplacement dans le cloud, le fichier peut être envoyé à ce service.\n\nDans le menu de partage Android, choisissez l’application qui recevra le ZIP. Vérifiez la fin de l’enregistrement dans l’application choisie.\n\nPour une sauvegarde fractionnée dans le stockage interne, choisissez l’option de sélection d’un dossier de sauvegarde complet dans l’écran de sauvegarde ZIP. Sélectionnez le dossier qui contient tous les fichiers et sous-dossiers.\n\nCe ZIP standard est une copie non chiffrée des données de travail, réglages, photos et autres données incluses dans la sauvegarde ; il ne contient pas les traces de confirmation ou d'acceptation des Conditions. Il peut inclure les photos originales et leurs métadonnées de lieu, d’heure de prise de vue et d’appareil, ainsi que les lieux de travail, adresses, relevés de travail, salaires et notes. Vérifiez l’emplacement et le destinataire avant d’enregistrer ou de partager le fichier. Si vous enregistrez le ZIP hors de l’application, une copie reste à cet emplacement.\n\nDans la galerie, l’option d’exclusion des coordonnées de prise de vue s’applique à ce partage de copies de photos. Le ZIP de sauvegarde conserve les photos originales et peut aussi inclure les coordonnées de prise de vue enregistrées dans les fiches des photos.\n\nSur l’écran ZIP de la version 21, touchez “Sauvegarde” pour enregistrer, “Créer une sauvegarde externe” pour partager ou “Restaurer” pour sélectionner une sauvegarde.\n\nDans la version 21, la restauration ZIP utilise un seul fichier ZIP complet. Conservez ensemble tous les fichiers du même jeu si la sauvegarde sur SD ou USB est fractionnée.",
               "notice": "Choisissez un emplacement dans le sélecteur de fichiers Android. Si vous sélectionnez le stockage de l’appareil, le ZIP y est enregistré. Si vous choisissez un emplacement dans le cloud, le fichier peut être envoyé à ce service. Dans le menu de partage Android, choisissez l’application qui recevra le ZIP. Vérifiez la fin de l’enregistrement dans l’application choisie. Pour restaurer, sélectionnez vous-même le fichier de sauvegarde dans le sélecteur de fichiers du système. Gérez ou supprimez les copies externes dans l’application ou le stockage où vous les avez enregistrées. TAIPOPO ne propose ni envoi direct ni reprise automatique.",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -13035,7 +13035,7 @@
             {
               "id": "trash",
               "title": "Corbeille",
-              "body": "Vous pouvez les restaurer depuis la corbeille pendant 30 jours.",
+              "body": "Les photos déplacées dans la corbeille peuvent être restaurées pendant 30 jours. Les photos supprimées définitivement ne peuvent pas être restaurées.",
               "notice": null,
               "icon": {
                 "name": "folder_delete_outlined",
@@ -13126,7 +13126,7 @@
             {
               "id": "privacy",
               "title": "Politique de confidentialité",
-              "body": "Les rapports d’incident Firebase Crashlytics sont indisponibles dans les versions 22 et 23.\n\nLes instructions suivantes concernent uniquement les versions antérieures qui proposent les rapports d’incident. Dans Paramètres → Choix de confidentialité, désactivez le diagnostic des plantages pour arrêter les nouveaux envois. Les rapports déjà envoyés et l’identifiant d’installation ne sont pas supprimés immédiatement.",
+              "body": "Le diagnostic d’erreurs Firebase Crashlytics est désactivé dans les builds 22, 23 et 24 de TAIPOPO.\n\nLes instructions suivantes concernent uniquement les versions antérieures qui proposent les rapports d’incident. Dans Paramètres → Choix de confidentialité, désactivez le diagnostic des plantages pour arrêter les nouveaux envois. Les rapports déjà envoyés et l’identifiant d’installation ne sont pas supprimés immédiatement.",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -13431,7 +13431,7 @@
             {
               "id": "break",
               "title": "Pause",
-              "body": "Pausen werden bei der Berechnung der tatsächlichen Arbeitszeit und des Lohns berücksichtigt.",
+              "body": "Die eingegebene Pausenzeit wird bei der Berechnung von Arbeitszeit und Lohn von der Anwesenheitszeit abgezogen.",
               "notice": null,
               "icon": null
             },
@@ -13929,8 +13929,8 @@
             },
             {
               "id": "settlement-claim",
-              "title": "Forderung",
-              "body": "Erfassen Sie in der Abrechnung unter „Separate Forderungen“ Beträge außerhalb von Lohn und Zulagen, etwa vorgestreckte Material- oder Fahrtkosten oder ein gesondert vereinbartes Entgelt für Zusatzarbeiten. Halten Sie fest, wann Sie die Zahlung anfordern und erhalten. In Build 21 heißt die Karte „Kostenerstattungen“.",
+              "title": "Kostenerstattungen",
+              "body": "Erfassen Sie in „Abrechnung“ unter „Kostenerstattungen“ Beträge außerhalb von Lohn und Zulagen, etwa vorgestreckte Material- oder Fahrtkosten oder ein gesondert vereinbartes Entgelt für Zusatzarbeiten. Halten Sie fest, wann Sie die Zahlung anfordern und erhalten.",
               "notice": null,
               "icon": {
                 "name": "request_quote_rounded",
@@ -14135,7 +14135,7 @@
             {
               "id": "camera-gps-record",
               "title": "GPS-Standortaufzeichnung",
-              "body": "Kamera → Kameraoptionen → GPS-Standortaufzeichnung\n\nBei einer Neuinstallation ist die GPS-Aufzeichnung standardmäßig AUS. Die Standortberechtigung wird angefragt, wenn Sie GPS in der Kamera einschalten. Sie können ablehnen oder den Hinweis schließen und mit ausgeschaltetem GPS weiter fotografieren. Die Auswahl lässt sich jederzeit in den Kameraoptionen ändern.\n\nWenn Sie in Build 23 die GPS-Aufzeichnung aktivieren und den Standortzugriff erlauben, fragt die App den Standort ab, solange die Kamera im Vordergrund ist. Die Abfrage endet, wenn Sie die GPS-Aufzeichnung ausschalten, die Kamera schließen oder die App in den Hintergrund wechselt.\n\nWenn Sie die GPS-Aufzeichnung aktivieren und den Standortzugriff erlauben, werden gültige Aufnahmekoordinaten in den Fotodatensätzen auf Ihrem Gerät gespeichert. Auch bei ausgeschaltetem GPS, verweigerter Berechtigung oder nicht verfügbarem Standort können Sie Fotos aufnehmen und speichern.\n\nVorhandene Koordinaten, Adressen, Fotos und EXIF der Originalfotos bleiben auf Ihrem Gerät. In dieser Version werden beim Teilen von Galeriefotos, bei Foto-ZIPs und bei separat an Abrechnungs-PDFs angehängten Fotos Kopien ohne versteckte EXIF verwendet. Kann die Entfernung nicht bestätigt werden, wird das Foto nicht geteilt. Bereits im Bild sichtbare Koordinaten oder Adressen bleiben erhalten. Backup-ZIPs mit Originalen können ursprüngliche EXIF und GPS-Daten aus Fotodatensätzen enthalten. Prüfen Sie vor dem Teilen Inhalt und empfangende App.\n\nBeim normalen Teilen von Fotos sind die Aufnahmekoordinaten standardmäßig ausgeschlossen. Diese Einstellung gilt für die geteilten Fotokopien. ZIP-Dateien zur Wiederherstellung können Originalfotos und gespeicherte Aufnahmekoordinaten enthalten.",
+              "body": "Kamera → Kameraoptionen → GPS-Standortaufzeichnung\n\nBei einer Neuinstallation ist die GPS-Aufzeichnung standardmäßig AUS. Die Standortberechtigung wird angefragt, wenn Sie GPS in der Kamera einschalten. Sie können ablehnen oder den Hinweis schließen und mit ausgeschaltetem GPS weiter fotografieren. Die Auswahl lässt sich jederzeit in den Kameraoptionen ändern.\n\nWenn Sie in den Builds 23 und 24 die GPS-Aufzeichnung aktivieren und den Standortzugriff erlauben, fragt die App den Standort ab, solange die Kamera im Vordergrund ist. Die Abfrage endet, wenn Sie die GPS-Aufzeichnung ausschalten, die Kamera schließen oder die App in den Hintergrund wechselt.\n\nWenn Sie die GPS-Aufzeichnung aktivieren und den Standortzugriff erlauben, werden gültige Aufnahmekoordinaten in den Fotodatensätzen auf Ihrem Gerät gespeichert. Auch bei ausgeschaltetem GPS, verweigerter Berechtigung oder nicht verfügbarem Standort können Sie Fotos aufnehmen und speichern.\n\nVorhandene Koordinaten, Adressen, Fotos und EXIF der Originalfotos bleiben auf Ihrem Gerät. In dieser Version werden beim Teilen von Galeriefotos, bei Foto-ZIPs und bei separat an Abrechnungs-PDFs angehängten Fotos Kopien ohne versteckte EXIF verwendet. Kann die Entfernung nicht bestätigt werden, wird das Foto nicht geteilt. Bereits im Bild sichtbare Koordinaten oder Adressen bleiben erhalten. Backup-ZIPs mit Originalen können ursprüngliche EXIF und GPS-Daten aus Fotodatensätzen enthalten. Prüfen Sie vor dem Teilen Inhalt und empfangende App.\n\nBeim normalen Teilen von Fotos sind die Aufnahmekoordinaten standardmäßig ausgeschlossen. Diese Einstellung gilt für die geteilten Fotokopien. ZIP-Dateien zur Wiederherstellung können Originalfotos und gespeicherte Aufnahmekoordinaten enthalten.",
               "notice": "Aufnahmekoordinaten stammen von den Android-Standortdiensten. Auf Geräten mit Google Play-Diensten können GPS-, WLAN-, Mobilfunk- und Sensorsignale kombiniert werden. Die von der App empfangenen Koordinaten werden in Fotodatensätzen auf Ihrem Gerät gespeichert. Die Google-Standortgenauigkeit ist von der GPS-Aufzeichnung der App getrennt. Ist sie aktiviert, erhebt und verarbeitet Google regelmäßig Daten zur Standortgenauigkeit, etwa Funk- und Sensorinformationen. Das Ausschalten der GPS-Aufzeichnung in der App ändert diese Geräteeinstellung nicht.",
               "icon": {
                 "name": "location_on_rounded",
@@ -14619,7 +14619,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · Sicherung / Wiederherstellen",
-              "body": "Build 23\nTippen Sie auf dem ZIP-Bildschirm zum Speichern auf „Sicherungs-ZIP speichern“ oder zum Teilen auf „Sicherungs-ZIP teilen“. Lesen Sie den ZIP-Hinweis und tippen Sie auf „Weiter“, um die Dateiauswahl oder das Teilen-Menü von Android zu öffnen. Tippen Sie zum Wiederherstellen auf „Wiederherstellen“ und wählen Sie eine vollständige ZIP-Datei aus.\n\nWählen Sie den Speicherort in der Android-Dateiauswahl. Bei Gerätespeicher wird die ZIP-Datei am gewählten Ort gespeichert. Bei einem Cloud-Speicherort kann die Datei an den ausgewählten Dienst übertragen werden.\n\nWählen Sie im Android-Teilen-Dialog die App aus, die die ZIP-Datei erhalten soll. Prüfen Sie in der gewählten App, ob das Speichern abgeschlossen ist.\n\nWählen Sie für eine geteilte Sicherung im internen Speicher auf dem ZIP-Bildschirm den vollständigen Sicherungsordner aus. Er muss alle Dateien und Unterordner der Sicherung enthalten.\n\nDiese Standard-ZIP-Datei ist eine unverschlüsselte Kopie der für das Backup vorgesehenen Arbeitsdaten, Einstellungen, Fotos und weiterer gesicherter Daten; Bestätigungs- und Annahmeprotokolle zu den Bedingungen sind nicht enthalten. Sie kann Originalfotos mit Standort-, Aufnahmezeit- und Gerätemetadaten sowie Arbeitsorte, Adressen, Arbeitsaufzeichnungen, Lohnangaben und Notizen enthalten. Prüfen Sie den Speicherort und den Empfänger, bevor Sie die Datei speichern oder teilen. Wird die ZIP-Datei außerhalb der App gespeichert, bleibt dort eine Kopie.\n\nDie Galerieoption zum Ausschließen der Aufnahmekoordinaten gilt für diesen Freigabevorgang mit Fotokopien. Das Sicherungs-ZIP bewahrt die Originalfotos und kann auch die in den Fotoeinträgen gespeicherten Aufnahmekoordinaten enthalten.\n\nTippen Sie im ZIP-Bildschirm von Build 21 zum Speichern auf “Sicherung”, zum Teilen auf “Externe Sicherung erstellen” oder zum Auswählen der Sicherung auf “Wiederherstellen”.\n\nWählen Sie für die ZIP-Wiederherstellung in Build 21 genau eine vollständige ZIP-Datei. Bewahren Sie bei einer geteilten Sicherung auf SD oder USB alle Dateien desselben Sicherungssatzes zusammen auf.",
+              "body": "Build 24\nTippen Sie auf dem ZIP-Bildschirm zum Speichern auf „Sicherungs-ZIP speichern“ oder zum Teilen auf „Sicherungs-ZIP teilen“. Lesen Sie den ZIP-Hinweis und tippen Sie auf „Weiter“, um die Dateiauswahl oder das Teilen-Menü von Android zu öffnen. Tippen Sie zum Wiederherstellen auf „Wiederherstellen“ und wählen Sie eine vollständige ZIP-Datei aus.\n\nWählen Sie den Speicherort in der Android-Dateiauswahl. Bei Gerätespeicher wird die ZIP-Datei am gewählten Ort gespeichert. Bei einem Cloud-Speicherort kann die Datei an den ausgewählten Dienst übertragen werden.\n\nWählen Sie im Android-Teilen-Dialog die App aus, die die ZIP-Datei erhalten soll. Prüfen Sie in der gewählten App, ob das Speichern abgeschlossen ist.\n\nWählen Sie für eine geteilte Sicherung im internen Speicher auf dem ZIP-Bildschirm den vollständigen Sicherungsordner aus. Er muss alle Dateien und Unterordner der Sicherung enthalten.\n\nDiese Standard-ZIP-Datei ist eine unverschlüsselte Kopie der für das Backup vorgesehenen Arbeitsdaten, Einstellungen, Fotos und weiterer gesicherter Daten; Bestätigungs- und Annahmeprotokolle zu den Bedingungen sind nicht enthalten. Sie kann Originalfotos mit Standort-, Aufnahmezeit- und Gerätemetadaten sowie Arbeitsorte, Adressen, Arbeitsaufzeichnungen, Lohnangaben und Notizen enthalten. Prüfen Sie den Speicherort und den Empfänger, bevor Sie die Datei speichern oder teilen. Wird die ZIP-Datei außerhalb der App gespeichert, bleibt dort eine Kopie.\n\nDie Galerieoption zum Ausschließen der Aufnahmekoordinaten gilt für diesen Freigabevorgang mit Fotokopien. Das Sicherungs-ZIP bewahrt die Originalfotos und kann auch die in den Fotoeinträgen gespeicherten Aufnahmekoordinaten enthalten.\n\nTippen Sie im ZIP-Bildschirm von Build 21 zum Speichern auf “Sicherung”, zum Teilen auf “Externe Sicherung erstellen” oder zum Auswählen der Sicherung auf “Wiederherstellen”.\n\nWählen Sie für die ZIP-Wiederherstellung in Build 21 genau eine vollständige ZIP-Datei. Bewahren Sie bei einer geteilten Sicherung auf SD oder USB alle Dateien desselben Sicherungssatzes zusammen auf.",
               "notice": "Wählen Sie den Speicherort in der Android-Dateiauswahl. Bei Gerätespeicher wird die ZIP-Datei am gewählten Ort gespeichert. Bei einem Cloud-Speicherort kann die Datei an den ausgewählten Dienst übertragen werden. Wählen Sie im Android-Teilen-Dialog die App aus, die die ZIP-Datei erhalten soll. Prüfen Sie in der gewählten App, ob das Speichern abgeschlossen ist. Wählen Sie zur Wiederherstellung die Sicherungsdatei selbst in der Systemdateiauswahl aus. Externe Kopien verwalten oder löschen Sie in der App oder am Speicherort, an dem Sie sie gespeichert haben. TAIPOPO bietet weder direkte Uploads noch automatisches Fortsetzen.",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -14675,7 +14675,7 @@
             {
               "id": "trash",
               "title": "Müll",
-              "body": "Sie können sie 30 Tage lang aus dem Papierkorb wiederherstellen.",
+              "body": "In „Müll“ verschobene Fotos können 30 Tage lang wiederhergestellt werden. Endgültig gelöschte Fotos können nicht wiederhergestellt werden.",
               "notice": null,
               "icon": {
                 "name": "folder_delete_outlined",
@@ -14766,7 +14766,7 @@
             {
               "id": "privacy",
               "title": "Datenschutzerklärung",
-              "body": "Die Absturzberichterstattung über Firebase Crashlytics ist in den Builds 22 und 23 nicht verfügbar.\n\nDie folgende Anleitung gilt nur für frühere Versionen mit Absturzberichterstattung. Schalten Sie die Absturzdiagnose unter Einstellungen → Datenschutzauswahl aus, um neue Uploads zu stoppen. Bereits gesendete Berichte und die Installations-ID werden nicht sofort gelöscht.",
+              "body": "Die Fehlerdiagnose von Firebase Crashlytics ist in den TAIPOPO-Builds 22, 23 und 24 deaktiviert.\n\nDie folgende Anleitung gilt nur für frühere Versionen mit Absturzberichterstattung. Schalten Sie die Absturzdiagnose unter Einstellungen → Datenschutzauswahl aus, um neue Uploads zu stoppen. Bereits gesendete Berichte und die Installations-ID werden nicht sofort gelöscht.",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -15071,7 +15071,7 @@
             {
               "id": "break",
               "title": "Istirahat",
-              "body": "Waktu istirahat diperhitungkan dalam perhitungan waktu kerja aktual dan upah.",
+              "body": "Waktu istirahat yang dimasukkan dikurangi dari waktu berada di tempat kerja saat menghitung jam kerja aktual dan upah.",
               "notice": null,
               "icon": null
             },
@@ -15569,8 +15569,8 @@
             },
             {
               "id": "settlement-claim",
-              "title": "Tagihan",
-              "body": "Gunakan Tagihan terpisah di bagian penyelesaian untuk mencatat uang yang harus diterima di luar upah dan tunjangan, misalnya biaya bahan atau perjalanan yang Anda talangi atau biaya pekerjaan tambahan yang disepakati terpisah. Catat status permintaan dan penerimaan pembayaran. Pada build 21, kartu ini berlabel “Penggantian biaya”.",
+              "title": "Penggantian biaya",
+              "body": "Buka “Penggantian biaya” di “Perhitungan upah” untuk mencatat uang yang harus diterima di luar upah dan tunjangan, misalnya biaya bahan atau perjalanan yang Anda talangi atau biaya pekerjaan tambahan yang disepakati terpisah. Catat status permintaan dan penerimaan pembayaran.",
               "notice": null,
               "icon": {
                 "name": "request_quote_rounded",
@@ -15612,7 +15612,7 @@
             {
               "id": "settlement-save",
               "title": "Simpan",
-              "body": "Simpan pada penyelesaian menyimpan perubahan dokumen. Untuk membuat PDF, ketuk Bagikan, lalu simpan atau kirim secara terpisah di aplikasi tujuan.",
+              "body": "Simpan di “Perhitungan upah” menyimpan perubahan dokumen. Untuk membuat PDF, ketuk Bagikan, lalu simpan atau kirim secara terpisah di aplikasi tujuan.",
               "notice": null,
               "icon": {
                 "name": "save_outlined",
@@ -15626,7 +15626,7 @@
             {
               "id": "settlement-share",
               "title": "Bagikan",
-              "body": "Berbagi penyelesaian menyertakan PDF dan foto terlampir. Periksa jumlah serta isi berkas sebelum memilih aplikasi tujuan.",
+              "body": "Berbagi dari “Perhitungan upah” menyertakan PDF dan foto terlampir. Periksa jumlah serta isi berkas sebelum memilih aplikasi tujuan.",
               "notice": null,
               "icon": {
                 "name": "picture_as_pdf_outlined",
@@ -15775,7 +15775,7 @@
             {
               "id": "camera-gps-record",
               "title": "Catatan Lokasi GPS",
-              "body": "Kamera → Opsi kamera → Catatan Lokasi GPS\n\nPada instalasi baru, pencatatan GPS mati secara default. Izin lokasi diminta saat Anda memilih mengaktifkan GPS di kamera. Anda dapat menolak atau menutup pemberitahuan dan tetap memotret dengan GPS mati. Pilihan ini dapat diubah kapan saja di opsi kamera.\n\nPada build 23, jika Anda mengaktifkan perekaman GPS dan memberikan izin lokasi, aplikasi meminta lokasi selama kamera tampil di latar depan. Permintaan lokasi dihentikan saat perekaman GPS dinonaktifkan, kamera ditutup, atau aplikasi berpindah ke latar belakang.\n\nJika Anda mengaktifkan pencatatan GPS dan mengizinkan akses lokasi, koordinat pemotretan yang valid disimpan dalam catatan foto di perangkat. Anda tetap dapat mengambil dan menyimpan foto saat GPS mati, izin ditolak, atau lokasi tidak tersedia.\n\nKoordinat, alamat, foto, dan EXIF foto asli tetap tersimpan di perangkat. Pada versi ini, berbagi foto galeri, ZIP foto, dan foto yang dilampirkan terpisah bersama PDF perhitungan upah memakai salinan tanpa EXIF tersembunyi. Foto tidak dibagikan jika penghapusan tidak dapat diverifikasi. Koordinat atau alamat yang sudah terlihat pada gambar tetap ada. ZIP cadangan yang memuat foto asli dapat berisi EXIF asli dan data GPS dari catatan foto. Periksa isi dan aplikasi penerima sebelum berbagi.\n\nKoordinat pengambilan foto tidak disertakan secara default saat foto dibagikan seperti biasa. Pengaturan ini berlaku untuk salinan foto yang dibagikan. ZIP pemulihan dapat memuat foto asli dan koordinat pengambilan yang tersimpan.",
+              "body": "Kamera → Opsi kamera → Catatan Lokasi GPS\n\nPada instalasi baru, pencatatan GPS mati secara default. Izin lokasi diminta saat Anda memilih mengaktifkan GPS di kamera. Anda dapat menolak atau menutup pemberitahuan dan tetap memotret dengan GPS mati. Pilihan ini dapat diubah kapan saja di opsi kamera.\n\nPada build 23 dan 24, jika Anda mengaktifkan perekaman GPS dan memberikan izin lokasi, aplikasi meminta lokasi selama kamera tampil di latar depan. Permintaan lokasi dihentikan saat perekaman GPS dinonaktifkan, kamera ditutup, atau aplikasi berpindah ke latar belakang.\n\nJika Anda mengaktifkan pencatatan GPS dan mengizinkan akses lokasi, koordinat pemotretan yang valid disimpan dalam catatan foto di perangkat. Anda tetap dapat mengambil dan menyimpan foto saat GPS mati, izin ditolak, atau lokasi tidak tersedia.\n\nKoordinat, alamat, foto, dan EXIF foto asli tetap tersimpan di perangkat. Pada versi ini, berbagi foto galeri, ZIP foto, dan foto yang dilampirkan terpisah bersama PDF perhitungan upah memakai salinan tanpa EXIF tersembunyi. Foto tidak dibagikan jika penghapusan tidak dapat diverifikasi. Koordinat atau alamat yang sudah terlihat pada gambar tetap ada. ZIP cadangan yang memuat foto asli dapat berisi EXIF asli dan data GPS dari catatan foto. Periksa isi dan aplikasi penerima sebelum berbagi.\n\nKoordinat pengambilan foto tidak disertakan secara default saat foto dibagikan seperti biasa. Pengaturan ini berlaku untuk salinan foto yang dibagikan. ZIP pemulihan dapat memuat foto asli dan koordinat pengambilan yang tersimpan.",
               "notice": "Koordinat pemotretan diperoleh dari layanan lokasi Android. Pada perangkat dengan layanan Google Play, sinyal GPS, Wi-Fi, jaringan seluler, dan sensor dapat digabungkan. Koordinat yang diterima aplikasi disimpan dalam catatan foto di perangkat Anda. Akurasi Lokasi Google terpisah dari pengaturan perekaman GPS aplikasi. Jika diaktifkan, Google secara berkala mengumpulkan dan memproses data akurasi lokasi, seperti informasi sinyal nirkabel dan sensor. Menonaktifkan perekaman GPS di aplikasi tidak mengubah pengaturan perangkat tersebut.",
               "icon": {
                 "name": "location_on_rounded",
@@ -16259,7 +16259,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · Cadangan / Pulihkan",
-              "body": "Build 23\nDi layar ZIP, ketuk “Simpan ZIP cadangan” untuk menyimpan atau “Bagikan ZIP cadangan” untuk membagikan. Baca pemberitahuan ZIP, lalu ketuk “Lanjutkan” untuk membuka pemilih file atau menu berbagi Android. Untuk memulihkan, ketuk “Pulihkan” dan pilih satu file ZIP yang lengkap.\n\nPilih lokasi di pemilih file Android. Jika memilih penyimpanan perangkat, ZIP disimpan di lokasi tersebut. Jika memilih lokasi penyimpanan awan, file dapat dikirim ke layanan tersebut.\n\nDi menu berbagi Android, pilih aplikasi yang akan menerima ZIP. Periksa penyelesaian penyimpanan di aplikasi yang dipilih.\n\nUntuk cadangan terbagi di penyimpanan internal, pilih opsi untuk memilih folder cadangan lengkap pada layar cadangan ZIP. Pilih folder yang berisi semua file dan subfolder cadangan.\n\nZIP standar ini adalah salinan tanpa enkripsi dari data kerja, pengaturan, foto, dan data lain yang termasuk dalam cadangan; catatan konfirmasi atau penerimaan Ketentuan tidak disertakan. File ini dapat berisi foto asli beserta metadata lokasi, waktu pengambilan, dan perangkat, serta tempat kerja, alamat, catatan kerja, gaji, dan memo. Periksa lokasi penyimpanan dan penerima sebelum menyimpan atau membagikan file. Jika ZIP disimpan di luar aplikasi, salinannya tetap ada di lokasi tersebut.\n\nPilihan untuk mengecualikan koordinat pengambilan di Galeri hanya berlaku untuk salinan foto yang dibagikan saat itu. ZIP cadangan menyimpan foto asli dan juga dapat memuat koordinat pengambilan yang tersimpan dalam catatan foto.\n\nDi layar ZIP build 21, ketuk “Cadangan” untuk menyimpan, “Buat cadangan eksternal” untuk membagikan, atau “Pulihkan” untuk memilih cadangan.\n\nDi build 21, pilih satu file ZIP lengkap untuk memulihkan ZIP. Untuk cadangan terbagi di SD atau USB, simpan semua file dalam set yang sama secara bersama-sama.",
+              "body": "Build 24\nDi layar ZIP, ketuk “Simpan ZIP cadangan” untuk menyimpan atau “Bagikan ZIP cadangan” untuk membagikan. Baca pemberitahuan ZIP, lalu ketuk “Lanjutkan” untuk membuka pemilih file atau menu berbagi Android. Untuk memulihkan, ketuk “Pulihkan” dan pilih satu file ZIP yang lengkap.\n\nPilih lokasi di pemilih file Android. Jika memilih penyimpanan perangkat, ZIP disimpan di lokasi tersebut. Jika memilih lokasi penyimpanan awan, file dapat dikirim ke layanan tersebut.\n\nDi menu berbagi Android, pilih aplikasi yang akan menerima ZIP. Periksa penyelesaian penyimpanan di aplikasi yang dipilih.\n\nUntuk cadangan terbagi di penyimpanan internal, pilih opsi untuk memilih folder cadangan lengkap pada layar cadangan ZIP. Pilih folder yang berisi semua file dan subfolder cadangan.\n\nZIP standar ini adalah salinan tanpa enkripsi dari data kerja, pengaturan, foto, dan data lain yang termasuk dalam cadangan; catatan konfirmasi atau penerimaan Ketentuan tidak disertakan. File ini dapat berisi foto asli beserta metadata lokasi, waktu pengambilan, dan perangkat, serta tempat kerja, alamat, catatan kerja, gaji, dan memo. Periksa lokasi penyimpanan dan penerima sebelum menyimpan atau membagikan file. Jika ZIP disimpan di luar aplikasi, salinannya tetap ada di lokasi tersebut.\n\nPilihan untuk mengecualikan koordinat pengambilan di Galeri hanya berlaku untuk salinan foto yang dibagikan saat itu. ZIP cadangan menyimpan foto asli dan juga dapat memuat koordinat pengambilan yang tersimpan dalam catatan foto.\n\nDi layar ZIP build 21, ketuk “Cadangan” untuk menyimpan, “Buat cadangan eksternal” untuk membagikan, atau “Pulihkan” untuk memilih cadangan.\n\nDi build 21, pilih satu file ZIP lengkap untuk memulihkan ZIP. Untuk cadangan terbagi di SD atau USB, simpan semua file dalam set yang sama secara bersama-sama.",
               "notice": "Pilih lokasi di pemilih file Android. Jika memilih penyimpanan perangkat, ZIP disimpan di lokasi tersebut. Jika memilih lokasi penyimpanan awan, file dapat dikirim ke layanan tersebut. Di menu berbagi Android, pilih aplikasi yang akan menerima ZIP. Periksa penyelesaian penyimpanan di aplikasi yang dipilih. Untuk memulihkan, pilih sendiri file cadangan di pemilih file sistem. Kelola atau hapus salinan eksternal di aplikasi atau penyimpanan tempat Anda menyimpannya. TAIPOPO tidak menyediakan unggahan langsung atau pelanjutan otomatis.",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -16315,7 +16315,7 @@
             {
               "id": "trash",
               "title": "Sampah",
-              "body": "Anda dapat memulihkannya dari Sampah selama 30 hari.",
+              "body": "Foto yang dipindahkan ke Sampah dapat dipulihkan selama 30 hari. Foto yang sudah dihapus permanen tidak dapat dipulihkan.",
               "notice": null,
               "icon": {
                 "name": "folder_delete_outlined",
@@ -16406,7 +16406,7 @@
             {
               "id": "privacy",
               "title": "Kebijakan Privasi",
-              "body": "Pelaporan error Firebase Crashlytics tidak tersedia pada build 22 dan 23.\n\nPetunjuk berikut hanya berlaku untuk versi sebelumnya yang menyediakan pelaporan error. Nonaktifkan diagnostik kerusakan di Setelan → Pilihan privasi untuk menghentikan pengiriman laporan baru. Laporan yang sudah dikirim dan ID penginstalan tidak langsung dihapus.",
+              "body": "Diagnostik error Firebase Crashlytics dinonaktifkan pada build TAIPOPO 22, 23, dan 24.\n\nPetunjuk berikut hanya berlaku untuk versi sebelumnya yang menyediakan pelaporan error. Nonaktifkan diagnostik kerusakan di Pengaturan → Pilihan privasi untuk menghentikan pengiriman laporan baru. Laporan yang sudah dikirim dan ID penginstalan tidak langsung dihapus.",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -16711,7 +16711,7 @@
             {
               "id": "break",
               "title": "Giờ nghỉ",
-              "body": "Thiết lập giờ nghỉ được áp dụng khi tính thời gian làm việc thực tế và tiền công.",
+              "body": "Giờ nghỉ đã nhập được trừ khỏi thời gian có mặt tại nơi làm việc khi tính giờ làm việc thực tế và tiền công.",
               "notice": null,
               "icon": null
             },
@@ -17209,8 +17209,8 @@
             },
             {
               "id": "settlement-claim",
-              "title": "Yêu cầu",
-              "body": "Dùng Yêu cầu thanh toán riêng trong phần Quyết toán để theo dõi khoản phải thu ngoài tiền công và phụ cấp, chẳng hạn chi phí vật tư hoặc đi lại đã ứng trước, hay tiền công việc phát sinh đã thỏa thuận riêng. Bạn có thể ghi lại lúc yêu cầu thanh toán và lúc nhận tiền. Trong bản dựng 21, thẻ có tên “Hoàn trả chi phí”.",
+              "title": "Hoàn trả chi phí",
+              "body": "Mở “Hoàn trả chi phí” trong mục “Quyết toán” để theo dõi khoản phải thu ngoài tiền công và phụ cấp, chẳng hạn chi phí vật tư hoặc đi lại đã ứng trước, hay tiền công việc phát sinh đã thỏa thuận riêng. Bạn có thể ghi lại lúc yêu cầu thanh toán và lúc nhận tiền.",
               "notice": null,
               "icon": {
                 "name": "request_quote_rounded",
@@ -17415,7 +17415,7 @@
             {
               "id": "camera-gps-record",
               "title": "Bản ghi vị trí GPS",
-              "body": "Máy ảnh → Tùy chọn máy ảnh → Bản ghi vị trí GPS\n\nKhi cài mới, ghi GPS mặc định TẮT. Quyền vị trí được yêu cầu khi bạn chọn bật GPS trong máy ảnh. Bạn có thể từ chối hoặc đóng thông báo rồi tiếp tục chụp khi GPS tắt. Có thể thay đổi lựa chọn trong tùy chọn máy ảnh.\n\nTrong bản dựng 23, nếu bạn bật ghi GPS và cấp quyền vị trí, ứng dụng yêu cầu vị trí khi camera đang mở ở tiền cảnh. Việc yêu cầu vị trí dừng khi bạn tắt ghi GPS, đóng camera hoặc ứng dụng chuyển sang chạy nền.\n\nKhi bật ghi GPS và cho phép vị trí, tọa độ chụp hợp lệ được lưu trong bản ghi ảnh trên thiết bị. Bạn vẫn có thể chụp và lưu ảnh khi tắt GPS, từ chối quyền hoặc không lấy được vị trí.\n\nTọa độ, địa chỉ, ảnh và EXIF của ảnh gốc hiện có vẫn được giữ trên thiết bị. Ở phiên bản này, ảnh chia sẻ từ thư viện, ZIP ảnh và ảnh đính kèm riêng với PDF quyết toán dùng bản sao đã xóa EXIF ẩn. Ảnh không được chia sẻ nếu không xác minh được việc xóa. Tọa độ hoặc địa chỉ đã hiển thị trong ảnh vẫn còn. ZIP sao lưu có ảnh gốc có thể chứa EXIF gốc và dữ liệu GPS từ bản ghi ảnh. Hãy kiểm tra nội dung và ứng dụng nhận trước khi chia sẻ.\n\nKhi chia sẻ ảnh theo cách thông thường, tọa độ chụp được loại trừ theo mặc định. Cài đặt này áp dụng cho các bản sao ảnh được chia sẻ. Tệp ZIP dùng để khôi phục có thể chứa ảnh gốc và tọa độ chụp đã lưu.",
+              "body": "Máy ảnh → Tùy chọn máy ảnh → Bản ghi vị trí GPS\n\nKhi cài mới, ghi GPS mặc định TẮT. Quyền vị trí được yêu cầu khi bạn chọn bật GPS trong máy ảnh. Bạn có thể từ chối hoặc đóng thông báo rồi tiếp tục chụp khi GPS tắt. Có thể thay đổi lựa chọn trong tùy chọn máy ảnh.\n\nTrong các bản dựng 23 và 24, nếu bạn bật ghi GPS và cấp quyền vị trí, ứng dụng yêu cầu vị trí khi camera đang mở ở tiền cảnh. Việc yêu cầu vị trí dừng khi bạn tắt ghi GPS, đóng camera hoặc ứng dụng chuyển sang chạy nền.\n\nKhi bật ghi GPS và cho phép vị trí, tọa độ chụp hợp lệ được lưu trong bản ghi ảnh trên thiết bị. Bạn vẫn có thể chụp và lưu ảnh khi tắt GPS, từ chối quyền hoặc không lấy được vị trí.\n\nTọa độ, địa chỉ, ảnh và EXIF của ảnh gốc hiện có vẫn được giữ trên thiết bị. Ở phiên bản này, ảnh chia sẻ từ thư viện, ZIP ảnh và ảnh đính kèm riêng với PDF quyết toán dùng bản sao đã xóa EXIF ẩn. Ảnh không được chia sẻ nếu không xác minh được việc xóa. Tọa độ hoặc địa chỉ đã hiển thị trong ảnh vẫn còn. ZIP sao lưu có ảnh gốc có thể chứa EXIF gốc và dữ liệu GPS từ bản ghi ảnh. Hãy kiểm tra nội dung và ứng dụng nhận trước khi chia sẻ.\n\nKhi chia sẻ ảnh theo cách thông thường, tọa độ chụp được loại trừ theo mặc định. Cài đặt này áp dụng cho các bản sao ảnh được chia sẻ. Tệp ZIP dùng để khôi phục có thể chứa ảnh gốc và tọa độ chụp đã lưu.",
               "notice": "Tọa độ chụp ảnh được lấy từ dịch vụ vị trí của Android. Trên thiết bị có Dịch vụ Google Play, các tín hiệu GPS, Wi-Fi, mạng di động và cảm biến có thể được kết hợp. Tọa độ mà ứng dụng nhận được sẽ được lưu trong bản ghi ảnh trên thiết bị của bạn. Độ chính xác của vị trí trên Google là chế độ cài đặt riêng của thiết bị, tách biệt với cài đặt ghi GPS của ứng dụng. Khi bật, Google định kỳ thu thập và xử lý dữ liệu về độ chính xác của vị trí, như thông tin tín hiệu không dây và cảm biến. Tắt ghi GPS trong ứng dụng không thay đổi chế độ cài đặt này của thiết bị.",
               "icon": {
                 "name": "location_on_rounded",
@@ -17899,7 +17899,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · Sao lưu / Khôi phục",
-              "body": "Bản dựng 23\nTrên màn hình ZIP, chạm “Lưu ZIP sao lưu” để lưu hoặc “Chia sẻ ZIP sao lưu” để chia sẻ. Đọc thông báo về ZIP rồi chạm “Tiếp tục” để mở trình chọn tệp hoặc bảng chia sẻ của Android. Để khôi phục, chạm “Khôi phục” rồi chọn một tệp ZIP đầy đủ.\n\nChọn nơi lưu trong trình chọn tệp Android. Nếu chọn bộ nhớ thiết bị, tệp ZIP được lưu tại đó. Nếu chọn một vị trí trên đám mây, tệp có thể được gửi tới dịch vụ đó.\n\nTrong bảng chia sẻ Android, chọn ứng dụng sẽ nhận tệp ZIP. Kiểm tra việc lưu hoàn tất trong ứng dụng đã chọn.\n\nVới bản sao lưu chia phần trong bộ nhớ trong, hãy dùng tùy chọn chọn thư mục sao lưu đầy đủ trên màn hình sao lưu ZIP. Chọn thư mục chứa tất cả tệp và thư mục con.\n\nTệp ZIP tiêu chuẩn này là bản sao không được mã hóa của dữ liệu công việc, cài đặt, ảnh và dữ liệu khác thuộc phạm vi sao lưu; không bao gồm bản ghi xác nhận hoặc chấp nhận Điều khoản. Tệp có thể bao gồm ảnh gốc và siêu dữ liệu vị trí, thời gian chụp, thiết bị, cùng với nơi làm việc, địa chỉ, hồ sơ làm việc, tiền lương và ghi chú. Kiểm tra nơi lưu và người nhận trước khi lưu hoặc chia sẻ tệp. Nếu lưu ZIP bên ngoài ứng dụng, một bản sao sẽ vẫn nằm ở vị trí đó.\n\nTùy chọn loại bỏ tọa độ chụp trong Thư viện chỉ áp dụng cho lần chia sẻ bản sao ảnh đó. ZIP sao lưu giữ ảnh gốc và có thể chứa cả tọa độ chụp đã lưu trong bản ghi ảnh.\n\nTrên màn hình ZIP của bản dựng 21, chạm “Sao lưu” để lưu, “Tạo bản sao lưu bên ngoài” để chia sẻ hoặc “Khôi phục” để chọn bản sao lưu.\n\nKhôi phục ZIP trong bản dựng 21 chỉ chọn một tệp ZIP hoàn chỉnh. Với bản sao lưu chia phần trên SD hoặc USB, hãy giữ tất cả các tệp của cùng bộ sao lưu bên nhau.",
+              "body": "Bản dựng 24\nTrên màn hình ZIP, chạm “Lưu ZIP sao lưu” để lưu hoặc “Chia sẻ ZIP sao lưu” để chia sẻ. Đọc thông báo về ZIP rồi chạm “Tiếp tục” để mở trình chọn tệp hoặc bảng chia sẻ của Android. Để khôi phục, chạm “Khôi phục” rồi chọn một tệp ZIP đầy đủ.\n\nChọn nơi lưu trong trình chọn tệp Android. Nếu chọn bộ nhớ thiết bị, tệp ZIP được lưu tại đó. Nếu chọn một vị trí trên đám mây, tệp có thể được gửi tới dịch vụ đó.\n\nTrong bảng chia sẻ Android, chọn ứng dụng sẽ nhận tệp ZIP. Kiểm tra việc lưu hoàn tất trong ứng dụng đã chọn.\n\nVới bản sao lưu chia phần trong bộ nhớ trong, hãy dùng tùy chọn chọn thư mục sao lưu đầy đủ trên màn hình sao lưu ZIP. Chọn thư mục chứa tất cả tệp và thư mục con.\n\nTệp ZIP tiêu chuẩn này là bản sao không được mã hóa của dữ liệu công việc, cài đặt, ảnh và dữ liệu khác thuộc phạm vi sao lưu; không bao gồm bản ghi xác nhận hoặc chấp nhận Điều khoản. Tệp có thể bao gồm ảnh gốc và siêu dữ liệu vị trí, thời gian chụp, thiết bị, cùng với nơi làm việc, địa chỉ, hồ sơ làm việc, tiền lương và ghi chú. Kiểm tra nơi lưu và người nhận trước khi lưu hoặc chia sẻ tệp. Nếu lưu ZIP bên ngoài ứng dụng, một bản sao sẽ vẫn nằm ở vị trí đó.\n\nTùy chọn loại bỏ tọa độ chụp trong Thư viện chỉ áp dụng cho lần chia sẻ bản sao ảnh đó. ZIP sao lưu giữ ảnh gốc và có thể chứa cả tọa độ chụp đã lưu trong bản ghi ảnh.\n\nTrên màn hình ZIP của bản dựng 21, chạm “Sao lưu” để lưu, “Tạo bản sao lưu bên ngoài” để chia sẻ hoặc “Khôi phục” để chọn bản sao lưu.\n\nKhôi phục ZIP trong bản dựng 21 chỉ chọn một tệp ZIP hoàn chỉnh. Với bản sao lưu chia phần trên SD hoặc USB, hãy giữ tất cả các tệp của cùng bộ sao lưu bên nhau.",
               "notice": "Chọn nơi lưu trong trình chọn tệp Android. Nếu chọn bộ nhớ thiết bị, tệp ZIP được lưu tại đó. Nếu chọn một vị trí trên đám mây, tệp có thể được gửi tới dịch vụ đó. Trong bảng chia sẻ Android, chọn ứng dụng sẽ nhận tệp ZIP. Kiểm tra việc lưu hoàn tất trong ứng dụng đã chọn. Khi khôi phục, tự chọn tệp sao lưu trong trình chọn tệp của hệ thống. Quản lý hoặc xóa bản sao bên ngoài tại ứng dụng hoặc bộ nhớ đã lưu. TAIPOPO không cung cấp tải lên trực tiếp hoặc tự động tiếp tục.",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -17955,7 +17955,7 @@
             {
               "id": "trash",
               "title": "Thùng rác",
-              "body": "Bạn có thể khôi phục chúng từ Thùng rác trong 30 ngày.",
+              "body": "Ảnh đã chuyển vào thùng rác có thể được khôi phục trong 30 ngày. Ảnh đã xóa vĩnh viễn không thể khôi phục.",
               "notice": null,
               "icon": {
                 "name": "folder_delete_outlined",
@@ -18046,7 +18046,7 @@
             {
               "id": "privacy",
               "title": "Chính sách quyền riêng tư",
-              "body": "Tính năng báo cáo sự cố qua Firebase Crashlytics không khả dụng trong bản dựng 22 và 23.\n\nHướng dẫn sau đây chỉ áp dụng cho các phiên bản cũ có tính năng báo cáo sự cố. Tắt chẩn đoán lỗi trong Cài đặt → Lựa chọn quyền riêng tư để ngừng tải lên báo cáo lỗi mới. Các báo cáo đã gửi và mã cài đặt không bị xóa ngay.",
+              "body": "Tính năng chẩn đoán lỗi Firebase Crashlytics bị tắt trong các bản dựng 22, 23 và 24 của TAIPOPO.\n\nHướng dẫn sau đây chỉ áp dụng cho các phiên bản cũ có tính năng báo cáo sự cố. Tắt chẩn đoán lỗi trong Cài đặt → Lựa chọn quyền riêng tư để ngừng tải lên báo cáo lỗi mới. Các báo cáo đã gửi và mã cài đặt không bị xóa ngay.",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -18351,7 +18351,7 @@
             {
               "id": "break",
               "title": "Перерыв",
-              "body": "Перерывы учитываются при расчёте фактического рабочего времени и оплаты.",
+              "body": "Введённое время перерыва вычитается из времени присутствия на рабочем месте при расчёте фактического рабочего времени и оплаты.",
               "notice": null,
               "icon": null
             },
@@ -18849,8 +18849,8 @@
             },
             {
               "id": "settlement-claim",
-              "title": "Запрос оплаты",
-              "body": "В разделе расчётов используйте «Отдельные требования об оплате» для сумм сверх зарплаты и надбавок, например расходов на материалы или проезд, которые вы оплатили сами, либо отдельно согласованной оплаты дополнительных работ. Отмечайте запрос и получение платежа. В сборке 21 карточка называется «Возмещение расходов».",
+              "title": "Возмещение расходов",
+              "body": "В разделе «Расчёт оплаты» откройте «Возмещение расходов» для сумм сверх зарплаты и надбавок, например расходов на материалы или проезд, которые вы оплатили сами, либо отдельно согласованной оплаты дополнительных работ. Отмечайте запрос и получение платежа.",
               "notice": null,
               "icon": {
                 "name": "request_quote_rounded",
@@ -19055,7 +19055,7 @@
             {
               "id": "camera-gps-record",
               "title": "Запись местоположения GPS",
-              "body": "Камера → Параметры камеры → Запись местоположения GPS\n\nПри новой установке запись GPS по умолчанию выключена. Разрешение на местоположение запрашивается, когда вы выбираете включение GPS в камере. Можно отказаться или закрыть уведомление и продолжить съёмку без GPS. Выбор можно изменить в параметрах камеры.\n\nВ сборке 23, если включена запись GPS и предоставлено разрешение на доступ к местоположению, приложение запрашивает местоположение, пока камера открыта на переднем плане. Запросы прекращаются, когда вы выключаете запись GPS, закрываете камеру или приложение переходит в фоновый режим.\n\nЕсли включить запись GPS и разрешить доступ к местоположению, допустимые координаты съёмки сохраняются в записях фотографий на устройстве. Можно снимать и сохранять фотографии и при выключенном GPS, отказе в разрешении или недоступном местоположении.\n\nСуществующие координаты, адреса, фотографии и EXIF оригиналов остаются на устройстве. В этой версии при отправке фото из галереи, ZIP с фотографиями и фото, приложенных отдельно к PDF расчёта, используются копии без скрытых EXIF. Если удаление нельзя проверить, фото не отправляется. Координаты или адреса, уже видимые на изображении, остаются. Резервные ZIP с оригиналами могут содержать исходные EXIF и GPS из записей фотографий. Перед отправкой проверьте содержимое и приложение-получатель.\n\nПри обычной отправке фотографий координаты съёмки по умолчанию исключаются. Эта настройка применяется к отправляемым копиям фотографий. ZIP-архивы для восстановления могут содержать оригиналы снимков и сохранённые координаты съёмки.",
+              "body": "Камера → Параметры камеры → Запись местоположения GPS\n\nПри новой установке запись GPS по умолчанию выключена. Разрешение на местоположение запрашивается, когда вы выбираете включение GPS в камере. Можно отказаться или закрыть уведомление и продолжить съёмку без GPS. Выбор можно изменить в параметрах камеры.\n\nВ сборках 23 и 24, если включена запись GPS и предоставлено разрешение на доступ к местоположению, приложение запрашивает местоположение, пока камера открыта на переднем плане. Запросы прекращаются, когда вы выключаете запись GPS, закрываете камеру или приложение переходит в фоновый режим.\n\nЕсли включить запись GPS и разрешить доступ к местоположению, допустимые координаты съёмки сохраняются в записях фотографий на устройстве. Можно снимать и сохранять фотографии и при выключенном GPS, отказе в разрешении или недоступном местоположении.\n\nСуществующие координаты, адреса, фотографии и EXIF оригиналов остаются на устройстве. В этой версии при отправке фото из галереи, ZIP с фотографиями и фото, приложенных отдельно к PDF расчёта, используются копии без скрытых EXIF. Если удаление нельзя проверить, фото не отправляется. Координаты или адреса, уже видимые на изображении, остаются. Резервные ZIP с оригиналами могут содержать исходные EXIF и GPS из записей фотографий. Перед отправкой проверьте содержимое и приложение-получатель.\n\nПри обычной отправке фотографий координаты съёмки по умолчанию исключаются. Эта настройка применяется к отправляемым копиям фотографий. ZIP-архивы для восстановления могут содержать оригиналы снимков и сохранённые координаты съёмки.",
               "notice": "Координаты съёмки поступают от служб геолокации Android. На устройствах с сервисами Google Play могут совместно использоваться сигналы GPS, Wi-Fi, мобильных сетей и датчиков. Полученные приложением координаты сохраняются в записях фотографий на устройстве. «Точность геолокации Google» — отдельная настройка устройства, не связанная с настройкой записи GPS в приложении. Когда она включена, Google периодически собирает и обрабатывает данные о точности местоположения, в том числе сведения о беспроводных сигналах и датчиках. Отключение записи GPS в приложении не изменяет эту настройку устройства.",
               "icon": {
                 "name": "location_on_rounded",
@@ -19539,7 +19539,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · Резервное копирование / Восстановить",
-              "body": "Сборка 23\nНа экране ZIP нажмите «Сохранить резервный ZIP», чтобы сохранить архив, или «Поделиться резервным ZIP», чтобы поделиться им. Прочитайте уведомление о ZIP и нажмите «Продолжить», чтобы открыть окно выбора файлов или меню отправки Android. Для восстановления нажмите «Восстановить» и выберите один полный ZIP-файл.\n\nВыберите место в окне выбора файлов Android. Если вы выберете хранилище устройства, ZIP сохранится в указанном месте. Если вы выберете облачное хранилище, файл может быть отправлен в соответствующий сервис.\n\nВ меню Android «Поделиться» выберите приложение, которое получит ZIP. Проверьте завершение сохранения в выбранном приложении.\n\nДля разделённой резервной копии во внутренней памяти на экране резервного ZIP выберите вариант выбора полной папки резервной копии. Укажите папку, в которой находятся все её файлы и подпапки.\n\nЭтот стандартный ZIP-файл — незашифрованная копия рабочих данных, настроек, фотографий и других данных, включённых в резервную копию; записи о подтверждении или принятии Условий в него не входят. Он может содержать исходные фотографии и метаданные о местоположении, времени съемки и устройстве, а также места работы, адреса, записи о работе, оплату и заметки. Перед сохранением или отправкой файла проверьте место хранения и получателя. Если сохранить ZIP вне приложения, в выбранном месте останется копия.\n\nПараметр исключения координат съёмки в галерее действует при отправке этих копий фотографий. Резервный ZIP сохраняет оригиналы фотографий и может содержать координаты съёмки, сохранённые в записях о фотографиях.\n\nНа экране ZIP в сборке 21 нажмите “Резервное копирование”, чтобы сохранить архив, “Создать внешнюю резервную копию”, чтобы отправить его, или “Восстановить”, чтобы выбрать резервную копию.\n\nВ сборке 21 для восстановления из ZIP выберите один полный ZIP-файл. Все части одного набора резервной копии на SD или USB храните вместе.",
+              "body": "Сборка 24\nНа экране ZIP нажмите «Сохранить резервный ZIP», чтобы сохранить архив, или «Поделиться резервным ZIP», чтобы поделиться им. Прочитайте уведомление о ZIP и нажмите «Продолжить», чтобы открыть окно выбора файлов или меню отправки Android. Для восстановления нажмите «Восстановить» и выберите один полный ZIP-файл.\n\nВыберите место в окне выбора файлов Android. Если вы выберете хранилище устройства, ZIP сохранится в указанном месте. Если вы выберете облачное хранилище, файл может быть отправлен в соответствующий сервис.\n\nВ меню Android «Поделиться» выберите приложение, которое получит ZIP. Проверьте завершение сохранения в выбранном приложении.\n\nДля разделённой резервной копии во внутренней памяти на экране резервного ZIP выберите вариант выбора полной папки резервной копии. Укажите папку, в которой находятся все её файлы и подпапки.\n\nЭтот стандартный ZIP-файл — незашифрованная копия рабочих данных, настроек, фотографий и других данных, включённых в резервную копию; записи о подтверждении или принятии Условий в него не входят. Он может содержать исходные фотографии и метаданные о местоположении, времени съемки и устройстве, а также места работы, адреса, записи о работе, оплату и заметки. Перед сохранением или отправкой файла проверьте место хранения и получателя. Если сохранить ZIP вне приложения, в выбранном месте останется копия.\n\nПараметр исключения координат съёмки в галерее действует при отправке этих копий фотографий. Резервный ZIP сохраняет оригиналы фотографий и может содержать координаты съёмки, сохранённые в записях о фотографиях.\n\nНа экране ZIP в сборке 21 нажмите “Резервное копирование”, чтобы сохранить архив, “Создать внешнюю резервную копию”, чтобы отправить его, или “Восстановить”, чтобы выбрать резервную копию.\n\nВ сборке 21 для восстановления из ZIP выберите один полный ZIP-файл. Все части одного набора резервной копии на SD или USB храните вместе.",
               "notice": "Выберите место в окне выбора файлов Android. Если вы выберете хранилище устройства, ZIP сохранится в указанном месте. Если вы выберете облачное хранилище, файл может быть отправлен в соответствующий сервис. В меню Android «Поделиться» выберите приложение, которое получит ZIP. Проверьте завершение сохранения в выбранном приложении. Для восстановления самостоятельно выберите файл копии в системном средстве выбора файлов. Управляйте внешними копиями или удаляйте их в том приложении или хранилище, где они сохранены. TAIPOPO не предоставляет прямую загрузку и автоматическое возобновление.",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -19595,7 +19595,7 @@
             {
               "id": "trash",
               "title": "мусор",
-              "body": "Вы можете восстановить их из корзины в течение 30 дней.",
+              "body": "Фотографии, перемещённые в раздел «мусор», можно восстановить в течение 30 дней. Окончательно удалённые фотографии восстановить нельзя.",
               "notice": null,
               "icon": {
                 "name": "folder_delete_outlined",
@@ -19686,7 +19686,7 @@
             {
               "id": "privacy",
               "title": "Политика конфиденциальности",
-              "body": "В сборках 22 и 23 отправка отчётов о сбоях через Firebase Crashlytics недоступна.\n\nИнструкция ниже относится только к более ранним версиям, в которых доступна отправка отчётов о сбоях. Отключите диагностику сбоев в меню «Настройки» → «Настройки конфиденциальности», чтобы прекратить отправку новых отчётов. Отправленные отчёты и идентификатор установки не удаляются сразу.",
+              "body": "Диагностика ошибок Firebase Crashlytics отключена в сборках TAIPOPO 22, 23 и 24.\n\nИнструкция ниже относится только к более ранним версиям, в которых доступна отправка отчётов о сбоях. Отключите диагностику сбоев в меню «Настройки» → «Настройки конфиденциальности», чтобы прекратить отправку новых отчётов. Отправленные отчёты и идентификатор установки не удаляются сразу.",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -19991,7 +19991,7 @@
             {
               "id": "break",
               "title": "Mola",
-              "body": "Molalar, fiilî çalışma süresi ve ücret hesabına yansıtılır.",
+              "body": "Girilen mola süresi, fiilî çalışma süresi ve ücret hesaplanırken işyerinde geçirilen süreden düşülür.",
               "notice": null,
               "icon": null
             },
@@ -20489,8 +20489,8 @@
             },
             {
               "id": "settlement-claim",
-              "title": "Ödeme talebi",
-              "body": "Hesaplaşmadaki Ayrı ödeme talepleri bölümünde ücret ve ödeneklerden ayrı alacakları kaydedin. Önceden ödediğiniz malzeme veya ulaşım giderlerini ya da ayrıca kararlaştırılan ek iş ücretlerini ekleyebilir, ödeme talebini ve tahsilat durumunu takip edebilirsiniz. 21 numaralı derlemede kartın adı “Masraf iadesi”dir.",
+              "title": "Masraf iadesi",
+              "body": "“Ücret hesabı” ekranındaki “Masraf iadesi” bölümünde ücret ve ödeneklerden ayrı alacakları kaydedin. Önceden ödediğiniz malzeme veya ulaşım giderlerini ya da ayrıca kararlaştırılan ek iş ücretlerini ekleyebilir, ödeme talebini ve tahsilat durumunu takip edebilirsiniz.",
               "notice": null,
               "icon": {
                 "name": "request_quote_rounded",
@@ -20532,7 +20532,7 @@
             {
               "id": "settlement-save",
               "title": "Kaydet",
-              "body": "Hesap özetindeki Kaydet düğmesi belge değişikliklerini kaydeder. PDF oluşturmak için Paylaş’a dokunun, ardından hedef uygulamada ayrıca kaydedin veya gönderin.",
+              "body": "“Ücret hesabı” ekranındaki Kaydet düğmesi belge değişikliklerini kaydeder. PDF oluşturmak için Paylaş’a dokunun, ardından hedef uygulamada ayrıca kaydedin veya gönderin.",
               "notice": null,
               "icon": {
                 "name": "save_outlined",
@@ -20546,7 +20546,7 @@
             {
               "id": "settlement-share",
               "title": "Paylaş",
-              "body": "Hesap özeti paylaşımı PDF dosyasını ve ekli fotoğrafları içerir. Hedef uygulamayı seçmeden önce dosya sayısını ve içeriklerini kontrol edin.",
+              "body": "“Ücret hesabı” ekranından paylaşım PDF dosyasını ve ekli fotoğrafları içerir. Hedef uygulamayı seçmeden önce dosya sayısını ve içeriklerini kontrol edin.",
               "notice": null,
               "icon": {
                 "name": "picture_as_pdf_outlined",
@@ -20695,7 +20695,7 @@
             {
               "id": "camera-gps-record",
               "title": "GPS Konum Kaydı",
-              "body": "Kamera → Kamera seçenekleri → GPS Konum Kaydı\n\nYeni kurulumda GPS kaydı varsayılan olarak KAPALIDIR. Konum izni, kamerada GPS'yi açmayı seçtiğinizde istenir. İzni reddedip veya bildirimi kapatıp GPS kapalıyken çekime devam edebilirsiniz. Seçiminizi kamera seçeneklerinden değiştirebilirsiniz.\n\n23 numaralı derlemede GPS kaydını açıp konum izni verirseniz kamera ön plandayken uygulama konum bilgisi ister. GPS kaydını kapattığınızda, kamerayı kapattığınızda veya uygulama arka plana geçtiğinde konum istekleri durur.\n\nGPS kaydını açıp konum izni verdiğinizde, geçerli çekim koordinatları cihazınızdaki fotoğraf kayıtlarına kaydedilir. GPS kapalıyken, izin reddedildiğinde veya konum alınamadığında da fotoğraf çekip kaydedebilirsiniz.\n\nMevcut koordinatlar, adresler, fotoğraflar ve özgün fotoğrafların EXIF bilgileri cihazınızda kalır. Bu sürümde galeri fotoğraf paylaşımı, fotoğraf ZIP’leri ve hesap dökümü PDF’lerine ayrı eklenen fotoğraflar gizli EXIF bilgileri kaldırılmış kopyalar kullanır. Kaldırma doğrulanamazsa fotoğraf paylaşılmaz. Görüntüde zaten görünen koordinatlar veya adresler kalır. Özgünleri içeren yedek ZIP’lerde özgün EXIF ve fotoğraf kayıtlarının GPS verileri bulunabilir. Paylaşmadan önce içeriği ve alıcı uygulamayı kontrol edin.\n\nNormal fotoğraf paylaşımında çekim koordinatları varsayılan olarak çıkarılır. Bu ayar, paylaşılan fotoğraf kopyaları için geçerlidir. Geri yükleme amaçlı ZIP dosyaları özgün fotoğrafları ve kaydedilmiş çekim koordinatlarını içerebilir.",
+              "body": "Kamera → Kamera seçenekleri → GPS Konum Kaydı\n\nYeni kurulumda GPS kaydı varsayılan olarak KAPALIDIR. Konum izni, kamerada GPS'yi açmayı seçtiğinizde istenir. İzni reddedip veya bildirimi kapatıp GPS kapalıyken çekime devam edebilirsiniz. Seçiminizi kamera seçeneklerinden değiştirebilirsiniz.\n\n23 ve 24 numaralı derlemelerde GPS kaydını açıp konum izni verirseniz kamera ön plandayken uygulama konum bilgisi ister. GPS kaydını kapattığınızda, kamerayı kapattığınızda veya uygulama arka plana geçtiğinde konum istekleri durur.\n\nGPS kaydını açıp konum izni verdiğinizde, geçerli çekim koordinatları cihazınızdaki fotoğraf kayıtlarına kaydedilir. GPS kapalıyken, izin reddedildiğinde veya konum alınamadığında da fotoğraf çekip kaydedebilirsiniz.\n\nMevcut koordinatlar, adresler, fotoğraflar ve özgün fotoğrafların EXIF bilgileri cihazınızda kalır. Bu sürümde galeri fotoğraf paylaşımı, fotoğraf ZIP’leri ve hesap dökümü PDF’lerine ayrı eklenen fotoğraflar gizli EXIF bilgileri kaldırılmış kopyalar kullanır. Kaldırma doğrulanamazsa fotoğraf paylaşılmaz. Görüntüde zaten görünen koordinatlar veya adresler kalır. Özgünleri içeren yedek ZIP’lerde özgün EXIF ve fotoğraf kayıtlarının GPS verileri bulunabilir. Paylaşmadan önce içeriği ve alıcı uygulamayı kontrol edin.\n\nNormal fotoğraf paylaşımında çekim koordinatları varsayılan olarak çıkarılır. Bu ayar, paylaşılan fotoğraf kopyaları için geçerlidir. Geri yükleme amaçlı ZIP dosyaları özgün fotoğrafları ve kaydedilmiş çekim koordinatlarını içerebilir.",
               "notice": "Çekim koordinatları Android konum hizmetlerinden alınır. Google Play hizmetleri bulunan cihazlarda GPS, Wi-Fi, mobil ağ ve sensör sinyalleri birleştirilebilir. Uygulamanın aldığı koordinatlar cihazınızdaki fotoğraf kayıtlarına kaydedilir. Google Konum Doğruluğu, uygulamanın GPS kayıt ayarından ayrı bir cihaz ayarıdır. Etkinleştirildiğinde Google, kablosuz sinyal ve sensör bilgileri gibi konum doğruluğu verilerini düzenli olarak toplar ve işler. Uygulamada GPS kaydını kapatmak bu cihaz ayarını değiştirmez.",
               "icon": {
                 "name": "location_on_rounded",
@@ -21179,7 +21179,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · Yedekleme / Geri yükle",
-              "body": "23 numaralı derleme\nZIP ekranında kaydetmek için “Yedek ZIP’i kaydet”, paylaşmak için “Yedek ZIP’i paylaş” düğmesine dokunun. ZIP uyarısını okuyun ve Android dosya seçicisini veya paylaşım menüsünü açmak için “Devam et” düğmesine dokunun. Geri yüklemek için “Geri yükle” düğmesine dokunun ve eksiksiz bir ZIP dosyası seçin.\n\nAndroid dosya seçicisinde kayıt konumunu seçin. Cihaz depolama alanını seçerseniz ZIP dosyası oraya kaydedilir. Bulutta bir konum seçerseniz dosya ilgili hizmete gönderilebilir.\n\nAndroid paylaşım menüsünde ZIP dosyasını alacak uygulamayı seçin. Kaydetmenin tamamlandığını seçtiğiniz uygulamada kontrol edin.\n\nDahili depolamadaki bölünmüş bir yedek için ZIP yedekleme ekranındaki eksiksiz yedek klasörü seçme seçeneğini kullanın. Tüm yedek dosyalarını ve alt klasörleri içeren klasörü seçin.\n\nBu standart ZIP, yedeğe dâhil edilen iş verileri, ayarlar, fotoğraflar ve diğer verilerin şifrelenmemiş bir kopyasıdır; Koşulları onaylama veya kabul kayıtlarını içermez. Orijinal fotoğraflar ve bunların konum, çekim zamanı ve cihaz meta verilerinin yanı sıra iş yerleri, adresler, çalışma kayıtları, ücret ve notları içerebilir. Dosyayı kaydetmeden veya paylaşmadan önce kayıt konumunu ve alıcıyı kontrol edin. ZIP dosyasını uygulama dışında kaydederseniz o konumda bir kopya kalır.\n\nGaleride çekim koordinatlarını hariç tutma seçeneği o anda paylaşılan fotoğraf kopyaları için geçerlidir. Yedekleme ZIP dosyası orijinal fotoğrafları korur ve fotoğraf kayıtlarında saklanan çekim koordinatlarını da içerebilir.\n\n21 numaralı derlemenin ZIP ekranında kaydetmek için “Yedekleme”, paylaşmak için “Harici yedek oluştur”, yedeği seçmek için “Geri yükle” seçeneğine dokunun.\n\n21 numaralı derlemede ZIP geri yükleme için tek bir eksiksiz ZIP dosyası seçin. SD veya USB’deki parçalı yedeğin aynı yedek grubuna ait tüm dosyalarını bir arada tutun.",
+              "body": "24 numaralı derleme\nZIP ekranında kaydetmek için “Yedek ZIP’i kaydet”, paylaşmak için “Yedek ZIP’i paylaş” düğmesine dokunun. ZIP uyarısını okuyun ve Android dosya seçicisini veya paylaşım menüsünü açmak için “Devam et” düğmesine dokunun. Geri yüklemek için “Geri yükle” düğmesine dokunun ve eksiksiz bir ZIP dosyası seçin.\n\nAndroid dosya seçicisinde kayıt konumunu seçin. Cihaz depolama alanını seçerseniz ZIP dosyası oraya kaydedilir. Bulutta bir konum seçerseniz dosya ilgili hizmete gönderilebilir.\n\nAndroid paylaşım menüsünde ZIP dosyasını alacak uygulamayı seçin. Kaydetmenin tamamlandığını seçtiğiniz uygulamada kontrol edin.\n\nDahili depolamadaki bölünmüş bir yedek için ZIP yedekleme ekranındaki eksiksiz yedek klasörü seçme seçeneğini kullanın. Tüm yedek dosyalarını ve alt klasörleri içeren klasörü seçin.\n\nBu standart ZIP, yedeğe dâhil edilen iş verileri, ayarlar, fotoğraflar ve diğer verilerin şifrelenmemiş bir kopyasıdır; Koşulları onaylama veya kabul kayıtlarını içermez. Orijinal fotoğraflar ve bunların konum, çekim zamanı ve cihaz meta verilerinin yanı sıra iş yerleri, adresler, çalışma kayıtları, ücret ve notları içerebilir. Dosyayı kaydetmeden veya paylaşmadan önce kayıt konumunu ve alıcıyı kontrol edin. ZIP dosyasını uygulama dışında kaydederseniz o konumda bir kopya kalır.\n\nGaleride çekim koordinatlarını hariç tutma seçeneği o anda paylaşılan fotoğraf kopyaları için geçerlidir. Yedekleme ZIP dosyası orijinal fotoğrafları korur ve fotoğraf kayıtlarında saklanan çekim koordinatlarını da içerebilir.\n\n21 numaralı derlemenin ZIP ekranında kaydetmek için “Yedekleme”, paylaşmak için “Harici yedek oluştur”, yedeği seçmek için “Geri yükle” seçeneğine dokunun.\n\n21 numaralı derlemede ZIP geri yükleme için tek bir eksiksiz ZIP dosyası seçin. SD veya USB’deki parçalı yedeğin aynı yedek grubuna ait tüm dosyalarını bir arada tutun.",
               "notice": "Android dosya seçicisinde kayıt konumunu seçin. Cihaz depolama alanını seçerseniz ZIP dosyası oraya kaydedilir. Bulutta bir konum seçerseniz dosya ilgili hizmete gönderilebilir. Android paylaşım menüsünde ZIP dosyasını alacak uygulamayı seçin. Kaydetmenin tamamlandığını seçtiğiniz uygulamada kontrol edin. Geri yüklemek için sistem dosya seçicisinden yedek dosyasını kendiniz seçin. Harici kopyaları kaydettiğiniz uygulama veya depolama alanında yönetin ya da silin. TAIPOPO doğrudan yükleme veya otomatik sürdürme sunmaz.",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -21235,7 +21235,7 @@
             {
               "id": "trash",
               "title": "Çöp kutusu",
-              "body": "Bunları 30 gün boyunca Çöp Kutusu'ndan geri yükleyebilirsiniz.",
+              "body": "Çöp kutusuna taşınan fotoğraflar 30 gün içinde geri yüklenebilir. Kalıcı olarak silinen fotoğraflar geri yüklenemez.",
               "notice": null,
               "icon": {
                 "name": "folder_delete_outlined",
@@ -21326,7 +21326,7 @@
             {
               "id": "privacy",
               "title": "Gizlilik politikası",
-              "body": "Firebase Crashlytics kilitlenme raporlaması 22 ve 23 numaralı derlemelerde kullanılamaz.\n\nAşağıdaki açıklama yalnızca kilitlenme raporlaması sunan önceki sürümler için geçerlidir. Yeni kilitlenme raporlarının gönderilmesini durdurmak için Ayarlar → Gizlilik tercihleri’nde tanılamayı kapatın. Gönderilmiş raporlar ve yükleme kimliği hemen silinmez.",
+              "body": "TAIPOPO'nun 22, 23 ve 24 numaralı derlemelerinde Firebase Crashlytics hata tanılama devre dışıdır.\n\nAşağıdaki açıklama yalnızca kilitlenme raporlaması sunan önceki sürümler için geçerlidir. Yeni kilitlenme raporlarının gönderilmesini durdurmak için Ayarlar → Gizlilik tercihleri’nde tanılamayı kapatın. Gönderilmiş raporlar ve yükleme kimliği hemen silinmez.",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -21631,7 +21631,7 @@
             {
               "id": "break",
               "title": "الاستراحة",
-              "body": "تؤخذ فترات الراحة في الحسبان عند حساب وقت العمل الفعلي والأجر.",
+              "body": "عند إدخال وقت الاستراحة، يُخصم من مدة البقاء في موقع العمل لحساب وقت العمل الفعلي والأجر.",
               "notice": null,
               "icon": null
             },
@@ -22129,8 +22129,8 @@
             },
             {
               "id": "settlement-claim",
-              "title": "طلب دفع",
-              "body": "استخدم المطالبات المنفصلة في التسوية لتسجيل المبالغ المستحقة خارج الأجر والبدلات، مثل تكاليف المواد أو التنقل التي دفعتها، أو أجر عمل إضافي اتُّفق عليه بشكل منفصل. سجّل متى طلبت الدفع ومتى استلمته. تظهر البطاقة في الإصدار 21 باسم «استرداد المصروفات».",
+              "title": "استرداد المصروفات",
+              "body": "استخدم «استرداد المصروفات» في «تسوية» لتسجيل المبالغ المستحقة خارج الأجر والبدلات، مثل تكاليف المواد أو التنقل التي دفعتها، أو أجر عمل إضافي اتُّفق عليه بشكل منفصل. سجّل متى طلبت الدفع ومتى استلمته.",
               "notice": null,
               "icon": {
                 "name": "request_quote_rounded",
@@ -22335,7 +22335,7 @@
             {
               "id": "camera-gps-record",
               "title": "سجل موقع GPS",
-              "body": "الكاميرا → خيارات الكاميرا → سجل موقع GPS\n\nيكون تسجيل GPS متوقفًا افتراضيًا عند التثبيت الجديد. يُطلب إذن الموقع عندما تختار تشغيل GPS في الكاميرا. يمكنك رفض الإذن أو إغلاق الإشعار ومواصلة التصوير مع إيقاف GPS. يمكنك تغيير ذلك في أي وقت من خيارات الكاميرا.\n\nفي الإصدار 23، عندما تفعّل تسجيل GPS وتمنح إذن الوصول إلى الموقع، يطلب التطبيق الموقع أثناء عرض الكاميرا في الواجهة الأمامية. يتوقف عن طلب الموقع عند إيقاف تسجيل GPS أو إغلاق الكاميرا أو انتقال التطبيق إلى الخلفية.\n\nعند تفعيل تسجيل GPS والسماح بإذن الموقع، تُحفظ إحداثيات التصوير الصالحة في سجلات الصور على جهازك. يمكنك التقاط الصور وحفظها حتى عند إيقاف GPS أو رفض الإذن أو تعذر تحديد الموقع.\n\nتبقى الإحداثيات والعناوين والصور وبيانات EXIF للصور الأصلية على جهازك. في هذا الإصدار، تستخدم مشاركة صور المعرض وملفات ZIP للصور والصور المرفقة بشكل منفصل مع ملفات PDF للتسويات نسخًا أُزيلت منها بيانات EXIF المخفية. لا تُشارَك الصورة إذا تعذر التحقق من الإزالة. تبقى الإحداثيات أو العناوين الظاهرة داخل الصورة. قد تحتوي ملفات ZIP الاحتياطية التي تتضمن الأصول على EXIF الأصلي وبيانات GPS من سجلات الصور. راجع المحتوى والتطبيق المستقبِل قبل المشاركة.\n\nتُستبعَد إحداثيات الالتقاط افتراضيًا عند مشاركة الصور العادية. ينطبق هذا الإعداد على نسخ الصور التي تشاركها. وقد تتضمن ملفات ZIP المخصّصة للاستعادة الصور الأصلية وإحداثيات الالتقاط المحفوظة.",
+              "body": "الكاميرا → خيارات الكاميرا → سجل موقع GPS\n\nيكون تسجيل GPS متوقفًا افتراضيًا عند التثبيت الجديد. يُطلب إذن الموقع عندما تختار تشغيل GPS في الكاميرا. يمكنك رفض الإذن أو إغلاق الإشعار ومواصلة التصوير مع إيقاف GPS. يمكنك تغيير ذلك في أي وقت من خيارات الكاميرا.\n\nفي الإصدارين 23 و24، عندما تفعّل تسجيل GPS وتمنح إذن الوصول إلى الموقع، يطلب التطبيق الموقع أثناء عرض الكاميرا في الواجهة الأمامية. يتوقف عن طلب الموقع عند إيقاف تسجيل GPS أو إغلاق الكاميرا أو انتقال التطبيق إلى الخلفية.\n\nعند تفعيل تسجيل GPS والسماح بإذن الموقع، تُحفظ إحداثيات التصوير الصالحة في سجلات الصور على جهازك. يمكنك التقاط الصور وحفظها حتى عند إيقاف GPS أو رفض الإذن أو تعذر تحديد الموقع.\n\nتبقى الإحداثيات والعناوين والصور وبيانات EXIF للصور الأصلية على جهازك. في هذا الإصدار، تستخدم مشاركة صور المعرض وملفات ZIP للصور والصور المرفقة بشكل منفصل مع ملفات PDF للتسويات نسخًا أُزيلت منها بيانات EXIF المخفية. لا تُشارَك الصورة إذا تعذر التحقق من الإزالة. تبقى الإحداثيات أو العناوين الظاهرة داخل الصورة. قد تحتوي ملفات ZIP الاحتياطية التي تتضمن الأصول على EXIF الأصلي وبيانات GPS من سجلات الصور. راجع المحتوى والتطبيق المستقبِل قبل المشاركة.\n\nتُستبعَد إحداثيات الالتقاط افتراضيًا عند مشاركة الصور العادية. ينطبق هذا الإعداد على نسخ الصور التي تشاركها. وقد تتضمن ملفات ZIP المخصّصة للاستعادة الصور الأصلية وإحداثيات الالتقاط المحفوظة.",
               "notice": "تأتي إحداثيات التصوير من خدمات الموقع في Android. على الأجهزة التي تتوفر فيها خدمات Google Play، قد تُدمج إشارات GPS وWi-Fi وشبكات الهاتف المحمول والمستشعرات. تُحفظ الإحداثيات التي يتلقاها التطبيق في سجلات الصور على جهازك. إعداد دقة الموقع من Google منفصل عن إعداد تسجيل GPS في التطبيق. عند تفعيله، تجمع Google دوريًا بيانات دقة الموقع وتعالجها، مثل معلومات الإشارات اللاسلكية والمستشعرات. إيقاف تسجيل GPS في التطبيق لا يغيّر إعداد الجهاز هذا.",
               "icon": {
                 "name": "location_on_rounded",
@@ -22819,7 +22819,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · النسخ الاحتياطي / استعادة",
-              "body": "الإصدار 23\nفي شاشة ZIP، اضغط على «حفظ ملف ZIP الاحتياطي» للحفظ أو «مشاركة ملف ZIP الاحتياطي» للمشاركة. اقرأ تنبيه ZIP، ثم اضغط على «متابعة» لفتح منتقي الملفات أو قائمة المشاركة في Android. للاستعادة، اضغط على «استعادة» واختر ملف ZIP واحدًا كاملاً.\n\nاختر مكان الحفظ في منتقي ملفات Android. إذا اخترت مساحة تخزين على الجهاز، يُحفظ ملف ZIP هناك. إذا اخترت موقعًا سحابيًا، فقد يُرسل الملف إلى تلك الخدمة.\n\nفي نافذة المشاركة في Android، اختر التطبيق الذي سيتلقى ملف ZIP. تحقّق من اكتمال الحفظ في التطبيق المختار.\n\nللنسخ الاحتياطية المجزأة في وحدة التخزين الداخلية، اختر «اختيار مجلد نسخ احتياطي كامل» من شاشة النسخ الاحتياطي بصيغة ZIP، ثم اختر المجلد الذي يضم جميع الملفات والأدلة الفرعية.\n\nملف ZIP القياسي هذا نسخة غير مشفرة من بيانات العمل والإعدادات والصور وغيرها من البيانات المشمولة بالنسخ الاحتياطي، ولا يتضمن سجلات تأكيد الشروط أو قبولها. قد يتضمن الصور الأصلية وبيانات الموقع ووقت الالتقاط والجهاز، إلى جانب مواقع العمل والعناوين وسجلات العمل والأجور والملاحظات. تحقّق من مكان الحفظ ومن الجهة التي تشارك معها الملف. تبقى نسخة من ملف ZIP في المكان الذي تحفظه فيه خارج التطبيق.\n\nيسري خيار استبعاد إحداثيات الالتقاط في المعرض على مشاركة نُسخ الصور تلك. يحتفظ ملف ZIP الاحتياطي بالصور الأصلية، وقد يتضمن أيضًا إحداثيات الالتقاط المحفوظة في سجلات الصور.\n\nفي شاشة ZIP في الإصدار 21، اضغط على “النسخ الاحتياطي” للحفظ، أو “إنشاء نسخة احتياطية خارجية” للمشاركة، أو “استعادة” لاختيار نسخة احتياطية.\n\nلاستعادة ZIP في الإصدار 21، اختر ملف ZIP كاملًا واحدًا. احتفظ بكل ملفات المجموعة معًا إذا كانت النسخة الاحتياطية على SD أو USB مقسّمة إلى أجزاء.",
+              "body": "الإصدار 24\nفي شاشة ZIP، اضغط على «حفظ ملف ZIP الاحتياطي» للحفظ أو «مشاركة ملف ZIP الاحتياطي» للمشاركة. اقرأ تنبيه ZIP، ثم اضغط على «متابعة» لفتح منتقي الملفات أو قائمة المشاركة في Android. للاستعادة، اضغط على «استعادة» واختر ملف ZIP واحدًا كاملاً.\n\nاختر مكان الحفظ في منتقي ملفات Android. إذا اخترت مساحة تخزين على الجهاز، يُحفظ ملف ZIP هناك. إذا اخترت موقعًا سحابيًا، فقد يُرسل الملف إلى تلك الخدمة.\n\nفي نافذة المشاركة في Android، اختر التطبيق الذي سيتلقى ملف ZIP. تحقّق من اكتمال الحفظ في التطبيق المختار.\n\nللنسخ الاحتياطية المجزأة في وحدة التخزين الداخلية، اختر «تحديد مجلد نسخة احتياطية كامل» من شاشة النسخ الاحتياطي بصيغة ZIP، ثم اختر المجلد الذي يضم جميع الملفات والأدلة الفرعية.\n\nملف ZIP القياسي هذا نسخة غير مشفرة من بيانات العمل والإعدادات والصور وغيرها من البيانات المشمولة بالنسخ الاحتياطي، ولا يتضمن سجلات تأكيد الشروط أو قبولها. قد يتضمن الصور الأصلية وبيانات الموقع ووقت الالتقاط والجهاز، إلى جانب مواقع العمل والعناوين وسجلات العمل والأجور والملاحظات. تحقّق من مكان الحفظ ومن الجهة التي تشارك معها الملف. تبقى نسخة من ملف ZIP في المكان الذي تحفظه فيه خارج التطبيق.\n\nيسري خيار استبعاد إحداثيات الالتقاط في المعرض على مشاركة نُسخ الصور تلك. يحتفظ ملف ZIP الاحتياطي بالصور الأصلية، وقد يتضمن أيضًا إحداثيات الالتقاط المحفوظة في سجلات الصور.\n\nفي شاشة ZIP في الإصدار 21، اضغط على “النسخ الاحتياطي” للحفظ، أو “إنشاء نسخة احتياطية خارجية” للمشاركة، أو “استعادة” لاختيار نسخة احتياطية.\n\nلاستعادة ZIP في الإصدار 21، اختر ملف ZIP كاملًا واحدًا. احتفظ بكل ملفات المجموعة معًا إذا كانت النسخة الاحتياطية على SD أو USB مقسّمة إلى أجزاء.",
               "notice": "اختر مكان الحفظ في منتقي ملفات Android. إذا اخترت مساحة تخزين على الجهاز، يُحفظ ملف ZIP هناك. إذا اخترت موقعًا سحابيًا، فقد يُرسل الملف إلى تلك الخدمة. في نافذة المشاركة في Android، اختر التطبيق الذي سيتلقى ملف ZIP. تحقّق من اكتمال الحفظ في التطبيق المختار. للاستعادة، اختر ملف النسخة الاحتياطية بنفسك من منتقي ملفات النظام. أدِر النسخ الخارجية أو احذفها من التطبيق أو مساحة التخزين التي حفظتها فيها. لا يوفر TAIPOPO الرفع المباشر أو الاستئناف التلقائي.",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -22875,7 +22875,7 @@
             {
               "id": "trash",
               "title": "سلة المهملات",
-              "body": "ويمكنك استعادتها من سلة المهملات لمدة 30 يومًا.",
+              "body": "يمكن استعادة الصور المنقولة إلى سلة المهملات لمدة 30 يومًا. لا يمكن استعادة الصور التي حُذفت نهائيًا.",
               "notice": null,
               "icon": {
                 "name": "folder_delete_outlined",
@@ -22966,7 +22966,7 @@
             {
               "id": "privacy",
               "title": "سياسة الخصوصية",
-              "body": "ميزة الإبلاغ عن الأعطال عبر Firebase Crashlytics غير متاحة في الإصدارين 22 و23.\n\nينطبق ما يلي فقط على الإصدارات السابقة التي تتيح الإبلاغ عن الأعطال. أوقف تشخيص الأعطال من الإعدادات ← خيارات الخصوصية لإيقاف رفع التقارير الجديدة. لا تُحذف التقارير المرسلة ومعرّف التثبيت فورًا.",
+              "body": "تشخيص الأخطاء في Firebase Crashlytics معطّل في إصدارات TAIPOPO رقم 22 و23 و24.\n\nينطبق ما يلي فقط على الإصدارات السابقة التي تتيح الإبلاغ عن الأعطال. أوقف تشخيص الأعطال من الإعدادات ← خيارات الخصوصية لإيقاف رفع التقارير الجديدة. لا تُحذف التقارير المرسلة ومعرّف التثبيت فورًا.",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -23271,7 +23271,7 @@
             {
               "id": "break",
               "title": "Pausa",
-              "body": "Le pause vengono considerate nel calcolo delle ore effettive e della retribuzione.",
+              "body": "La durata delle pause inserita viene sottratta dal tempo di presenza per calcolare l’orario di lavoro effettivo e la retribuzione.",
               "notice": null,
               "icon": null
             },
@@ -23769,8 +23769,8 @@
             },
             {
               "id": "settlement-claim",
-              "title": "Richiesta",
-              "body": "Nel riepilogo compensi, usa Richieste di pagamento separate per registrare gli importi dovuti oltre a paga e indennità, per esempio materiali o viaggi anticipati o lavori aggiuntivi concordati a parte. Registra quando chiedi il pagamento e quando lo ricevi. Nella build 21 la scheda si chiama «Rimborsi spese».",
+              "title": "Rimborsi spese",
+              "body": "In «Conteggio retributivo», apri «Rimborsi spese» per registrare gli importi dovuti oltre a paga e indennità, per esempio materiali o viaggi anticipati o lavori aggiuntivi concordati a parte. Registra quando chiedi il pagamento e quando lo ricevi.",
               "notice": null,
               "icon": {
                 "name": "request_quote_rounded",
@@ -23975,7 +23975,7 @@
             {
               "id": "camera-gps-record",
               "title": "Registrazione della posizione GPS",
-              "body": "Fotocamera → Opzioni fotocamera → Registrazione della posizione GPS\n\nAlla nuova installazione, la registrazione GPS è disattivata per impostazione predefinita. L’autorizzazione alla posizione viene richiesta quando scegli di attivare il GPS nella fotocamera. Puoi rifiutare o chiudere l’avviso e continuare a scattare senza GPS. Puoi cambiare la scelta nelle opzioni della fotocamera.\n\nNella build 23, se attivi la registrazione GPS e concedi l’autorizzazione alla posizione, l’app richiede la posizione mentre la fotocamera è in primo piano. Smette di richiederla quando disattivi la registrazione GPS, chiudi la fotocamera o l’app passa in secondo piano.\n\nAttivando la registrazione GPS e consentendo l’accesso alla posizione, le coordinate di scatto valide vengono salvate nei record delle foto sul dispositivo. È possibile scattare e salvare foto anche con GPS disattivato, permesso negato o posizione non disponibile.\n\nCoordinate, indirizzi, foto ed EXIF delle foto originali restano sul dispositivo. In questa versione, le foto condivise dalla galleria, gli ZIP di foto e le foto allegate separatamente ai PDF di rendiconto usano copie prive di EXIF nascosto. Se la rimozione non può essere verificata, la foto non viene condivisa. Coordinate o indirizzi già visibili nell’immagine restano. Gli ZIP di backup con gli originali possono contenere EXIF originale e dati GPS dei record fotografici. Controlla contenuto e app destinataria prima di condividere.\n\nPer impostazione predefinita, le coordinate di scatto vengono escluse dalla condivisione ordinaria delle foto. L’impostazione riguarda le copie condivise. I file ZIP di ripristino possono includere le foto originali e le coordinate di scatto salvate.",
+              "body": "Fotocamera → Opzioni fotocamera → Registrazione della posizione GPS\n\nAlla nuova installazione, la registrazione GPS è disattivata per impostazione predefinita. L’autorizzazione alla posizione viene richiesta quando scegli di attivare il GPS nella fotocamera. Puoi rifiutare o chiudere l’avviso e continuare a scattare senza GPS. Puoi cambiare la scelta nelle opzioni della fotocamera.\n\nNelle build 23 e 24, se attivi la registrazione GPS e concedi l’autorizzazione alla posizione, l’app richiede la posizione mentre la fotocamera è in primo piano. Smette di richiederla quando disattivi la registrazione GPS, chiudi la fotocamera o l’app passa in secondo piano.\n\nAttivando la registrazione GPS e consentendo l’accesso alla posizione, le coordinate di scatto valide vengono salvate nei record delle foto sul dispositivo. È possibile scattare e salvare foto anche con GPS disattivato, permesso negato o posizione non disponibile.\n\nCoordinate, indirizzi, foto ed EXIF delle foto originali restano sul dispositivo. In questa versione, le foto condivise dalla galleria, gli ZIP di foto e le foto allegate separatamente ai PDF di rendiconto usano copie prive di EXIF nascosto. Se la rimozione non può essere verificata, la foto non viene condivisa. Coordinate o indirizzi già visibili nell’immagine restano. Gli ZIP di backup con gli originali possono contenere EXIF originale e dati GPS dei record fotografici. Controlla contenuto e app destinataria prima di condividere.\n\nPer impostazione predefinita, le coordinate di scatto vengono escluse dalla condivisione ordinaria delle foto. L’impostazione riguarda le copie condivise. I file ZIP di ripristino possono includere le foto originali e le coordinate di scatto salvate.",
               "notice": "Le coordinate di scatto provengono dai servizi di localizzazione Android. Sui dispositivi con Google Play Services possono essere combinati segnali GPS, Wi-Fi, della rete mobile e dei sensori. Le coordinate ricevute dall’app vengono salvate nei record delle foto sul dispositivo. La Precisione della geolocalizzazione Google è separata dall’impostazione di registrazione GPS dell’app. Quando è attiva, Google raccoglie ed elabora periodicamente dati sulla precisione della posizione, come informazioni sui segnali wireless e sui sensori. Disattivare la registrazione GPS nell’app non modifica questa impostazione del dispositivo.",
               "icon": {
                 "name": "location_on_rounded",
@@ -24459,7 +24459,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · Backup / Ripristina",
-              "body": "Build 23\nNella schermata ZIP, tocca «Salva ZIP di backup» per salvare o «Condividi ZIP di backup» per condividere. Leggi l’avviso sullo ZIP e tocca «Continua» per aprire il selettore dei file o il menu di condivisione di Android. Per ripristinare, tocca «Ripristina» e scegli un file ZIP completo.\n\nScegli la posizione nel selettore di file di Android. Se scegli la memoria del dispositivo, il file ZIP viene salvato lì. Se scegli una posizione nel cloud, il file può essere inviato a quel servizio.\n\nNel menu Condividi di Android, scegli l’app che riceverà lo ZIP. Verifica nell’app scelta che il salvataggio sia completato.\n\nPer un backup suddiviso nella memoria interna, usa l’opzione per selezionare una cartella di backup completa nella schermata di backup ZIP. Scegli la cartella con tutti i file e le sottocartelle.\n\nQuesto ZIP standard è una copia non crittografata dei dati di lavoro, delle impostazioni, delle foto e degli altri dati inclusi nel backup; non contiene i registri di conferma o accettazione delle Condizioni. Può includere le foto originali e i relativi metadati di posizione, ora di scatto e dispositivo, insieme a luoghi di lavoro, indirizzi, registri di lavoro, paghe e note. Controlla la posizione e il destinatario prima di salvare o condividere il file. Se salvi lo ZIP fuori dall’app, una copia rimane in quella posizione.\n\nL’opzione della Galleria che esclude le coordinate di scatto vale per quella condivisione delle copie delle foto. Lo ZIP di backup conserva le foto originali e può includere anche le coordinate di scatto salvate nei record delle foto.\n\nNella schermata ZIP della build 21, tocca “Backup” per salvare, “Crea backup esterno” per condividere o “Ripristina” per scegliere un backup.\n\nNella build 21 il ripristino ZIP usa un solo file ZIP completo. Per un backup suddiviso su SD o USB, conserva insieme tutti i file dello stesso set.",
+              "body": "Build 24\nNella schermata ZIP, tocca «Salva ZIP di backup» per salvare o «Condividi ZIP di backup» per condividere. Leggi l’avviso sullo ZIP e tocca «Continua» per aprire il selettore dei file o il menu di condivisione di Android. Per ripristinare, tocca «Ripristina» e scegli un file ZIP completo.\n\nScegli la posizione nel selettore di file di Android. Se scegli la memoria del dispositivo, il file ZIP viene salvato lì. Se scegli una posizione nel cloud, il file può essere inviato a quel servizio.\n\nNel menu Condividi di Android, scegli l’app che riceverà lo ZIP. Verifica nell’app scelta che il salvataggio sia completato.\n\nPer un backup suddiviso nella memoria interna, usa l’opzione per selezionare una cartella di backup completa nella schermata di backup ZIP. Scegli la cartella con tutti i file e le sottocartelle.\n\nQuesto ZIP standard è una copia non crittografata dei dati di lavoro, delle impostazioni, delle foto e degli altri dati inclusi nel backup; non contiene i registri di conferma o accettazione delle Condizioni. Può includere le foto originali e i relativi metadati di posizione, ora di scatto e dispositivo, insieme a luoghi di lavoro, indirizzi, registri di lavoro, paghe e note. Controlla la posizione e il destinatario prima di salvare o condividere il file. Se salvi lo ZIP fuori dall’app, una copia rimane in quella posizione.\n\nL’opzione della Galleria che esclude le coordinate di scatto vale per quella condivisione delle copie delle foto. Lo ZIP di backup conserva le foto originali e può includere anche le coordinate di scatto salvate nei record delle foto.\n\nNella schermata ZIP della build 21, tocca “Backup” per salvare, “Crea backup esterno” per condividere o “Ripristina” per scegliere un backup.\n\nNella build 21 il ripristino ZIP usa un solo file ZIP completo. Per un backup suddiviso su SD o USB, conserva insieme tutti i file dello stesso set.",
               "notice": "Scegli la posizione nel selettore di file di Android. Se scegli la memoria del dispositivo, il file ZIP viene salvato lì. Se scegli una posizione nel cloud, il file può essere inviato a quel servizio. Nel menu Condividi di Android, scegli l’app che riceverà lo ZIP. Verifica nell’app scelta che il salvataggio sia completato. Per ripristinare, seleziona personalmente il file di backup nel selettore di file del sistema. Gestisci o elimina le copie esterne nell’app o nello spazio di archiviazione in cui le hai salvate. TAIPOPO non offre caricamento diretto né ripresa automatica.",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -24515,7 +24515,7 @@
             {
               "id": "trash",
               "title": "Cestino",
-              "body": "Puoi ripristinarli dal Cestino per 30 giorni.",
+              "body": "Le foto spostate nel cestino possono essere ripristinate per 30 giorni. Le foto eliminate definitivamente non possono essere ripristinate.",
               "notice": null,
               "icon": {
                 "name": "folder_delete_outlined",
@@ -24606,7 +24606,7 @@
             {
               "id": "privacy",
               "title": "Informativa sulla privacy",
-              "body": "La segnalazione degli arresti anomali tramite Firebase Crashlytics non è disponibile nelle build 22 e 23.\n\nLe istruzioni qui sotto valgono solo per le versioni precedenti che offrono la segnalazione degli arresti anomali. In Impostazioni → Scelte sulla privacy, disattiva la diagnostica per interrompere l’invio di nuovi rapporti. I rapporti già inviati e l’ID installazione non vengono eliminati subito.",
+              "body": "La diagnostica degli errori di Firebase Crashlytics è disattivata nelle build 22, 23 e 24 di TAIPOPO.\n\nLe istruzioni qui sotto valgono solo per le versioni precedenti che offrono la segnalazione degli arresti anomali. In Impostazioni → Scelte sulla privacy, disattiva la diagnostica per interrompere l’invio di nuovi rapporti. I rapporti già inviati e l’ID installazione non vengono eliminati subito.",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -24911,7 +24911,7 @@
             {
               "id": "break",
               "title": "เวลาพัก",
-              "body": "ตั้งเวลาพักเพื่อนำไปคำนวณเวลาทำงานจริงและค่าจ้าง",
+              "body": "เวลาพักที่ระบุจะถูกหักออกจากเวลาที่อยู่ ณ สถานที่ทำงานเพื่อคำนวณเวลาทำงานจริงและค่าจ้าง",
               "notice": null,
               "icon": null
             },
@@ -25409,8 +25409,8 @@
             },
             {
               "id": "settlement-claim",
-              "title": "ขอเบิก",
-              "body": "ใช้รายการเรียกเก็บแยกต่างหากในหน้าสรุปยอดเพื่อบันทึกเงินนอกเหนือจากค่าแรงและเบี้ยเลี้ยง เช่น ค่าวัสดุหรือค่าเดินทางที่ออกไปก่อน หรือค่าทำงานเพิ่มเติมตามที่ตกลงแยกไว้ พร้อมติดตามการขอชำระและการได้รับเงิน ในบิลด์ 21 การ์ดนี้ใช้ชื่อ “เบิกค่าใช้จ่าย”",
+              "title": "เบิกค่าใช้จ่าย",
+              "body": "เปิด “เบิกค่าใช้จ่าย” ในหน้า “สรุปค่าจ้าง”เพื่อบันทึกเงินนอกเหนือจากค่าแรงและเบี้ยเลี้ยง เช่น ค่าวัสดุหรือค่าเดินทางที่ออกไปก่อน หรือค่าทำงานเพิ่มเติมตามที่ตกลงแยกไว้ พร้อมติดตามการขอชำระและการได้รับเงิน",
               "notice": null,
               "icon": {
                 "name": "request_quote_rounded",
@@ -25452,7 +25452,7 @@
             {
               "id": "settlement-save",
               "title": "บันทึก",
-              "body": "ปุ่มบันทึกในหน้าสรุปยอดใช้บันทึกการเปลี่ยนแปลงเอกสาร หากต้องการสร้าง PDF ให้แตะแชร์ แล้วบันทึกหรือส่งแยกในแอปปลายทาง",
+              "body": "ปุ่มบันทึกในหน้า “สรุปค่าจ้าง”ใช้บันทึกการเปลี่ยนแปลงเอกสาร หากต้องการสร้าง PDF ให้แตะแชร์ แล้วบันทึกหรือส่งแยกในแอปปลายทาง",
               "notice": null,
               "icon": {
                 "name": "save_outlined",
@@ -25466,7 +25466,7 @@
             {
               "id": "settlement-share",
               "title": "แบ่งปัน",
-              "body": "การแชร์สรุปยอดจะรวม PDF และรูปภาพที่แนบไว้ ตรวจสอบจำนวนไฟล์และเนื้อหาก่อนเลือกแอปปลายทาง",
+              "body": "การแชร์จากหน้าสรุปค่าจ้างจะรวม PDF และรูปภาพที่แนบไว้ ตรวจสอบจำนวนไฟล์และเนื้อหาก่อนเลือกแอปปลายทาง",
               "notice": null,
               "icon": {
                 "name": "picture_as_pdf_outlined",
@@ -25615,7 +25615,7 @@
             {
               "id": "camera-gps-record",
               "title": "บันทึกตำแหน่ง GPS",
-              "body": "กล้อง → ตัวเลือกกล้อง → บันทึกตำแหน่ง GPS\n\nเมื่อติดตั้งใหม่ การบันทึก GPS จะปิดอยู่ตามค่าเริ่มต้น แอปจะขอสิทธิ์ตำแหน่งเมื่อคุณเลือกเปิด GPS ในกล้อง คุณปฏิเสธหรือปิดคำชี้แจงแล้วถ่ายรูปต่อโดยปิด GPS ได้ และเปลี่ยนตัวเลือกได้ทุกเมื่อในตัวเลือกกล้อง\n\nในบิลด์ 23 เมื่อคุณเปิดการบันทึก GPS และอนุญาตการเข้าถึงตำแหน่ง แอปจะขอข้อมูลตำแหน่งขณะที่กล้องอยู่เบื้องหน้า แอปจะหยุดขอตำแหน่งเมื่อคุณปิดการบันทึก GPS ปิดกล้อง หรือเมื่อแอปไปอยู่เบื้องหลัง\n\nเมื่อเปิดการบันทึก GPS และอนุญาตตำแหน่ง พิกัดขณะถ่ายที่ผ่านเกณฑ์จะถูกบันทึกในข้อมูลรูปภาพบนอุปกรณ์ แม้ปิด GPS ปฏิเสธสิทธิ์ หรือรับตำแหน่งไม่ได้ ก็ยังถ่ายและบันทึกรูปภาพได้\n\nพิกัด ที่อยู่ รูปภาพ และ EXIF ของรูปต้นฉบับที่มีอยู่ยังคงอยู่ในอุปกรณ์ รุ่นนี้ใช้สำเนาที่ลบ EXIF ที่ซ่อนอยู่สำหรับการแชร์รูปจากแกลเลอรี ZIP รูปภาพ และรูปที่แนบแยกจาก PDF สรุปยอด หากยืนยันการลบไม่ได้ จะไม่แชร์รูปนั้น พิกัดหรือที่อยู่ที่มองเห็นอยู่ในภาพยังคงอยู่ ZIP สำรองข้อมูลที่มีต้นฉบับอาจมี EXIF ต้นฉบับและข้อมูล GPS จากบันทึกรูปภาพ ตรวจสอบเนื้อหาและแอปผู้รับก่อนแชร์\n\nการแชร์รูปภาพทั่วไปจะไม่รวมพิกัดการถ่ายภาพตามค่าเริ่มต้น การตั้งค่านี้ใช้กับสำเนารูปภาพที่แชร์ ส่วน ZIP สำหรับกู้คืนอาจมีรูปภาพต้นฉบับและพิกัดการถ่ายภาพที่บันทึกไว้",
+              "body": "กล้อง → ตัวเลือกกล้อง → บันทึกตำแหน่ง GPS\n\nเมื่อติดตั้งใหม่ การบันทึก GPS จะปิดอยู่ตามค่าเริ่มต้น แอปจะขอสิทธิ์ตำแหน่งเมื่อคุณเลือกเปิด GPS ในกล้อง คุณปฏิเสธหรือปิดคำชี้แจงแล้วถ่ายรูปต่อโดยปิด GPS ได้ และเปลี่ยนตัวเลือกได้ทุกเมื่อในตัวเลือกกล้อง\n\nในบิลด์ 23 และ 24 เมื่อคุณเปิดการบันทึก GPS และอนุญาตการเข้าถึงตำแหน่ง แอปจะขอข้อมูลตำแหน่งขณะที่กล้องอยู่เบื้องหน้า แอปจะหยุดขอตำแหน่งเมื่อคุณปิดการบันทึก GPS ปิดกล้อง หรือเมื่อแอปไปอยู่เบื้องหลัง\n\nเมื่อเปิดการบันทึก GPS และอนุญาตตำแหน่ง พิกัดขณะถ่ายที่ผ่านเกณฑ์จะถูกบันทึกในข้อมูลรูปภาพบนอุปกรณ์ แม้ปิด GPS ปฏิเสธสิทธิ์ หรือรับตำแหน่งไม่ได้ ก็ยังถ่ายและบันทึกรูปภาพได้\n\nพิกัด ที่อยู่ รูปภาพ และ EXIF ของรูปต้นฉบับที่มีอยู่ยังคงอยู่ในอุปกรณ์ รุ่นนี้ใช้สำเนาที่ลบ EXIF ที่ซ่อนอยู่สำหรับการแชร์รูปจากแกลเลอรี ZIP รูปภาพ และรูปที่แนบแยกจาก PDF สรุปยอด หากยืนยันการลบไม่ได้ จะไม่แชร์รูปนั้น พิกัดหรือที่อยู่ที่มองเห็นอยู่ในภาพยังคงอยู่ ZIP สำรองข้อมูลที่มีต้นฉบับอาจมี EXIF ต้นฉบับและข้อมูล GPS จากบันทึกรูปภาพ ตรวจสอบเนื้อหาและแอปผู้รับก่อนแชร์\n\nการแชร์รูปภาพทั่วไปจะไม่รวมพิกัดการถ่ายภาพตามค่าเริ่มต้น การตั้งค่านี้ใช้กับสำเนารูปภาพที่แชร์ ส่วน ZIP สำหรับกู้คืนอาจมีรูปภาพต้นฉบับและพิกัดการถ่ายภาพที่บันทึกไว้",
               "notice": "พิกัดขณะถ่ายภาพมาจากบริการตำแหน่งของ Android อุปกรณ์ที่มีบริการ Google Play อาจใช้สัญญาณ GPS, Wi-Fi, เครือข่ายมือถือ และเซ็นเซอร์ร่วมกัน พิกัดที่แอปได้รับจะบันทึกไว้ในระเบียนภาพถ่ายบนอุปกรณ์ของคุณ ความแม่นยำของตำแหน่งของ Google เป็นการตั้งค่าอุปกรณ์ที่แยกจากการบันทึก GPS ของแอป เมื่อเปิดใช้งาน Google จะเก็บรวบรวมและประมวลผลข้อมูลความแม่นยำของตำแหน่งเป็นระยะ เช่น ข้อมูลสัญญาณไร้สายและเซ็นเซอร์ การปิดการบันทึก GPS ในแอปจะไม่เปลี่ยนการตั้งค่าอุปกรณ์นี้",
               "icon": {
                 "name": "location_on_rounded",
@@ -26099,7 +26099,7 @@
             {
               "id": "backup-share",
               "title": "ZIP · สำรองข้อมูล / คืนค่า",
-              "body": "บิลด์ 23\nในหน้า ZIP ให้แตะ “บันทึก ZIP สำรอง” เพื่อบันทึก หรือ “แชร์ ZIP สำรอง” เพื่อแชร์ อ่านข้อความแจ้งเกี่ยวกับ ZIP แล้วแตะ “ดำเนินการต่อ” เพื่อเปิดตัวเลือกไฟล์หรือเมนูแชร์ของ Android หากต้องการกู้คืน ให้แตะ “คืนค่า” แล้วเลือกไฟล์ ZIP ที่สมบูรณ์หนึ่งไฟล์\n\nเลือกตำแหน่งในตัวเลือกไฟล์ของ Android หากเลือกพื้นที่จัดเก็บบนอุปกรณ์ ไฟล์ ZIP จะบันทึกไว้ที่ตำแหน่งนั้น หากเลือกตำแหน่งบนคลาวด์ ระบบอาจส่งไฟล์ไปยังบริการนั้น\n\nในเมนูแชร์ของ Android ให้เลือกแอปที่จะรับไฟล์ ZIP ตรวจสอบการบันทึกเสร็จสิ้นในแอปที่เลือก\n\nหากข้อมูลสำรองแบบแบ่งส่วนอยู่ในพื้นที่จัดเก็บภายใน ให้ใช้ตัวเลือกเลือกโฟลเดอร์สำรองที่สมบูรณ์ในหน้าสำรอง ZIP แล้วเลือกโฟลเดอร์ที่มีไฟล์และโฟลเดอร์ย่อยครบทั้งหมด\n\nไฟล์ ZIP มาตรฐานนี้เป็นสำเนาที่ไม่ได้เข้ารหัสของข้อมูลที่อยู่ในขอบเขตการสำรอง เช่น ข้อมูลงาน การตั้งค่า และรูปภาพ โดยไม่รวมบันทึกการยืนยันหรือยอมรับข้อกำหนด อาจมีรูปภาพต้นฉบับและข้อมูลเมตาตำแหน่ง เวลาในการถ่าย และอุปกรณ์ รวมถึงสถานที่ทำงาน ที่อยู่ บันทึกการทำงาน ค่าจ้าง และบันทึกย่อ ตรวจสอบตำแหน่งจัดเก็บและผู้รับก่อนบันทึกหรือแชร์ไฟล์ หากบันทึก ZIP นอกแอป สำเนาจะยังอยู่ในตำแหน่งที่บันทึก\n\nตัวเลือกไม่รวมพิกัดการถ่ายในแกลเลอรีมีผลกับการแชร์สำเนารูปภาพครั้งนั้น ไฟล์ ZIP สำรองจะเก็บรูปต้นฉบับและอาจมีพิกัดการถ่ายที่บันทึกไว้ในประวัติรูปภาพด้วย\n\nในหน้า ZIP ของบิลด์ 21 ให้แตะ “สำรองข้อมูล” เพื่อบันทึก “สร้างข้อมูลสำรองภายนอก” เพื่อแชร์ หรือ “คืนค่า” เพื่อเลือกข้อมูลสำรอง\n\nการคืนค่า ZIP ในบิลด์ 21 ให้เลือกไฟล์ ZIP ที่สมบูรณ์หนึ่งไฟล์ หากเป็นข้อมูลสำรองแบบแบ่งส่วนบน SD หรือ USB ให้เก็บไฟล์ทุกไฟล์จากชุดเดียวกันไว้ด้วยกัน",
+              "body": "บิลด์ 24\nในหน้า ZIP ให้แตะ “บันทึก ZIP สำรอง” เพื่อบันทึก หรือ “แชร์ ZIP สำรอง” เพื่อแชร์ อ่านข้อความแจ้งเกี่ยวกับ ZIP แล้วแตะ “ดำเนินการต่อ” เพื่อเปิดตัวเลือกไฟล์หรือเมนูแชร์ของ Android หากต้องการกู้คืน ให้แตะ “คืนค่า” แล้วเลือกไฟล์ ZIP ที่สมบูรณ์หนึ่งไฟล์\n\nเลือกตำแหน่งในตัวเลือกไฟล์ของ Android หากเลือกพื้นที่จัดเก็บบนอุปกรณ์ ไฟล์ ZIP จะบันทึกไว้ที่ตำแหน่งนั้น หากเลือกตำแหน่งบนคลาวด์ ระบบอาจส่งไฟล์ไปยังบริการนั้น\n\nในเมนูแชร์ของ Android ให้เลือกแอปที่จะรับไฟล์ ZIP ตรวจสอบการบันทึกเสร็จสิ้นในแอปที่เลือก\n\nหากข้อมูลสำรองแบบแบ่งส่วนอยู่ในพื้นที่จัดเก็บภายใน ให้ใช้ตัวเลือกเลือกโฟลเดอร์สำรองที่สมบูรณ์ในหน้าสำรอง ZIP แล้วเลือกโฟลเดอร์ที่มีไฟล์และโฟลเดอร์ย่อยครบทั้งหมด\n\nไฟล์ ZIP มาตรฐานนี้เป็นสำเนาที่ไม่ได้เข้ารหัสของข้อมูลที่อยู่ในขอบเขตการสำรอง เช่น ข้อมูลงาน การตั้งค่า และรูปภาพ โดยไม่รวมบันทึกการยืนยันหรือยอมรับข้อกำหนด อาจมีรูปภาพต้นฉบับและข้อมูลเมตาตำแหน่ง เวลาในการถ่าย และอุปกรณ์ รวมถึงสถานที่ทำงาน ที่อยู่ บันทึกการทำงาน ค่าจ้าง และบันทึกย่อ ตรวจสอบตำแหน่งจัดเก็บและผู้รับก่อนบันทึกหรือแชร์ไฟล์ หากบันทึก ZIP นอกแอป สำเนาจะยังอยู่ในตำแหน่งที่บันทึก\n\nตัวเลือกไม่รวมพิกัดการถ่ายในแกลเลอรีมีผลกับการแชร์สำเนารูปภาพครั้งนั้น ไฟล์ ZIP สำรองจะเก็บรูปต้นฉบับและอาจมีพิกัดการถ่ายที่บันทึกไว้ในประวัติรูปภาพด้วย\n\nในหน้า ZIP ของบิลด์ 21 ให้แตะ “สำรองข้อมูล” เพื่อบันทึก “สร้างข้อมูลสำรองภายนอก” เพื่อแชร์ หรือ “คืนค่า” เพื่อเลือกข้อมูลสำรอง\n\nการคืนค่า ZIP ในบิลด์ 21 ให้เลือกไฟล์ ZIP ที่สมบูรณ์หนึ่งไฟล์ หากเป็นข้อมูลสำรองแบบแบ่งส่วนบน SD หรือ USB ให้เก็บไฟล์ทุกไฟล์จากชุดเดียวกันไว้ด้วยกัน",
               "notice": "เลือกตำแหน่งในตัวเลือกไฟล์ของ Android หากเลือกพื้นที่จัดเก็บบนอุปกรณ์ ไฟล์ ZIP จะบันทึกไว้ที่ตำแหน่งนั้น หากเลือกตำแหน่งบนคลาวด์ ระบบอาจส่งไฟล์ไปยังบริการนั้น ในเมนูแชร์ของ Android ให้เลือกแอปที่จะรับไฟล์ ZIP ตรวจสอบการบันทึกเสร็จสิ้นในแอปที่เลือก เมื่อต้องการกู้คืน ให้เลือกไฟล์สำรองด้วยตนเองในตัวเลือกไฟล์ของระบบ จัดการหรือลบสำเนาภายนอกในแอปหรือพื้นที่จัดเก็บที่บันทึกไว้ TAIPOPO ไม่มีการอัปโหลดโดยตรงหรือเริ่มต่ออัตโนมัติ",
               "icon": {
                 "name": "folder_zip_outlined",
@@ -26155,7 +26155,7 @@
             {
               "id": "trash",
               "title": "ถังขยะ",
-              "body": "คุณสามารถกู้คืนได้จากถังขยะเป็นเวลา 30 วัน",
+              "body": "รูปภาพที่ย้ายไปยังถังขยะจะกู้คืนได้เป็นเวลา 30 วัน รูปภาพที่ลบถาวรแล้วจะกู้คืนไม่ได้",
               "notice": null,
               "icon": {
                 "name": "folder_delete_outlined",
@@ -26246,7 +26246,7 @@
             {
               "id": "privacy",
               "title": "นโยบายความเป็นส่วนตัว",
-              "body": "บิลด์ 22 และ 23 ไม่สามารถใช้การรายงานข้อขัดข้องผ่าน Firebase Crashlytics ได้\n\nคำแนะนำต่อไปนี้ใช้เฉพาะกับเวอร์ชันก่อนหน้าที่มีฟีเจอร์รายงานข้อขัดข้อง ปิดการวินิจฉัยข้อผิดพลาดในการตั้งค่า → ตัวเลือกความเป็นส่วนตัวเพื่อหยุดอัปโหลดรายงานใหม่ รายงานที่ส่งแล้วและรหัสการติดตั้งจะไม่ถูกลบทันที",
+              "body": "การวินิจฉัยข้อผิดพลาดของ Firebase Crashlytics ปิดใช้งานใน TAIPOPO บิลด์ 22, 23 และ 24\n\nคำแนะนำต่อไปนี้ใช้เฉพาะกับเวอร์ชันก่อนหน้าที่มีฟีเจอร์รายงานข้อขัดข้อง ปิดการวินิจฉัยข้อผิดพลาดในการตั้งค่า → ตัวเลือกความเป็นส่วนตัวเพื่อหยุดอัปโหลดรายงานใหม่ รายงานที่ส่งแล้วและรหัสการติดตั้งจะไม่ถูกลบทันที",
               "notice": null,
               "icon": {
                 "name": "privacy_tip_outlined",
@@ -26276,5 +26276,5 @@
       ]
     }
   },
-  "contentVersion": "1ba556e09d0e800c"
+  "contentVersion": "587405a32e1854ea"
 }

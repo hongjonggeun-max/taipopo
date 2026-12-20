@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const copy = require('./play24-legal-copy.json');
 const historicalCopy = require('./privacy-content.json');
-const { routes, publishedPage, renderPlay24Terms, renderPlay24Privacy } = require('./play24-legal-pages.cjs');
+const { routes, publishedPage, renderPlay24Terms, renderPlay24Privacy, renderPlay24Deletion } = require('./play24-legal-pages.cjs');
 
 const args = process.argv.slice(2);
 const publicOnly = args.includes('--public');
@@ -44,7 +44,7 @@ async function main() {
 
   const differences = [];
   for (const { locale, prefix } of routes) {
-    for (const [name, render] of Object.entries({ terms: renderPlay24Terms, privacy: renderPlay24Privacy })) {
+    for (const [name, render] of Object.entries({ terms: renderPlay24Terms, privacy: renderPlay24Privacy, deletion: renderPlay24Deletion })) {
       const route = `${prefix}${name}/`;
       const file = `${route}index.html`;
       let actual;
@@ -66,7 +66,7 @@ async function main() {
     console.error(`FAIL: ${differences.length} ${publicOnly ? 'public' : 'draft'} Play 24 legal routes differ: ${differences.join(', ')}`);
     process.exitCode = 1;
   } else {
-    console.log(`PASS: 17 terms routes and 17 privacy routes match the Play 24 ${publicOnly ? 'public' : 'draft'} requirements.`);
+    console.log(`PASS: 17 terms, 17 privacy and 17 deletion routes match the Play 24 ${publicOnly ? 'public' : 'draft'} requirements.`);
   }
 }
 
