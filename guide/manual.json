@@ -1632,7 +1632,7 @@
             {
               "id": "support",
               "title": "고객 지원",
-              "body": "이메일로 사용 문의·오류 신고·기능 제안을 보낼 수 있습니다.",
+              "body": "Play 25 이상 · 앱에서 일반 문의, 오류 신고 또는 기능 제안을 선택하면 외부 브라우저를 통해 고객지원 페이지가 열립니다. 고객지원 페이지에서 이메일 문의를 선택한 뒤 직접 작성해 보내세요. Play 24 및 이전 버전 중 이메일 초안을 여는 버전에서는 다음 안내가 적용됩니다. 앱의 메일 초안에는 앱 버전·빌드, Android 버전, 기기 모델과 언어가 포함될 수 있으므로 보내기 전에 확인하고 불필요한 정보는 지워 주세요.",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -3272,7 +3272,7 @@
             {
               "id": "support",
               "title": "Support",
-              "body": "Send questions, bug reports and feature suggestions by email.",
+              "body": "Play 25 and later · When you select general inquiries, bug reports or feature suggestions in the app, the support page opens in your external browser. Choose an email option on the support page, then write and send your message yourself. If you use Play 24 or an earlier version that opens an email draft, the following guidance applies. App email drafts can include app/build version, Android version, device model and language; review and remove unnecessary details before sending.",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -4912,7 +4912,7 @@
             {
               "id": "support",
               "title": "帮助与支持",
-              "body": "通过电子邮件发送使用咨询、错误报告或功能建议。",
+              "body": "Play 25 及更高版本 · 在应用内选择一般咨询、报告错误或提出功能建议后，支持页面将在外部浏览器中打开。 请在支持页面选择通过电子邮件联系，然后自行撰写并发送邮件。 如果您使用 Play 24 或更早且会打开邮件草稿的版本，请参阅以下说明。 应用中的邮件草稿可能包含应用版本与构建号、Android 版本、设备型号和语言；发送前请检查并删除不必要的信息。",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -6552,7 +6552,7 @@
             {
               "id": "support",
               "title": "サポート",
-              "body": "使い方の質問、不具合の報告、機能の提案をメールで送れます。",
+              "body": "Play 25 以降 · アプリで一般のお問い合わせ、不具合の報告、機能の提案のいずれかを選ぶと、外部ブラウザでサポートページが開きます。 サポートページでメールでのお問い合わせを選び、ご自身で内容を記入して送信してください。 Play 24 またはメールの下書きを開くそれ以前のバージョンをご利用の場合は、以下の案内が適用されます。 アプリのメール下書きにはアプリ・ビルド番号、Android バージョン、機種、言語が含まれる場合があります。送信前に確認し、不要な情報を削除してください。",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -8192,7 +8192,7 @@
             {
               "id": "support",
               "title": "सहायता",
-              "body": "ईमेल से सवाल, त्रुटि रिपोर्ट और फ़ीचर सुझाव भेजें।",
+              "body": "Play 25 और उसके बाद के संस्करण · ऐप में सामान्य पूछताछ, गड़बड़ी की रिपोर्ट या सुविधा का सुझाव चुनने पर सहायता पेज बाहरी ब्राउज़र में खुलता है। सहायता पेज पर ईमेल का विकल्प चुनें, फिर अपना संदेश खुद लिखकर भेजें। अगर आप Play 24 या ईमेल का मसौदा खोलने वाला कोई पुराना संस्करण इस्तेमाल करते हैं, तो नीचे दिए गए निर्देश लागू होते हैं। ऐप के ईमेल मसौदे में ऐप/बिल्ड संस्करण, Android संस्करण, मॉडल और भाषा हो सकती है; भेजने से पहले जाँचें और अनावश्यक जानकारी हटाएँ।",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -9832,7 +9832,7 @@
             {
               "id": "support",
               "title": "Suporte",
-              "body": "Envie dúvidas, relatos de erros e sugestões de funções por e-mail.",
+              "body": "Play 25 e versões posteriores · Ao selecionar uma dúvida geral, um relato de erro ou uma sugestão de recurso no app, a página de suporte é aberta em um navegador externo. Escolha uma opção de contato por e-mail na página de suporte e escreva e envie sua mensagem você mesmo. Se você usa o Play 24 ou uma versão anterior que abre um rascunho de e-mail, siga a orientação abaixo. Os rascunhos do app podem conter versão/build, versão do Android, modelo e idioma; confira e remova informações desnecessárias antes de enviar.",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -11472,7 +11472,7 @@
             {
               "id": "support",
               "title": "Soporte",
-              "body": "Envía consultas, informes de errores y sugerencias de funciones por correo electrónico.",
+              "body": "Play 25 y versiones posteriores · Al seleccionar una consulta general, un informe de error o una sugerencia de función en la aplicación, la página de soporte se abre en un navegador externo. Elige una opción de correo en la página de soporte y redacta y envía el mensaje tú mismo. Si usas Play 24 o una versión anterior que abre un borrador de correo, se aplica el aviso siguiente. Los borradores de la app pueden incluir versión y compilación, versión de Android, modelo y idioma; revise y elimine los datos innecesarios antes de enviarlos.",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -13112,7 +13112,7 @@
             {
               "id": "support",
               "title": "Assistance",
-              "body": "Envoyez vos questions, signalements de bugs et suggestions de fonctions par e-mail.",
+              "body": "Play 25 et versions ultérieures · Lorsque vous sélectionnez une demande générale, un signalement de problème ou une suggestion de fonctionnalité dans l’application, la page d’assistance s’ouvre dans un navigateur externe. Choisissez une option de contact par e-mail sur la page d’assistance, puis rédigez et envoyez vous-même votre message. Si vous utilisez Play 24 ou une version antérieure qui ouvre un brouillon d’e-mail, les indications suivantes s’appliquent. Les brouillons de l’application peuvent inclure version/build, version Android, modèle et langue ; vérifiez et retirez les informations inutiles avant l’envoi.",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -14752,7 +14752,7 @@
             {
               "id": "support",
               "title": "Hilfe",
-              "body": "Senden Sie Fragen, Fehlermeldungen und Funktionsvorschläge per E-Mail.",
+              "body": "Play 25 und neuer · Wenn Sie in der App eine allgemeine Anfrage, eine Fehlermeldung oder einen Funktionsvorschlag auswählen, öffnet sich die Supportseite in einem externen Browser. Wählen Sie auf der Supportseite den E-Mail-Kontakt und schreiben und senden Sie Ihre Nachricht selbst. Wenn Sie Play 24 oder eine ältere Version verwenden, die einen E-Mail-Entwurf öffnet, gelten die folgenden Hinweise. E-Mail-Entwürfe der App können App-/Build-Version, Android-Version, Gerätemodell und Sprache enthalten; prüfen und entfernen Sie unnötige Angaben vor dem Senden.",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -16392,7 +16392,7 @@
             {
               "id": "support",
               "title": "Dukungan",
-              "body": "Kirim pertanyaan, laporan masalah, dan saran fitur melalui email.",
+              "body": "Play 25 dan versi yang lebih baru · Saat Anda memilih pertanyaan umum, laporan kesalahan, atau usulan fitur di aplikasi, halaman dukungan terbuka di browser eksternal. Pilih opsi email di halaman dukungan, lalu tulis dan kirim pesan sendiri. Jika Anda menggunakan Play 24 atau versi lebih lama yang membuka draf email, panduan berikut berlaku. Draf email aplikasi dapat memuat versi/build, versi Android, model, dan bahasa; periksa dan hapus informasi yang tidak perlu sebelum mengirim.",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -18032,7 +18032,7 @@
             {
               "id": "support",
               "title": "Hỗ trợ",
-              "body": "Gửi câu hỏi, báo lỗi và đề xuất tính năng qua email.",
+              "body": "Play 25 trở lên · Khi bạn chọn câu hỏi chung, báo lỗi hoặc đề xuất tính năng trong ứng dụng, trang hỗ trợ sẽ mở trong trình duyệt bên ngoài. Chọn hình thức liên hệ qua email trên trang hỗ trợ, rồi tự viết và gửi thư. Nếu bạn dùng Play 24 hoặc phiên bản cũ hơn có mở thư nháp, hướng dẫn sau sẽ áp dụng. Bản nháp của ứng dụng có thể có phiên bản/bản dựng, phiên bản Android, mẫu máy và ngôn ngữ; hãy kiểm tra và xóa thông tin không cần thiết trước khi gửi.",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -19672,7 +19672,7 @@
             {
               "id": "support",
               "title": "Поддержка",
-              "body": "Отправляйте вопросы, сообщения об ошибках и предложения функций по электронной почте.",
+              "body": "Play 25 и более поздние версии · При выборе общего вопроса, сообщения об ошибке или предложения функции в приложении страница поддержки открывается во внешнем браузере. На странице поддержки выберите обращение по электронной почте, затем сами напишите и отправьте письмо. Если вы используете Play 24 или более раннюю версию, которая открывает черновик письма, применяются следующие указания. Черновик приложения может включать версию/сборку, версию Android, модель и язык; проверьте и удалите лишнее перед отправкой.",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -21312,7 +21312,7 @@
             {
               "id": "support",
               "title": "Destek",
-              "body": "Sorularınızı, hata bildirimlerinizi ve özellik önerilerinizi e-postayla gönderin.",
+              "body": "Play 25 ve sonraki sürümler · Uygulamada genel soru, hata bildirimi veya özellik önerisi seçtiğinizde destek sayfası harici bir tarayıcıda açılır. Destek sayfasında e-posta seçeneğini seçin, ardından mesajınızı kendiniz yazıp gönderin. Play 24 veya e-posta taslağı açan daha eski bir sürüm kullanıyorsanız aşağıdaki açıklama geçerlidir. Uygulama taslakları uygulama/derleme sürümü, Android sürümü, model ve dili içerebilir; göndermeden önce kontrol edip gereksiz bilgileri silin.",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -22952,7 +22952,7 @@
             {
               "id": "support",
               "title": "الدعم",
-              "body": "أرسل الأسئلة وتقارير الأخطاء واقتراحات الوظائف عبر البريد الإلكتروني.",
+              "body": "Play 25 والإصدارات الأحدث · عند اختيار استفسار عام أو الإبلاغ عن خطأ أو اقتراح ميزة في التطبيق، تُفتح صفحة الدعم في متصفح خارجي. اختر التواصل بالبريد من صفحة الدعم، ثم اكتب رسالتك وأرسلها بنفسك. إذا كنت تستخدم Play 24 أو إصدارًا أقدم يفتح مسودة بريد، فتسري الإرشادات التالية. قد تتضمن مسودات البريد في التطبيق إصدار التطبيق والبنية وإصدار Android وطراز الجهاز واللغة؛ راجع المعلومات واحذف غير الضروري قبل الإرسال.",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -24592,7 +24592,7 @@
             {
               "id": "support",
               "title": "Supporto",
-              "body": "Invia domande, segnalazioni di errori e suggerimenti di funzioni via email.",
+              "body": "Play 25 e versioni successive · Quando selezioni nell’app una richiesta generica, una segnalazione di errore o una proposta di funzionalità, la pagina di assistenza si apre in un browser esterno. Scegli un’opzione di contatto via e-mail nella pagina di assistenza, poi scrivi e invia tu il messaggio. Se usi Play 24 o una versione precedente che apre una bozza di e-mail, valgono le indicazioni seguenti. Le bozze dell’app possono includere versione/build, versione Android, modello e lingua; controlla e rimuovi i dati non necessari prima dell’invio.",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -26232,7 +26232,7 @@
             {
               "id": "support",
               "title": "ความช่วยเหลือ",
-              "body": "ส่งคำถาม รายงานข้อผิดพลาด และข้อเสนอแนะฟังก์ชันทางอีเมล",
+              "body": "Play 25 และเวอร์ชันใหม่กว่า · เมื่อเลือกสอบถามทั่วไป รายงานข้อผิดพลาด หรือเสนอฟีเจอร์ในแอป หน้าช่วยเหลือจะเปิดในเบราว์เซอร์ภายนอก เลือกช่องทางอีเมลในหน้าช่วยเหลือ แล้วเขียนและส่งข้อความด้วยตนเอง หากใช้ Play 24 หรือเวอร์ชันก่อนหน้าที่เปิดอีเมลฉบับร่าง ให้ใช้คำแนะนำต่อไปนี้ ร่างอีเมลของแอปอาจมีเวอร์ชัน/บิลด์ เวอร์ชัน Android รุ่นอุปกรณ์และภาษา โปรดตรวจสอบและลบข้อมูลที่ไม่จำเป็นก่อนส่ง",
               "notice": null,
               "icon": {
                 "name": "headset_mic_outlined",
@@ -26276,5 +26276,5 @@
       ]
     }
   },
-  "contentVersion": "587405a32e1854ea"
+  "contentVersion": "1d7b62ec1858706b"
 }

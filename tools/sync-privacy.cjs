@@ -29,6 +29,7 @@ const existingPolicies = require('./privacy-content.json');
 const disclosures = require('./website-disclosures.json');
 const zipBackupVersion = disclosures.zipBackupVersion;
 const recordNotices = require('./record-tool-notices.json');
+const supportCopy = require('./support-version-copy.json');
 
 for (const code of codes) {
   const source = JSON.parse(
@@ -55,13 +56,18 @@ for (const code of codes) {
   ) {
     throw new Error(`Incomplete privacy policy fields: ${code}`);
   }
+  const { appCopy, websiteCopy } = supportCopy[code];
+  const processingNotice = source.privacyPolicyProcessingNotice;
+  if (processingNotice.split(appCopy).length !== 2) {
+    throw new Error(`Review the versioned email notice: ${code}`);
+  }
   policies[code] = {
     locale: code,
     effectiveDate,
     revisionDate,
     body,
     noticeVersion: source.privacyPolicyNoticeVersion,
-    processingNotice: source.privacyPolicyProcessingNotice,
+    processingNotice: processingNotice.replace(appCopy, () => websiteCopy),
     zipBackup: {
       version: zipBackupVersion,
       heading: source.dataManagement,

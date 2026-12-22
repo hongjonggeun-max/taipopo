@@ -5,6 +5,7 @@ const build21 = require('./manual-build21-labels.json');
 const play23 = require('./play23-copy.json');
 const play24 = require('./play24-legal-copy.json');
 const play24Notices = require('./play24-notice-copy.json');
+const supportCopy = require('./support-version-copy.json');
 const { restoreParagraphs } = require('./backup-copy.cjs');
 
 // Apply the reviewed web wording after resolving the app catalogue. Both the
@@ -21,6 +22,7 @@ function applyManualCopy(code, chapters) {
   const zipActions = labels.zipActions.replace(/\{(\w+)\}/gu, (_, key) => labels.buttons[key]);
   const reviewed = {
     ...overrides[code],
+    support: { body: supportCopy[code].manualCopy },
     'workplace-gps-address': { ...overrides[code]['workplace-gps-address'], body: current.address },
     'camera-address': { body: current.cameraAddress },
     'settlement-claim': { ...overrides[code]['settlement-claim'], body: current.claims },
