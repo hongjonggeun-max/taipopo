@@ -107,7 +107,10 @@ assert.equal(schema['@type'], 'WebSite'); assert.equal(schema.name, 'TAIPOPO(타
 assert.ok(schema.alternateName.includes('타이포포')); assert.equal(schema.url, 'https://taipopo.app/');
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(m => m[1]);
-assert.equal(urls.length, 65); assert.equal(new Set(urls).size, 65);
+const downloads = Object.keys(data).map(code => `https://taipopo.app/${code === 'ko' ? '' : code + '/'}downloads/`);
+assert.equal(urls.length, 65 + downloads.length);
+assert.equal(new Set(urls).size, urls.length);
+for (const url of downloads) assert.ok(urls.includes(url), `Missing download sitemap URL: ${url}`);
 for (const url of urls) {
   assert.ok(url.startsWith('https://taipopo.app/')); assert.ok(!url.includes('/terms/'));
   const file = path.join(root, new URL(url).pathname, 'index.html');
@@ -115,4 +118,4 @@ for (const url of urls) {
   assert.ok(html.includes(`rel="canonical" href="${url}"`), `Noncanonical sitemap URL: ${url}`);
 }
 assert.ok(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8').includes('Sitemap: https://taipopo.app/sitemap.xml'));
-console.log(`PASS: ${count} locale pages, 17 current and 16 archived privacy policies, matching build-specific restore copy in both locations on 17 home routes, version-qualified processing, deletion/mail notices, canonical/hreflang, Korean brand schema and 65 sitemap URLs.`);
+console.log(`PASS: ${count} locale pages, 17 current and 16 archived privacy policies, matching build-specific restore copy in both locations on 17 home routes, version-qualified processing, deletion/mail notices, canonical/hreflang, Korean brand schema and ${urls.length} sitemap URLs.`);
