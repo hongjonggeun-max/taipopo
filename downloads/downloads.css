@@ -1,0 +1,277 @@
+.downloads-page {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+html[lang="ko"] .downloads-page {
+  word-break: keep-all;
+}
+
+.downloads-main {
+  padding-block-end: clamp(32px, 7vw, 76px);
+}
+
+.downloads-intro {
+  padding-block: clamp(32px, 6vw, 75px) clamp(26px, 4vw, 44px);
+  max-inline-size: 45rem;
+}
+
+.downloads-intro h1 {
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.downloads-intro p,
+.downloads-card p,
+.downloads-app p {
+  color: var(--body);
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-block-start: 0.7rem;
+}
+
+.downloads-skip {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: 8px;
+  inset-inline-start: 12px;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.downloads-skip:focus {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.downloads-page :focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 4px;
+}
+
+.downloads-page [data-downloads-link][aria-current="page"] {
+  color: var(--teal);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+
+.downloads-catalog {
+  display: grid;
+  gap: 24px;
+}
+
+.downloads-card,
+.downloads-app {
+  min-inline-size: 0;
+  padding: clamp(18px, 3.3vw, 36px);
+  overflow-wrap: anywhere;
+}
+
+.downloads-card {
+  display: grid;
+  align-items: start;
+  gap: clamp(20px, 4vw, 42px);
+}
+
+.downloads-media,
+.downloads-copy {
+  min-inline-size: 0;
+}
+
+.downloads-cover img,
+.downloads-example img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.downloads-card h2,
+.downloads-app h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3.7vw, 2.35rem);
+  line-height: 1.32;
+}
+
+.downloads-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-block-end: 12px;
+}
+
+.downloads-tag {
+  display: inline-block;
+  padding: 0.25em 0.7em;
+  color: var(--teal);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.84rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.downloads-features {
+  display: grid;
+  gap: 0.35rem 1.5rem;
+  margin-block: 1rem;
+  padding-inline-start: 1.15rem;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.downloads-features li::marker {
+  color: var(--teal);
+}
+
+.downloads-action {
+  margin-block: 1rem 1.2rem;
+}
+
+.downloads-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin-block: 1rem;
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.downloads-specs dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.downloads-specs dd {
+  color: var(--ink);
+  margin: 0.15rem 0 0;
+  font-size: 0.91rem;
+  line-height: 1.5;
+}
+
+.downloads-button,
+.downloads-app-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 50px;
+  max-inline-size: 100%;
+  padding: 0.75rem 1rem;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.downloads-button {
+  inline-size: 100%;
+  background: #136466;
+  color: white;
+  font-weight: 650;
+}
+
+.downloads-button:hover,
+.downloads-button:focus-visible {
+  color: white;
+  background: #104e51;
+}
+
+.downloads-button svg {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.downloads-filename {
+  display: block;
+  margin-block-start: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.downloads-example {
+  margin-block-start: 14px;
+}
+
+.downloads-example summary {
+  min-block-size: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+  color: var(--teal);
+  font-weight: 650;
+}
+
+.downloads-example img {
+  margin-block-start: 6px;
+}
+
+.downloads-app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-block-start: 24px;
+}
+
+.downloads-app > div {
+  flex: 1 1 30rem;
+}
+
+.downloads-app h2 {
+  font-size: clamp(1.3rem, 3vw, 1.65rem);
+}
+
+.downloads-app-link {
+  border: 1px solid var(--border);
+  color: var(--teal);
+  font-weight: 650;
+}
+
+.downloads-page > footer:not(.footer) {
+  display: grid;
+  gap: 8px;
+  padding-block: 24px 32px;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.88rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 650px) {
+  .downloads-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+@media (min-width: 651px) {
+  .downloads-card {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-areas: "media copy";
+  }
+
+  .downloads-media {
+    grid-area: media;
+  }
+
+  .downloads-copy {
+    grid-area: copy;
+  }
+
+  .downloads-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .downloads-button {
+    inline-size: auto;
+  }
+}

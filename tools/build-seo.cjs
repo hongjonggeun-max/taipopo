@@ -58,3 +58,4 @@ const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
 fs.writeFileSync(path.join(root, 'sitemap.xml'), xml);
 fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
 console.log(`Updated SEO for 86 existing pages; sitemap has ${sitemapUrls.size} canonical URLs. Terms drafts remain noindex.`);
+require('./build-downloads.cjs')();

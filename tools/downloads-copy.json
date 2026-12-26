@@ -1,0 +1,626 @@
+{
+  "ar": {
+    "nav": "الموارد المجانية",
+    "title": "الموارد المجانية",
+    "seoTitle": "تنزيل قوالب Excel مجانية | موارد TAIPOPO",
+    "seoDescription": "نزّل حاسبة ساعات العمل وقوالب Excel عملية مجانًا من دون إنشاء حساب.",
+    "intro": "نماذج عمل مجانية وعملية لكل من يعمل. نزّل ما تحتاج إليه واستخدمه من دون إنشاء حساب.",
+    "navLabel": "التنقل الرئيسي",
+    "languageLabel": "تغيير اللغة",
+    "skip": "الانتقال إلى المحتوى الرئيسي",
+    "free": "مجاني",
+    "formatLabel": "تنسيق الملف",
+    "versionLabel": "الإصدار",
+    "sizeLabel": "حجم الملف",
+    "dateLabel": "تاريخ التحديث",
+    "korean": "نموذج باللغة الكورية",
+    "download": "تنزيل ملف Excel مجانًا",
+    "exampleTitle": "مثال استخدام فعلي",
+    "appTitle": "هل تريد إدارة سجلات العمل بسهولة أكبر؟",
+    "appDescription": "استخدم TAIPOPO لإدارة سجلات الحضور والانصراف وصور موقع العمل وساعات العمل وسجلات التسوية في مكان واحد.",
+    "appAction": "تعرّف على TAIPOPO",
+    "resources": {
+      "worktime": {
+        "title": "حاسبة ساعات العمل",
+        "description": "نموذج Excel مجاني يحسب ساعات العمل الفعلية والإجمالية عند إدخال وقتي الحضور والانصراف ومدة الاستراحة.",
+        "coverAlt": "غلاف بعلامة TAIPOPO التجارية لنموذج Excel المجاني لحاسبة ساعات العمل",
+        "exampleAlt": "مثال فعلي لحاسبة ساعات العمل يعرض بدء العمل 22:00 والانتهاء 06:00 في اليوم التالي واستراحة 30 دقيقة ومدة عمل 7 ساعات و30 دقيقة، وجميع البيانات بيانات تجريبية",
+        "features": [
+          "إدخال وقتي الحضور والانصراف",
+          "خصم وقت الاستراحة تلقائيًا",
+          "حساب العمل الليلي والانصراف في اليوم التالي",
+          "حساب ساعات العمل التراكمية",
+          "التحقق من أخطاء الإدخال",
+          "إدخال ما يصل إلى 100 صف",
+          "حماية خلايا الصيغ من التعديلات غير المقصودة",
+          "تنسيق جاهز للطباعة على ورق A4"
+        ]
+      }
+    }
+  },
+  "de": {
+    "nav": "Kostenlose Vorlagen",
+    "title": "Kostenlose Vorlagen",
+    "seoTitle": "Kostenlose Excel-Vorlagen | TAIPOPO Downloads",
+    "seoDescription": "Laden Sie einen kostenlosen Arbeitszeitrechner und praktische Excel-Vorlagen ohne Registrierung herunter.",
+    "intro": "Kostenlose praktische Arbeitsvorlagen für alle Berufstätigen. Laden Sie die benötigten Materialien ohne Registrierung herunter.",
+    "navLabel": "Hauptnavigation",
+    "languageLabel": "Sprache ändern",
+    "skip": "Zum Hauptinhalt springen",
+    "free": "Kostenlos",
+    "formatLabel": "Dateiformat",
+    "versionLabel": "Version",
+    "sizeLabel": "Dateigröße",
+    "dateLabel": "Aktualisiert",
+    "korean": "Vorlage auf Koreanisch",
+    "download": "Excel kostenlos herunterladen",
+    "exampleTitle": "Praktisches Anwendungsbeispiel",
+    "appTitle": "Möchten Sie Arbeitsaufzeichnungen einfacher verwalten?",
+    "appDescription": "Verwalten Sie Kommen und Gehen, Baustellenfotos, Arbeitszeiten und Abrechnungen gemeinsam in TAIPOPO.",
+    "appAction": "TAIPOPO kennenlernen",
+    "resources": {
+      "worktime": {
+        "title": "Arbeitszeitrechner",
+        "description": "Eine kostenlose Excel-Vorlage, die aus Arbeitsbeginn, Arbeitsende und Pausenzeit die tatsächliche und kumulierte Arbeitszeit berechnet.",
+        "coverAlt": "TAIPOPO-Markencover für die kostenlose Excel-Vorlage des Arbeitszeitrechners",
+        "exampleAlt": "Tatsächliches Beispiel des Arbeitszeitrechners mit Arbeitsbeginn um 22:00 Uhr, Arbeitsende am Folgetag um 06:00 Uhr, 30 Minuten Pause und 7 Stunden 30 Minuten Arbeitszeit; alle Angaben sind Beispieldaten",
+        "features": [
+          "Arbeitsbeginn und Arbeitsende eingeben",
+          "Pausenzeit automatisch abziehen",
+          "Nachtarbeit und Arbeitsende am Folgetag berechnen",
+          "Kumulierte Arbeitszeit berechnen",
+          "Eingabefehler prüfen",
+          "Bis zu 100 Zeilen erfassen",
+          "Formelzellen vor versehentlichen Änderungen schützen",
+          "A4-Drucklayout"
+        ]
+      }
+    }
+  },
+  "en": {
+    "nav": "Free resources",
+    "title": "Free resources",
+    "seoTitle": "Free Excel Templates | TAIPOPO Resources",
+    "seoDescription": "Download a free work-hours calculator and practical Excel templates with no sign-up required.",
+    "intro": "Free practical work templates for everyone. Download what you need with no sign-up required.",
+    "navLabel": "Main navigation",
+    "languageLabel": "Change language",
+    "skip": "Skip to main content",
+    "free": "Free",
+    "formatLabel": "File format",
+    "versionLabel": "Version",
+    "sizeLabel": "File size",
+    "dateLabel": "Updated",
+    "korean": "Korean-language template",
+    "download": "Download free Excel file",
+    "exampleTitle": "Actual usage example",
+    "appTitle": "Want an easier way to manage work records?",
+    "appDescription": "Keep clock-ins, site photos, work hours, and payment records together in TAIPOPO.",
+    "appAction": "Learn about TAIPOPO",
+    "resources": {
+      "worktime": {
+        "title": "Work Hours Calculator",
+        "description": "A free Excel template that calculates actual and cumulative work hours from clock-in, clock-out, and break times.",
+        "coverAlt": "TAIPOPO-branded cover for the free Work Hours Calculator Excel template",
+        "exampleAlt": "Actual Work Hours Calculator example showing a 22:00 start, 06:00 next-day finish, 30-minute break, and 7 hours 30 minutes worked; all entries are example data",
+        "features": [
+          "Enter clock-in and clock-out times",
+          "Automatically subtract break time",
+          "Calculate overnight and next-day clock-outs",
+          "Calculate cumulative work hours",
+          "Check input errors",
+          "Enter up to 100 rows",
+          "Protect formula cells from accidental edits",
+          "A4 print layout"
+        ]
+      }
+    }
+  },
+  "es": {
+    "nav": "Recursos gratuitos",
+    "title": "Recursos gratuitos",
+    "seoTitle": "Plantillas de Excel gratis | Recursos de TAIPOPO",
+    "seoDescription": "Descarga gratis una calculadora de horas de trabajo y plantillas prácticas de Excel sin registrarte.",
+    "intro": "Plantillas de trabajo prácticas y gratuitas para todos. Descarga lo que necesites sin registrarte.",
+    "navLabel": "Navegación principal",
+    "languageLabel": "Cambiar idioma",
+    "skip": "Saltar al contenido principal",
+    "free": "Gratis",
+    "formatLabel": "Formato de archivo",
+    "versionLabel": "Versión",
+    "sizeLabel": "Tamaño del archivo",
+    "dateLabel": "Actualizado",
+    "korean": "Plantilla en coreano",
+    "download": "Descargar Excel gratis",
+    "exampleTitle": "Ejemplo de uso real",
+    "appTitle": "¿Quieres gestionar los registros de trabajo con más facilidad?",
+    "appDescription": "Reúne en TAIPOPO los fichajes, las fotos del lugar de trabajo, las horas trabajadas y los registros de pagos.",
+    "appAction": "Conocer TAIPOPO",
+    "resources": {
+      "worktime": {
+        "title": "Calculadora de horas de trabajo",
+        "description": "Plantilla gratuita de Excel que calcula las horas reales y acumuladas a partir de la entrada, la salida y el tiempo de descanso.",
+        "coverAlt": "Portada con la marca TAIPOPO para la plantilla gratuita de Excel de la calculadora de horas de trabajo",
+        "exampleAlt": "Ejemplo real de la calculadora de horas de trabajo con entrada a las 22:00, salida al día siguiente a las 06:00, 30 minutos de descanso y 7 horas y 30 minutos trabajados; todos los datos son de ejemplo",
+        "features": [
+          "Introducir las horas de entrada y salida",
+          "Descontar automáticamente el tiempo de descanso",
+          "Calcular turnos nocturnos y salidas al día siguiente",
+          "Calcular las horas de trabajo acumuladas",
+          "Comprobar errores de entrada",
+          "Introducir hasta 100 filas",
+          "Proteger las celdas de fórmulas frente a cambios accidentales",
+          "Diseño de impresión A4"
+        ]
+      }
+    }
+  },
+  "fr": {
+    "nav": "Ressources gratuites",
+    "title": "Ressources gratuites",
+    "seoTitle": "Modèles Excel gratuits | Ressources TAIPOPO",
+    "seoDescription": "Téléchargez gratuitement un calculateur d’heures de travail et des modèles Excel pratiques, sans inscription.",
+    "intro": "Des modèles de travail pratiques et gratuits pour tous. Téléchargez ce dont vous avez besoin sans inscription.",
+    "navLabel": "Navigation principale",
+    "languageLabel": "Changer de langue",
+    "skip": "Aller au contenu principal",
+    "free": "Gratuit",
+    "formatLabel": "Format du fichier",
+    "versionLabel": "Version",
+    "sizeLabel": "Taille du fichier",
+    "dateLabel": "Mis à jour",
+    "korean": "Modèle en coréen",
+    "download": "Télécharger gratuitement le fichier Excel",
+    "exampleTitle": "Exemple d’utilisation réelle",
+    "appTitle": "Vous souhaitez gérer vos relevés de travail plus facilement ?",
+    "appDescription": "Regroupez dans TAIPOPO les pointages, les photos du chantier, les heures de travail et les relevés de paiement.",
+    "appAction": "Découvrir TAIPOPO",
+    "resources": {
+      "worktime": {
+        "title": "Calculateur d’heures de travail",
+        "description": "Un modèle Excel gratuit qui calcule les heures de travail réelles et cumulées à partir des heures d’arrivée, de départ et de pause.",
+        "coverAlt": "Couverture aux couleurs de TAIPOPO pour le modèle Excel gratuit du calculateur d’heures de travail",
+        "exampleAlt": "Exemple réel du calculateur d’heures de travail avec un début à 22 h 00, une fin le lendemain à 06 h 00, une pause de 30 minutes et 7 h 30 travaillées ; toutes les données sont des exemples",
+        "features": [
+          "Saisir les heures d’arrivée et de départ",
+          "Déduire automatiquement le temps de pause",
+          "Calculer le travail de nuit et les départs le lendemain",
+          "Calculer le cumul des heures de travail",
+          "Vérifier les erreurs de saisie",
+          "Saisir jusqu’à 100 lignes",
+          "Protéger les cellules de formule contre les modifications accidentelles",
+          "Mise en page pour impression A4"
+        ]
+      }
+    }
+  },
+  "hi": {
+    "nav": "मुफ़्त संसाधन",
+    "title": "मुफ़्त संसाधन",
+    "seoTitle": "मुफ़्त Excel टेम्पलेट डाउनलोड | TAIPOPO संसाधन",
+    "seoDescription": "बिना साइन-अप के मुफ़्त कार्य-समय कैलकुलेटर और उपयोगी Excel टेम्पलेट डाउनलोड करें।",
+    "intro": "काम करने वाले सभी लोगों के लिए मुफ़्त और उपयोगी कार्य टेम्पलेट। बिना साइन-अप के अपनी ज़रूरत की सामग्री डाउनलोड करें।",
+    "navLabel": "मुख्य नेविगेशन",
+    "languageLabel": "भाषा बदलें",
+    "skip": "मुख्य सामग्री पर जाएँ",
+    "free": "मुफ़्त",
+    "formatLabel": "फ़ाइल प्रारूप",
+    "versionLabel": "संस्करण",
+    "sizeLabel": "फ़ाइल का आकार",
+    "dateLabel": "अपडेट की तारीख",
+    "korean": "कोरियाई भाषा का टेम्पलेट",
+    "download": "मुफ़्त Excel फ़ाइल डाउनलोड करें",
+    "exampleTitle": "वास्तविक उपयोग का उदाहरण",
+    "appTitle": "क्या आप कार्य रिकॉर्ड अधिक आसानी से प्रबंधित करना चाहते हैं?",
+    "appDescription": "TAIPOPO में आने-जाने का रिकॉर्ड, कार्यस्थल की तस्वीरें, काम के घंटे और भुगतान रिकॉर्ड एक ही जगह रखें।",
+    "appAction": "TAIPOPO के बारे में जानें",
+    "resources": {
+      "worktime": {
+        "title": "कार्य-समय कैलकुलेटर",
+        "description": "एक मुफ़्त Excel टेम्पलेट जो आने, जाने और विश्राम के समय से वास्तविक तथा कुल कार्य-समय की गणना करता है।",
+        "coverAlt": "मुफ़्त कार्य-समय कैलकुलेटर Excel टेम्पलेट का TAIPOPO ब्रांड वाला कवर",
+        "exampleAlt": "कार्य-समय कैलकुलेटर का वास्तविक उदाहरण जिसमें 22:00 पर शुरुआत, अगले दिन 06:00 पर समाप्ति, 30 मिनट का विश्राम और 7 घंटे 30 मिनट का कार्य-समय दिखाया गया है; सभी प्रविष्टियाँ उदाहरण डेटा हैं",
+        "features": [
+          "आने और जाने का समय दर्ज करें",
+          "विश्राम का समय अपने आप घटाएँ",
+          "रात की पाली और अगले दिन के जाने का समय गिनें",
+          "कुल कार्य-समय की गणना करें",
+          "इनपुट त्रुटियों की जाँच करें",
+          "अधिकतम 100 पंक्तियाँ दर्ज करें",
+          "फ़ॉर्मूला सेल को आकस्मिक बदलाव से सुरक्षित रखें",
+          "A4 प्रिंट लेआउट"
+        ]
+      }
+    }
+  },
+  "id": {
+    "nav": "Materi gratis",
+    "title": "Materi gratis",
+    "seoTitle": "Unduh Templat Excel Gratis | Materi TAIPOPO",
+    "seoDescription": "Unduh kalkulator jam kerja dan templat Excel praktis secara gratis tanpa perlu mendaftar.",
+    "intro": "Templat kerja praktis dan gratis untuk semua pekerja. Unduh materi yang Anda perlukan tanpa perlu mendaftar.",
+    "navLabel": "Navigasi utama",
+    "languageLabel": "Ubah bahasa",
+    "skip": "Lewati ke konten utama",
+    "free": "Gratis",
+    "formatLabel": "Format file",
+    "versionLabel": "Versi",
+    "sizeLabel": "Ukuran file",
+    "dateLabel": "Diperbarui",
+    "korean": "Templat berbahasa Korea",
+    "download": "Unduh Excel gratis",
+    "exampleTitle": "Contoh penggunaan nyata",
+    "appTitle": "Ingin mengelola catatan kerja dengan lebih mudah?",
+    "appDescription": "Kelola catatan masuk dan pulang, foto lokasi, jam kerja, dan catatan pembayaran dalam satu tempat di TAIPOPO.",
+    "appAction": "Pelajari TAIPOPO",
+    "resources": {
+      "worktime": {
+        "title": "Kalkulator Jam Kerja",
+        "description": "Templat Excel gratis yang menghitung jam kerja aktual dan kumulatif dari waktu masuk, pulang, dan istirahat.",
+        "coverAlt": "Sampul bermerek TAIPOPO untuk templat Excel gratis Kalkulator Jam Kerja",
+        "exampleAlt": "Contoh nyata Kalkulator Jam Kerja dengan mulai pukul 22.00, selesai pukul 06.00 keesokan harinya, istirahat 30 menit, dan waktu kerja 7 jam 30 menit; seluruh entri merupakan data contoh",
+        "features": [
+          "Masukkan waktu masuk dan pulang",
+          "Kurangi waktu istirahat secara otomatis",
+          "Hitung kerja malam dan pulang pada hari berikutnya",
+          "Hitung jam kerja kumulatif",
+          "Periksa kesalahan input",
+          "Masukkan hingga 100 baris",
+          "Lindungi sel rumus dari perubahan yang tidak disengaja",
+          "Tata letak cetak A4"
+        ]
+      }
+    }
+  },
+  "it": {
+    "nav": "Risorse gratuite",
+    "title": "Risorse gratuite",
+    "seoTitle": "Modelli Excel gratuiti | Risorse TAIPOPO",
+    "seoDescription": "Scarica gratuitamente un calcolatore delle ore di lavoro e pratici modelli Excel senza registrazione.",
+    "intro": "Modelli di lavoro pratici e gratuiti per tutti. Scarica ciò che ti serve senza registrazione.",
+    "navLabel": "Navigazione principale",
+    "languageLabel": "Cambia lingua",
+    "skip": "Vai al contenuto principale",
+    "free": "Gratis",
+    "formatLabel": "Formato file",
+    "versionLabel": "Versione",
+    "sizeLabel": "Dimensione file",
+    "dateLabel": "Aggiornato",
+    "korean": "Modello in coreano",
+    "download": "Scarica Excel gratuitamente",
+    "exampleTitle": "Esempio di utilizzo reale",
+    "appTitle": "Vuoi gestire più facilmente i registri di lavoro?",
+    "appDescription": "Riunisci in TAIPOPO timbrature, foto del luogo di lavoro, ore lavorate e registri dei pagamenti.",
+    "appAction": "Scopri TAIPOPO",
+    "resources": {
+      "worktime": {
+        "title": "Calcolatore delle ore di lavoro",
+        "description": "Un modello Excel gratuito che calcola le ore di lavoro effettive e cumulative da entrata, uscita e pausa.",
+        "coverAlt": "Copertina con il marchio TAIPOPO per il modello Excel gratuito del calcolatore delle ore di lavoro",
+        "exampleAlt": "Esempio reale del calcolatore delle ore di lavoro con inizio alle 22:00, fine alle 06:00 del giorno successivo, pausa di 30 minuti e 7 ore e 30 minuti lavorati; tutti i dati sono di esempio",
+        "features": [
+          "Inserimento degli orari di entrata e uscita",
+          "Sottrazione automatica della pausa",
+          "Calcolo del lavoro notturno e dell’uscita il giorno successivo",
+          "Calcolo delle ore di lavoro cumulative",
+          "Controllo degli errori di inserimento",
+          "Inserimento fino a 100 righe",
+          "Protezione delle celle con formule da modifiche accidentali",
+          "Layout di stampa A4"
+        ]
+      }
+    }
+  },
+  "ja": {
+    "nav": "無料資料室",
+    "title": "無料資料室",
+    "seoTitle": "無料Excelテンプレート | TAIPOPO資料室",
+    "seoDescription": "勤務時間計算機や現場業務に役立つ無料Excelテンプレートを、会員登録なしでダウンロードできます。",
+    "intro": "働くすべての方のための無料業務テンプレートです。会員登録なしで必要な資料をダウンロードしてご利用ください。",
+    "navLabel": "メインナビゲーション",
+    "languageLabel": "言語を変更",
+    "skip": "メインコンテンツへ移動",
+    "free": "無料",
+    "formatLabel": "ファイル形式",
+    "versionLabel": "バージョン",
+    "sizeLabel": "ファイルサイズ",
+    "dateLabel": "更新日",
+    "korean": "韓国語版テンプレート",
+    "download": "Excelを無料ダウンロード",
+    "exampleTitle": "実際の使用例",
+    "appTitle": "勤務記録をもっと簡単に管理しませんか？",
+    "appDescription": "出退勤記録、現場写真、勤務時間、精算記録をTAIPOPOでまとめて管理できます。",
+    "appAction": "TAIPOPOについて見る",
+    "resources": {
+      "worktime": {
+        "title": "勤務時間計算機",
+        "description": "出勤時刻、退勤時刻、休憩時間を入力すると、実働時間と累計勤務時間を計算する無料Excelテンプレートです。",
+        "coverAlt": "TAIPOPOブランドの勤務時間計算機無料Excelテンプレート表紙",
+        "exampleAlt": "開始22:00、翌日終了06:00、休憩30分、実働7時間30分を表示した勤務時間計算機の実際の使用例。すべてサンプルデータです",
+        "features": [
+          "出勤・退勤時刻の入力",
+          "休憩時間の自動控除",
+          "夜間勤務・翌日退勤の計算",
+          "累計勤務時間の計算",
+          "入力エラーの確認",
+          "最大100行の入力",
+          "数式セルを誤操作による変更から保護",
+          "A4印刷レイアウト"
+        ]
+      }
+    }
+  },
+  "ko": {
+    "nav": "무료 자료실",
+    "title": "무료 자료실",
+    "seoTitle": "무료 엑셀 양식 다운로드 | 타이포포 자료실",
+    "seoDescription": "근무시간 계산기와 현장 업무에 필요한 무료 엑셀 양식을 회원가입 없이 다운로드하세요.",
+    "intro": "일하는 모든 분들을 위한 무료 업무 양식입니다. 회원가입 없이 필요한 자료를 내려받아 사용하세요.",
+    "navLabel": "주 메뉴",
+    "languageLabel": "언어 변경",
+    "skip": "본문으로 건너뛰기",
+    "free": "무료",
+    "formatLabel": "파일 형식",
+    "versionLabel": "버전",
+    "sizeLabel": "파일 크기",
+    "dateLabel": "수정일",
+    "korean": "한국어 양식",
+    "download": "엑셀 무료 다운로드",
+    "exampleTitle": "실제 사용 예시",
+    "appTitle": "엑셀보다 간편하게 근무 기록을 관리하고 싶으신가요?",
+    "appDescription": "타이포포에서 출퇴근 기록, 현장 사진, 근무시간과 정산 내역을 한곳에서 관리하세요.",
+    "appAction": "타이포포 알아보기",
+    "resources": {
+      "worktime": {
+        "title": "근무시간 계산기",
+        "description": "출근·퇴근 시각과 휴게시간을 입력하면 실제 근무시간과 누적 시간을 계산하는 무료 엑셀 양식입니다.",
+        "coverAlt": "타이포포 근무시간 계산기 무료 엑셀 양식 브랜드 표지",
+        "exampleAlt": "출근 22:00, 다음 날 퇴근 06:00, 휴게 30분, 실제 근무시간 7시간 30분이 표시된 근무시간 계산기 실제 사용 예시이며 모든 항목은 예시 데이터",
+        "features": [
+          "출근·퇴근시간 입력",
+          "휴게시간 자동 차감",
+          "야간 및 익일 퇴근 계산",
+          "누적 근무시간 계산",
+          "입력 오류 확인",
+          "최대 100행 입력",
+          "실수로 수식이 바뀌지 않도록 보호",
+          "A4 인쇄용 구성"
+        ]
+      }
+    }
+  },
+  "pt": {
+    "nav": "Recursos gratuitos",
+    "title": "Recursos gratuitos",
+    "seoTitle": "Modelos de Excel grátis | Recursos TAIPOPO",
+    "seoDescription": "Baixe gratuitamente uma calculadora de horas de trabalho e modelos práticos de Excel sem precisar se cadastrar.",
+    "intro": "Modelos de trabalho práticos e gratuitos para todos. Baixe o que você precisa sem cadastro.",
+    "navLabel": "Navegação principal",
+    "languageLabel": "Alterar idioma",
+    "skip": "Ir para o conteúdo principal",
+    "free": "Grátis",
+    "formatLabel": "Formato do arquivo",
+    "versionLabel": "Versão",
+    "sizeLabel": "Tamanho do arquivo",
+    "dateLabel": "Atualizado",
+    "korean": "Modelo em coreano",
+    "download": "Baixar Excel grátis",
+    "exampleTitle": "Exemplo de uso real",
+    "appTitle": "Quer gerenciar os registros de trabalho com mais facilidade?",
+    "appDescription": "Reúna no TAIPOPO os registros de entrada e saída, fotos do local, horas trabalhadas e registros de pagamento.",
+    "appAction": "Conheça o TAIPOPO",
+    "resources": {
+      "worktime": {
+        "title": "Calculadora de horas de trabalho",
+        "description": "Modelo gratuito de Excel que calcula as horas de trabalho reais e acumuladas a partir da entrada, saída e intervalo.",
+        "coverAlt": "Capa com a marca TAIPOPO para o modelo gratuito de Excel da calculadora de horas de trabalho",
+        "exampleAlt": "Exemplo real da calculadora de horas de trabalho com início às 22:00, término às 06:00 do dia seguinte, intervalo de 30 minutos e 7 horas e 30 minutos trabalhados; todos os dados são de exemplo",
+        "features": [
+          "Inserir horários de entrada e saída",
+          "Descontar automaticamente o intervalo",
+          "Calcular trabalho noturno e saída no dia seguinte",
+          "Calcular horas de trabalho acumuladas",
+          "Verificar erros de entrada",
+          "Inserir até 100 linhas",
+          "Proteger células de fórmulas contra alterações acidentais",
+          "Layout de impressão A4"
+        ]
+      }
+    }
+  },
+  "ru": {
+    "nav": "Бесплатные материалы",
+    "title": "Бесплатные материалы",
+    "seoTitle": "Бесплатные шаблоны Excel | Материалы TAIPOPO",
+    "seoDescription": "Скачайте бесплатный калькулятор рабочего времени и практичные шаблоны Excel без регистрации.",
+    "intro": "Бесплатные практичные рабочие шаблоны для всех. Скачивайте нужные материалы без регистрации.",
+    "navLabel": "Основная навигация",
+    "languageLabel": "Изменить язык",
+    "skip": "Перейти к основному содержанию",
+    "free": "Бесплатно",
+    "formatLabel": "Формат файла",
+    "versionLabel": "Версия",
+    "sizeLabel": "Размер файла",
+    "dateLabel": "Обновлено",
+    "korean": "Шаблон на корейском языке",
+    "download": "Скачать Excel бесплатно",
+    "exampleTitle": "Пример реального использования",
+    "appTitle": "Хотите проще управлять рабочими записями?",
+    "appDescription": "Храните в TAIPOPO отметки о приходе и уходе, фотографии с объекта, рабочее время и записи о выплатах в одном месте.",
+    "appAction": "Узнать о TAIPOPO",
+    "resources": {
+      "worktime": {
+        "title": "Калькулятор рабочего времени",
+        "description": "Бесплатный шаблон Excel, который рассчитывает фактическое и накопленное рабочее время по времени прихода, ухода и перерыва.",
+        "coverAlt": "Брендированная обложка TAIPOPO для бесплатного шаблона Excel с калькулятором рабочего времени",
+        "exampleAlt": "Реальный пример калькулятора рабочего времени: начало в 22:00, окончание в 06:00 следующего дня, перерыв 30 минут и 7 часов 30 минут работы; все значения являются примерами",
+        "features": [
+          "Ввод времени прихода и ухода",
+          "Автоматическое вычитание времени перерыва",
+          "Расчёт ночной работы и ухода на следующий день",
+          "Расчёт накопленного рабочего времени",
+          "Проверка ошибок ввода",
+          "Ввод до 100 строк",
+          "Защита ячеек с формулами от случайных изменений",
+          "Макет для печати на A4"
+        ]
+      }
+    }
+  },
+  "th": {
+    "nav": "คลังเอกสารฟรี",
+    "title": "คลังเอกสารฟรี",
+    "seoTitle": "ดาวน์โหลดเทมเพลต Excel ฟรี | คลังเอกสาร TAIPOPO",
+    "seoDescription": "ดาวน์โหลดเครื่องคำนวณเวลาทำงานและเทมเพลต Excel ที่ใช้งานได้จริงฟรี โดยไม่ต้องสมัครสมาชิก",
+    "intro": "เทมเพลตงานที่ใช้งานได้จริงและฟรีสำหรับทุกคน ดาวน์โหลดสิ่งที่ต้องการได้โดยไม่ต้องสมัครสมาชิก",
+    "navLabel": "เมนูนำทางหลัก",
+    "languageLabel": "เปลี่ยนภาษา",
+    "skip": "ข้ามไปยังเนื้อหาหลัก",
+    "free": "ฟรี",
+    "formatLabel": "รูปแบบไฟล์",
+    "versionLabel": "เวอร์ชัน",
+    "sizeLabel": "ขนาดไฟล์",
+    "dateLabel": "วันที่อัปเดต",
+    "korean": "แบบฟอร์มภาษาเกาหลี",
+    "download": "ดาวน์โหลด Excel ฟรี",
+    "exampleTitle": "ตัวอย่างการใช้งานจริง",
+    "appTitle": "ต้องการจัดการบันทึกการทำงานให้ง่ายขึ้นไหม?",
+    "appDescription": "จัดการเวลาเข้าออกงาน รูปถ่ายหน้างาน ชั่วโมงทำงาน และบันทึกการชำระเงินไว้ใน TAIPOPO ที่เดียว",
+    "appAction": "ทำความรู้จัก TAIPOPO",
+    "resources": {
+      "worktime": {
+        "title": "เครื่องคำนวณเวลาทำงาน",
+        "description": "เทมเพลต Excel ฟรีที่คำนวณเวลาทำงานจริงและเวลาสะสมจากเวลาเข้างาน เวลาออกงาน และเวลาพัก",
+        "coverAlt": "ปกแบรนด์ TAIPOPO สำหรับเทมเพลต Excel เครื่องคำนวณเวลาทำงานฟรี",
+        "exampleAlt": "ตัวอย่างจริงของเครื่องคำนวณเวลาทำงานที่แสดงเริ่มงาน 22:00 น. เลิกงาน 06:00 น. ของวันถัดไป พัก 30 นาที และทำงาน 7 ชั่วโมง 30 นาที โดยข้อมูลทั้งหมดเป็นข้อมูลตัวอย่าง",
+        "features": [
+          "กรอกเวลาเข้างานและออกงาน",
+          "หักเวลาพักอัตโนมัติ",
+          "คำนวณงานกลางคืนและเวลาออกงานในวันถัดไป",
+          "คำนวณชั่วโมงทำงานสะสม",
+          "ตรวจสอบข้อผิดพลาดในการกรอก",
+          "กรอกได้สูงสุด 100 แถว",
+          "ป้องกันเซลล์สูตรจากการแก้ไขโดยไม่ตั้งใจ",
+          "รูปแบบการพิมพ์ A4"
+        ]
+      }
+    }
+  },
+  "tr": {
+    "nav": "Ücretsiz kaynaklar",
+    "title": "Ücretsiz kaynaklar",
+    "seoTitle": "Ücretsiz Excel Şablonları | TAIPOPO Kaynakları",
+    "seoDescription": "Ücretsiz çalışma saati hesaplayıcısını ve kullanışlı Excel şablonlarını kayıt olmadan indirin.",
+    "intro": "Çalışan herkes için ücretsiz ve kullanışlı iş şablonları. İhtiyacınız olan materyalleri kayıt olmadan indirin.",
+    "navLabel": "Ana gezinme",
+    "languageLabel": "Dili değiştir",
+    "skip": "Ana içeriğe geç",
+    "free": "Ücretsiz",
+    "formatLabel": "Dosya biçimi",
+    "versionLabel": "Sürüm",
+    "sizeLabel": "Dosya boyutu",
+    "dateLabel": "Güncelleme tarihi",
+    "korean": "Korece şablon",
+    "download": "Ücretsiz Excel indir",
+    "exampleTitle": "Gerçek kullanım örneği",
+    "appTitle": "Çalışma kayıtlarını daha kolay yönetmek ister misiniz?",
+    "appDescription": "Giriş-çıkış kayıtlarını, saha fotoğraflarını, çalışma saatlerini ve ödeme kayıtlarını TAIPOPO’da tek yerde tutun.",
+    "appAction": "TAIPOPO’yu keşfedin",
+    "resources": {
+      "worktime": {
+        "title": "Çalışma Saati Hesaplayıcı",
+        "description": "Giriş, çıkış ve mola saatlerinden gerçek ve birikimli çalışma süresini hesaplayan ücretsiz bir Excel şablonu.",
+        "coverAlt": "Ücretsiz Çalışma Saati Hesaplayıcı Excel şablonu için TAIPOPO markalı kapak",
+        "exampleAlt": "22:00 başlangıç, ertesi gün 06:00 bitiş, 30 dakika mola ve 7 saat 30 dakika çalışma gösteren gerçek Çalışma Saati Hesaplayıcı örneği; tüm kayıtlar örnek veridir",
+        "features": [
+          "Giriş ve çıkış saatlerini girme",
+          "Mola süresini otomatik düşme",
+          "Gece çalışmasını ve ertesi gün çıkışı hesaplama",
+          "Birikimli çalışma süresini hesaplama",
+          "Giriş hatalarını kontrol etme",
+          "100 satıra kadar veri girme",
+          "Formül hücrelerini yanlışlıkla yapılan değişikliklerden koruma",
+          "A4 yazdırma düzeni"
+        ]
+      }
+    }
+  },
+  "vi": {
+    "nav": "Kho tài liệu miễn phí",
+    "title": "Kho tài liệu miễn phí",
+    "seoTitle": "Tải mẫu Excel miễn phí | Kho tài liệu TAIPOPO",
+    "seoDescription": "Tải miễn phí công cụ tính giờ làm và các mẫu Excel hữu ích mà không cần đăng ký.",
+    "intro": "Các mẫu công việc thiết thực và miễn phí dành cho mọi người. Tải tài liệu bạn cần mà không cần đăng ký.",
+    "navLabel": "Điều hướng chính",
+    "languageLabel": "Đổi ngôn ngữ",
+    "skip": "Chuyển đến nội dung chính",
+    "free": "Miễn phí",
+    "formatLabel": "Định dạng tệp",
+    "versionLabel": "Phiên bản",
+    "sizeLabel": "Dung lượng tệp",
+    "dateLabel": "Ngày cập nhật",
+    "korean": "Biểu mẫu tiếng Hàn",
+    "download": "Tải Excel miễn phí",
+    "exampleTitle": "Ví dụ sử dụng thực tế",
+    "appTitle": "Bạn muốn quản lý hồ sơ công việc dễ dàng hơn?",
+    "appDescription": "Quản lý giờ vào ra, ảnh công trường, giờ làm và hồ sơ thanh toán tại một nơi trong TAIPOPO.",
+    "appAction": "Tìm hiểu TAIPOPO",
+    "resources": {
+      "worktime": {
+        "title": "Công cụ tính giờ làm",
+        "description": "Mẫu Excel miễn phí tính giờ làm thực tế và lũy kế từ giờ vào, giờ ra và thời gian nghỉ.",
+        "coverAlt": "Ảnh bìa thương hiệu TAIPOPO cho mẫu Excel Công cụ tính giờ làm miễn phí",
+        "exampleAlt": "Ví dụ thực tế của Công cụ tính giờ làm với giờ bắt đầu 22:00, kết thúc 06:00 ngày hôm sau, nghỉ 30 phút và làm việc 7 giờ 30 phút; tất cả dữ liệu đều là dữ liệu mẫu",
+        "features": [
+          "Nhập giờ vào và giờ ra",
+          "Tự động trừ thời gian nghỉ",
+          "Tính ca đêm và giờ ra vào ngày hôm sau",
+          "Tính tổng giờ làm lũy kế",
+          "Kiểm tra lỗi nhập liệu",
+          "Nhập tối đa 100 dòng",
+          "Bảo vệ ô công thức khỏi chỉnh sửa ngoài ý muốn",
+          "Bố cục in khổ A4"
+        ]
+      }
+    }
+  },
+  "zh": {
+    "nav": "免费资料库",
+    "title": "免费资料库",
+    "seoTitle": "免费 Excel 模板下载 | TAIPOPO 资料库",
+    "seoDescription": "无需注册，即可免费下载工时计算器和实用的 Excel 模板。",
+    "intro": "面向所有工作者的免费实用办公模板。无需注册，即可下载所需资料。",
+    "navLabel": "主导航",
+    "languageLabel": "切换语言",
+    "skip": "跳至主要内容",
+    "free": "免费",
+    "formatLabel": "文件格式",
+    "versionLabel": "版本",
+    "sizeLabel": "文件大小",
+    "dateLabel": "更新日期",
+    "korean": "韩文表格",
+    "download": "免费下载 Excel",
+    "exampleTitle": "实际使用示例",
+    "appTitle": "想更轻松地管理工作记录吗？",
+    "appDescription": "使用 TAIPOPO，在一处管理上下班记录、现场照片、工作时长和结算记录。",
+    "appAction": "了解 TAIPOPO",
+    "resources": {
+      "worktime": {
+        "title": "工时计算器",
+        "description": "输入上班时间、下班时间和休息时间，即可计算实际工时和累计工时的免费 Excel 模板。",
+        "coverAlt": "带有 TAIPOPO 品牌设计的免费工时计算器 Excel 模板封面",
+        "exampleAlt": "工时计算器实际使用示例：22:00 开始，次日 06:00 结束，休息 30 分钟，实际工作 7 小时 30 分钟；所有内容均为示例数据",
+        "features": [
+          "输入上班和下班时间",
+          "自动扣除休息时间",
+          "计算夜班和次日下班",
+          "计算累计工时",
+          "检查输入错误",
+          "最多输入 100 行",
+          "保护公式单元格，防止误改",
+          "A4 打印布局"
+        ]
+      }
+    }
+  }
+}

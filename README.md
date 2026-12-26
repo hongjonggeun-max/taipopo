@@ -44,6 +44,12 @@ Edit copy in the HTML files. The sample interface is illustrative, with no user 
 
 `node tools/serve.cjs` serves the site at `http://127.0.0.1:4173/taipopo/`.
 
+## Free resource library
+
+The Korean library is at `/downloads/`. Other languages use `/{language}/downloads/`. Both the pages and their file links work without JavaScript. Files are served by this site under `downloads/files/`.
+
+To add a finished resource, place its audited file and preview images in `downloads/files/` and `downloads/media/`. Add a record with its format, version, size in bytes, SHA-256, update date, suggested filename and image dimensions to `tools/downloads-catalog.json`. Add the resource's title, description, image alt text and feature list to each language in `tools/downloads-copy.json`. Set the resource's `download` and `language` labels when it uses a different format or language from the Korean Excel workbook. Run `node tools/build-downloads.cjs` to verify the file fingerprint and regenerate the pages, home navigation and sitemap entries. The standard SEO generation also refreshes the library. Keep an existing versioned file available when older articles link to it.
+
 ## Deployment
 
 Publish validated, authorized website changes from the root of `main` using the existing GitHub Pages deployment. Official URL: https://taipopo.app/ . The previous URL, https://hongjonggeun-max.github.io/taipopo/ , redirects to it. Preserve the domain configuration established in commit `1518133`. Confirm the Pages build commit and public HTTPS content separately from a successful push. Website publication does not publish the Android app or submit Play declarations.

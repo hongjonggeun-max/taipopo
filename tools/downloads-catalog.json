@@ -1,0 +1,14 @@
+[
+  {
+    "id": "worktime",
+    "version": "v1.0",
+    "format": "Microsoft Excel (.xlsx)",
+    "size": 43007,
+    "sha256": "de5c8e0e2e5585fd3653a6f148e2da8599691c98e9ba7d79a5702626bec06ecf",
+    "updated": "2026-12-26",
+    "file": "downloads/files/worktime-v1.0.xlsx",
+    "filename": "타이포포_근무시간계산기_v1.0.xlsx",
+    "cover": { "path": "downloads/media/worktime-cover.png", "width": 1200, "height": 1200 },
+    "example": { "path": "downloads/media/worktime-example.png", "width": 638, "height": 358 }
+  }
+]

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{seoTitle}}</title>
+  <meta name="description" content="{{seoDescription}}">
+  <link rel="icon" href="{{prefix}}assets/symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{prefix}}styles.css?v={{styleVersion}}">
+  <link rel="stylesheet" href="{{prefix}}language.css?v={{languageVersion}}">
+  <link rel="stylesheet" href="{{prefix}}downloads/downloads.css?v={{downloadsVersion}}">
+  <script src="{{prefix}}site.js" defer></script>
+  <link rel="canonical" href="{{canonical}}">
+  {{alternates}}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TAIPOPO">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:title" content="{{seoTitle}}">
+  <meta property="og:description" content="{{seoDescription}}">
+  <meta property="og:image" content="{{shareImage}}">
+  <meta property="og:image:alt" content="{{shareAlt}}">
+  <meta property="og:image:width" content="{{shareWidth}}">
+  <meta property="og:image:height" content="{{shareHeight}}">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="downloads-page">
+  <a class="downloads-skip" href="#downloads-main">{{skip}}</a>
+  {{header}}
+  <main id="downloads-main" class="wrap downloads-main" tabindex="-1">
+    <section class="downloads-intro" aria-labelledby="downloads-title">
+      <h1 id="downloads-title">{{title}}</h1>
+      <p>{{intro}}</p>
+    </section>
+    <div class="downloads-catalog">
+      {{cards}}
+    </div>
+    <aside class="downloads-app glass" aria-labelledby="downloads-app-title">
+      <div>
+        <h2 id="downloads-app-title">{{appTitle}}</h2>
+        <p>{{appDescription}}</p>
+      </div>
+      <a class="button downloads-app-link" href="{{featuresUrl}}">{{appAction}}</a>
+    </aside>
+  </main>
+  {{footer}}
+</body>
+</html>
