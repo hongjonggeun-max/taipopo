@@ -10,7 +10,7 @@ const [start,end,pause] = ['start','end','pause'].map(by);
 const keep = by('persist');
 const add = by('add-shift');
 const erase = by('erase');
-const storageStatus = by('storage-status');
+const storageStatus = by('storage-status') ?? by('result-detail');
 const digits = new Intl.NumberFormat(cfg.tag,{useGrouping:false});
 const ascii = new Map([...Array(10)].map((_,i)=>[digits.format(i),String(i)]));
 const normalize = text => text.normalize('NFKC').replace(/[\u0660-\u0669\u06f0-\u06f9]/g, ch => String(ch.charCodeAt(0) & 15))
@@ -26,6 +26,10 @@ let busy=false;
 let savingAvailable=typeof navigator.locks?.request==='function';
 
 function showStorageStatus(message=''){
+  if(storageStatus.id==='result-detail'){
+    if(message)storageStatus.textContent=message;
+    return;
+  }
   storageStatus.textContent=message;
   storageStatus.hidden=!message;
 }
