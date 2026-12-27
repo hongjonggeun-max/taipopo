@@ -2,6 +2,7 @@
   "updated": "2026-12-27",
   "hub": "/downloads/work-hours/",
   "calculators": ["/pt-br/tools/work-hours/", "/en-us/tools/work-hours/", "/es-mx/tools/work-hours/", "/id-id/tools/work-hours/", "/vi-vn/tools/work-hours/"],
+  "calculatorByLocale": {"en":"/en-us/tools/work-hours/","es":"/es-mx/tools/work-hours/","id":"/id-id/tools/work-hours/","pt":"/pt-br/tools/work-hours/","vi":"/vi-vn/tools/work-hours/"},
   "labels": {
     "ko": "근무시간 웹 계산기와 엑셀 · 5개 언어",
     "pt": "Calculadora de horas trabalhadas e planilha Excel em cinco idiomas",

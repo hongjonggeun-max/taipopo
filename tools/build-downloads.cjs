@@ -164,7 +164,7 @@ function buildDownloads() {
       header: pageHeader(header, code, names),
       footer: rebaseLinks(footer, home(code), room(code)).replace(/^<footer>/u, '<footer class="wrap">'),
       featuresUrl: relativeUrl(`${home(code)}#features`, '/', room(code)),
-      workHoursLink: workHours.labels[code] ? `\n      <p><a class="button" href="${relativeUrl(workHours.hub, '/', room(code))}">${escape(workHours.labels[code])}</a></p>` : '',
+      workHoursLink: workHours.labels[code] ? `\n      <p><a class="button" href="${relativeUrl(workHours.calculatorByLocale?.[code] ?? workHours.hub, '/', room(code))}">${escape(workHours.labels[code])}</a></p>` : '',
       cards: catalog.map((item) => card(item, label, code)).join('\n      '),
     };
     const html = template.replace(/\{\{(\w+)\}\}/gu, (_, key) => {
