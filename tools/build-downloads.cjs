@@ -4,6 +4,7 @@ const crypto = require('node:crypto');
 const { locales } = require('./website-disclosures.json');
 const catalog = require('./downloads-catalog.json');
 const translation = require('./downloads-copy.json');
+const workHours = require('./work-hours-library.json');
 
 const root = path.resolve(__dirname, '..');
 const base = 'https://taipopo.app';
@@ -163,6 +164,7 @@ function buildDownloads() {
       header: pageHeader(header, code, names),
       footer: rebaseLinks(footer, home(code), room(code)).replace(/^<footer>/u, '<footer class="wrap">'),
       featuresUrl: relativeUrl(`${home(code)}#features`, '/', room(code)),
+      workHoursLink: workHours.labels[code] ? `\n      <p><a class="button" href="${relativeUrl(workHours.hub, '/', room(code))}">${escape(workHours.labels[code])}</a></p>` : '',
       cards: catalog.map((item) => card(item, label, code)).join('\n      '),
     };
     const html = template.replace(/\{\{(\w+)\}\}/gu, (_, key) => {
@@ -173,12 +175,16 @@ function buildDownloads() {
   }
 
   const date = catalog.map((item) => item.updated).sort().at(-1);
-  const urls = new Set(languages.map((code) => base + room(code)));
+  const workHoursUrls = [workHours.hub, ...workHours.calculators].map((route) => base + route);
+  const urls = new Set([...languages.map((code) => base + room(code)), ...workHoursUrls]);
   const existing = read('sitemap.xml').split(/\r?\n/u).filter((line) => {
     const match = line.match(/<loc>([^<]+)<\/loc>/u);
     return !match || !urls.has(match[1]);
   }).join('\n');
-  const additions = [...urls].sort().map((url) => `  <url><loc>${url}</loc><lastmod>${date}</lastmod></url>\n`);
+  const additions = [...urls].sort().map((url) => {
+    const updated = workHoursUrls.includes(url) ? workHours.updated : date;
+    return `  <url><loc>${url}</loc><lastmod>${updated}</lastmod></url>\n`;
+  });
   write('sitemap.xml', existing.replace('</urlset>', () => additions.join('') + '</urlset>'));
   console.log(`Built ${languages.length} localized resource library pages`);
 }

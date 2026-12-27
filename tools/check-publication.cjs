@@ -108,9 +108,11 @@ assert.ok(schema.alternateName.includes('타이포포')); assert.equal(schema.ur
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(m => m[1]);
 const downloads = Object.keys(data).map(code => `https://taipopo.app/${code === 'ko' ? '' : code + '/'}downloads/`);
-assert.equal(urls.length, 65 + downloads.length);
+const workHours = require('./work-hours-library.json');
+const workHoursUrls = [workHours.hub, ...workHours.calculators].map(route => `https://taipopo.app${route}`);
+assert.equal(urls.length, 65 + downloads.length + workHoursUrls.length);
 assert.equal(new Set(urls).size, urls.length);
-for (const url of downloads) assert.ok(urls.includes(url), `Missing download sitemap URL: ${url}`);
+for (const url of [...downloads, ...workHoursUrls]) assert.ok(urls.includes(url), `Missing download sitemap URL: ${url}`);
 for (const url of urls) {
   assert.ok(url.startsWith('https://taipopo.app/')); assert.ok(!url.includes('/terms/'));
   const file = path.join(root, new URL(url).pathname, 'index.html');

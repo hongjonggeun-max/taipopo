@@ -1,0 +1,7 @@
+.topbar nav{gap:4px 14px}.topbar nav a[aria-current]{color:var(--teal);text-decoration:underline;font-weight:800}
+[dir=rtl] .quiet,[dir=rtl] th,[dir=rtl] td,[dir=rtl] caption{text-align:start}
+input[dir=ltr],td[dir=ltr],output[dir=ltr]{unicode-bidi:isolate}
+.download table th:first-child{width:34%}
+.download table td:first-child{white-space:nowrap;font-size:.79rem}
+[dir=rtl] .brand{direction:ltr}.guide-main li{padding-block:.22rem}
+@media(max-width:620px){.topbar nav{row-gap:0}.topbar nav a{min-height:36px;padding-block:7px}.metadata{overflow-wrap:anywhere}}
