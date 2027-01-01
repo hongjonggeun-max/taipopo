@@ -4,7 +4,7 @@ function drawIcon(node,name){const svg=document.createElementNS('http://www.w3.o
 document.querySelectorAll('[data-icon]').forEach(node=>drawIcon(node,node.dataset.icon));
 const themeButton=document.querySelector('.theme-button');
 const english=document.documentElement.lang==='en';
-function setTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';if(themeButton){themeButton.setAttribute('aria-pressed',String(dark));themeButton.setAttribute('aria-label',english?(dark?'Switch to light mode':'Switch to dark mode'):(dark?'라이트 모드로 변경':'다크 모드로 변경'));drawIcon(themeButton.querySelector('[data-icon]'),dark?'sun':'moon')}document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#101214':'#f0f6ff')}
+function setTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';if(themeButton){themeButton.setAttribute('aria-pressed',String(dark));themeButton.setAttribute('aria-label',(dark?themeButton.dataset.themeLight:themeButton.dataset.themeDark)||(english?(dark?'Switch to light mode':'Switch to dark mode'):(dark?'라이트 모드로 변경':'다크 모드로 변경')));drawIcon(themeButton.querySelector('[data-icon]'),dark?'sun':'moon')}document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#101214':'#f0f6ff')}
 let storedTheme;try{storedTheme=localStorage.getItem('taipopo-site-theme')}catch{}setTheme(storedTheme==='dark');
 themeButton?.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';setTheme(dark);try{localStorage.setItem('taipopo-site-theme',dark?'dark':'light')}catch{}});
 const tabs=[...document.querySelectorAll('[role="tab"]')];
