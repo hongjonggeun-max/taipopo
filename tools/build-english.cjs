@@ -29,6 +29,7 @@ for(const file of ['index.html','support/index.html','privacy/index.html']){
     .replace(/<p class="legal-links">[\s\S]*?<\/p>/g,'')
     .replace(/<p data-current-backup="[^"]*">[\s\S]*?<\/p>/g,'')
     .replace(/<p data-release-status="[^"]*">[\s\S]*?<\/p>/g,'<p class="release-note"></p>')
+    .replace(/<div data-test-participation="[a-z]+" class="test-access">[\s\S]*?<\/div>/gu,'')
     .replace(/(<section\b[^>]*id="record-tool-notice"[^>]*>)[\s\S]*?<\/section>/u,'$1</section>')
     .replace(/<section class="glass" data-(?:support-processing|web-review)="[^"]*">[\s\S]*?<\/section>/g,'')
     .replace(/<title>[^<]*<\/title>/,`<title>TAIPOPO · ${nested?'Support':'Work records, photos, settlements and reports'}</title>`)

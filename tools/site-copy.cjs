@@ -1,6 +1,7 @@
 const copy = require('./web-copy.json');
 const home = require('./home-copy.json');
 const { escapeHtml } = require('./privacy-page.cjs');
+const { renderTestAccess } = require('./test-access.cjs');
 
 function localizeShell(html, code, route) {
   const reviewed = home[code];
@@ -19,7 +20,8 @@ function localizeShell(html, code, route) {
   html = html.replace(/(<section class="page-intro">[\s\S]*?<\/h1><p>)[^<]*(<\/p>)/u, `$1${summary}$2`);
   html = html.replace(/(<section id="features" class="feature-grid">[\s\S]*?<article[^>]*>[\s\S]*?<\/article>[\s\S]*?<article[^>]*>[\s\S]*?<\/article>[\s\S]*?<article[^>]*><h2>[^<]*<\/h2><p>)[^<]*(<\/p>)/u,
     `$1${escapeHtml(reviewed.settlement)}$2`);
-  const release = `<p data-release-status="${code}">${escapeHtml(copy[code].release)}</p>`;
+  html = html.replace(/<div data-test-participation="[a-z]+" class="test-access">[\s\S]*?<\/div>/gu, '');
+  const release = renderTestAccess(code);
   const status = /<p data-release-status="[a-z]+"(?: class="release-note")?>[\s\S]*?<\/p>/u;
   if (status.test(html)) {
     html = html.replace(status, release);

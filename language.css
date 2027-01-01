@@ -58,3 +58,6 @@ main.wrap>footer:not(.footer){padding-block:24px 32px;display:grid;gap:8px;font-
   .language-options{inset-inline:0;min-width:0;width:100%;max-width:100%;grid-template-columns:1fr}
   .language-options a{white-space:normal;overflow-wrap:anywhere}
 }
+
+/* Closed test access, separate from the public-release status. */
+.test-access{margin-block:12px 20px;max-width:100%;min-width:0}.test-access .button{max-width:100%;white-space:normal;text-align:center;overflow-wrap:anywhere;line-height:1.4;min-height:48px;padding:12px 18px}.test-access p{font-size:13px;line-height:1.65;color:var(--muted);margin-block:8px 0;overflow-wrap:anywhere}.test-access-email{text-decoration:underline;color:var(--teal)}
