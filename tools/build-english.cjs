@@ -28,6 +28,7 @@ for(const file of ['index.html','support/index.html','privacy/index.html']){
   let englishSource=ko.replace(/<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->/g,'')
     .replace(/<p class="legal-links">[\s\S]*?<\/p>/g,'')
     .replace(/<p data-current-backup="[^"]*">[\s\S]*?<\/p>/g,'')
+    .replace(/<section data-test-panel="[a-z]+" class="glass test-access-panel(?: wrap)?">[\s\S]*?<\/section>/gu,'')
     .replace(/<p data-release-status="[^"]*">[\s\S]*?<\/p>/g,'<p class="release-note"></p>')
     .replace(/<div data-test-participation="[a-z]+" class="test-access">[\s\S]*?<\/div>/gu,'')
     .replace(/(<section\b[^>]*id="record-tool-notice"[^>]*>)[\s\S]*?<\/section>/u,'$1</section>')

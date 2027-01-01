@@ -2,6 +2,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');const path=require('node:path');const http=require('node:http');
 const p=require(path.join(require('os').homedir(),'.cache','codex-runtimes','codex-primary-runtime','dependencies','node','node_modules','playwright'));
 const data=require('./test-access-copy.json');
+const details=require('./test-access-details.json');
 const {refreshTestAccess}=require('./test-access.cjs');
 const root=path.resolve(__dirname,'..'), url='https://play.google.com/apps/testing/com.workshield.app';
 const routes=['',...Object.keys(data).map(x=>x+'/')];
@@ -29,10 +30,24 @@ const server=http.createServer((req,res)=>{let file=path.resolve(root,'.'+decode
         await page.evaluate(()=>document.fonts.ready);
         const block=page.locator('[data-test-participation]');
         assert.equal(await block.count(),1,route);
+        assert(await block.evaluate(el=>{
+          const panel=el.closest('[data-test-panel]');
+          const notice=document.getElementById('record-tool-notice');
+          const footer=document.querySelector('footer');
+          return panel && notice && footer &&
+            !!(notice.compareDocumentPosition(panel)&Node.DOCUMENT_POSITION_FOLLOWING) &&
+            !!(panel.compareDocumentPosition(footer)&Node.DOCUMENT_POSITION_FOLLOWING) &&
+            !document.querySelector('.hero [data-test-participation], .page-intro [data-test-participation]');
+        }),route+' test block must follow content and precede footer');
+
         assert.equal(await block.getAttribute('data-test-participation'),code,route);
         const button=block.locator('a.button');
         assert.equal(await button.getAttribute('href'),url,route);
-        assert.equal(await button.innerText(),data[code][1],route);
+        assert.equal(await button.innerText(),details[code][16],route);
+        assert.equal(await block.locator(".test-access-steps > li").count(),4,route);
+        assert.equal(await block.locator(".test-access-note").count(),2,route);
+        assert.equal(await block.locator(".test-access-title").count(),0,route);
+        assert.equal(await block.locator("xpath=..").locator(".test-access-title").innerText(),details[code][0],route);
         assert.equal(await block.locator('a.test-access-email').getAttribute('href'),'mailto:taipopo.app@gmail.com');
         assert(await button.isVisible(),route);
         const rect=await button.boundingBox();
